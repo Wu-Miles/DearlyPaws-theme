@@ -1,0 +1,32 @@
+{%- comment -%}
+  Kit switches as `data-dm-part-<name>="<value>"` on <html> (system 3,
+  2026-11-17). dm-theme.css keys the kit `parts` switches (navShape,
+  galleryDots, thumbs, buttonGlow, select, optionWidth, buyBox) on these
+  attributes, not on `@container style()` queries, which Firefox lacks. The
+  per-store `dm-theme-vars.css` declares the switches as keywords on :root;
+  render this snippet AFTER its stylesheet tag: an inline script waits for the
+  stylesheets before it, so the read is the loaded kit and nothing reflows.
+  Twin of `PART_ATTRS` / `syncPartAttrs` (presets.ts / iframe-canvas.tsx):
+  keep the two lists in step.
+{%- endcomment -%}
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (root.hasAttribute('data-dm-parts')) return;
+    root.setAttribute('data-dm-parts', '');
+    var cs = getComputedStyle(root);
+    var parts = [
+      ['--dm-nav-shape', 'nav-shape'],
+      ['--dm-gallery-dots', 'gallery-dots'],
+      ['--dm-thumbs-look', 'thumbs'],
+      ['--dm-button-glow', 'button-glow'],
+      ['--dm-select-hover', 'select-hover'],
+      ['--dm-option-width', 'option-width'],
+      ['--dm-buybox', 'buybox']
+    ];
+    for (var i = 0; i < parts.length; i++) {
+      var v = cs.getPropertyValue(parts[i][0]).trim();
+      if (/^[a-z-]+$/.test(v)) root.setAttribute('data-dm-part-' + parts[i][1], v);
+    }
+  })();
+</script>

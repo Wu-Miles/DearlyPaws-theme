@@ -1,0 +1,4430 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "dm-head": {
+      "type": "dm-head",
+      "settings": {}
+    },
+    "Section-c40c934a": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-04dc570a": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "row",
+            "direction_sm": "column",
+            "gap": "10",
+            "gap_sm": "8",
+            "align": "start",
+            "justify": "between",
+            "columns": "auto",
+            "wrap": "nowrap"
+          },
+          "blocks": {
+            "Group-84d5d254": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "0",
+                "align": "stretch",
+                "justify": "start",
+                "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm data-custom-width-sm data-custom-max-width-sm",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 0;--dm-custom-min-width: 0;--dm-custom-flex-sm: 0 0 auto;--dm-custom-width-sm: 100%;--dm-custom-max-width-sm: 100%;"
+              },
+              "blocks": {
+                "Group-92cb4173": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "0",
+                    "align": "stretch",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-position",
+                    "custom_styles_inline": "--dm-custom-position: relative;"
+                  },
+                  "blocks": {
+                    "List-22c710b2": {
+                      "type": "dm-list",
+                      "settings": {
+                        "desktop_layout": "group",
+                        "mobile_layout": "carousel",
+                        "columns": 2,
+                        "gap": "2",
+                        "slides_per_view": 1,
+                        "width": "contained",
+                        "speed": "300",
+                        "loop": "loop",
+                        "autoplay": "false",
+                        "autoplay_delay": 3000,
+                        "pause_on_hover": "true",
+                        "bind": "product.media",
+                        "media_filled": "true",
+                        "arrows_show": "false",
+                        "arrows_position": "edges-inside",
+                        "dots_show": "false",
+                        "dots_style": "backdrop",
+                        "dots_position": "bottom-center",
+                        "arrows_gap": "2",
+                        "arrows_show_sm": "true",
+                        "dots_size": "sm",
+                        "dots_show_sm": "true",
+                        "thumbs_show": "false",
+                        "thumbs_position": "under",
+                        "direction": "horizontal",
+                        "carousel_style": "slide",
+                        "stacked_variant": "default",
+                        "custom_styles_attrs": "data-custom---dm-dots-y-sm",
+                        "custom_styles_inline": "--dm-list-feature-span: 1 / -1;--dm-custom---dm-dots-y-sm: 5%;"
+                      },
+                      "blocks": {
+                        "Media-093cccbe-g1": {
+                          "type": "dm-media",
+                          "settings": {
+                            "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/f83cd7dd-0751-441a-9c8b-5e028b935026.webp?v=1795432221",
+                            "alt": "",
+                            "poster": "",
+                            "aspect_ratio": "1/1",
+                            "object_position": "center",
+                            "radius": "md",
+                            "border_width": "",
+                            "border_color": "",
+                            "overlay": "",
+                            "video_style": "minimal",
+                            "bind": "",
+                            "product_media_pos": 1,
+                            "loading": "priority"
+                          },
+                          "blocks": {}
+                        },
+                        "Media-093cccbe-g2": {
+                          "type": "dm-media",
+                          "settings": {
+                            "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/media-generation-dearlypaws-archer-0-e7d20c9f-c178-47ff-a373-0261b40a49dc.webp?v=1795429519",
+                            "alt": "",
+                            "poster": "",
+                            "aspect_ratio": "1/1",
+                            "object_position": "center",
+                            "radius": "md",
+                            "border_width": "",
+                            "border_color": "",
+                            "overlay": "",
+                            "video_style": "minimal",
+                            "bind": "",
+                            "product_media_pos": 2,
+                            "loading": "lazy"
+                          },
+                          "blocks": {}
+                        },
+                        "arrow": {
+                          "type": "dm-button",
+                          "static": true,
+                          "settings": {
+                            "variant": "ghost",
+                            "size": "icon",
+                            "href": "#",
+                            "target": "_self",
+                            "width": "fit",
+                            "direction": "row",
+                            "bg": "var(--dm-background-a20)",
+                            "color": "var(--dm-foreground)",
+                            "border_width": "",
+                            "border_color": "",
+                            "shadow": "sm",
+                            "bind": ""
+                          },
+                          "blocks": {
+                            "Icon-ad9740f1": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m184.49 136.49l-80 80a12 12 0 0 1-17-17L159 128L87.51 56.49a12 12 0 1 1 17-17l80 80a12 12 0 0 1-.02 17\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Icon-ad9740f1"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Media-093cccbe-g1",
+                        "Media-093cccbe-g2"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "List-22c710b2"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-92cb4173"
+              ]
+            },
+            "Group-5fc7da83": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "4",
+                "align": "stretch",
+                "justify": "start",
+                "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm data-custom-width-sm data-custom-max-width-sm data-dm-tag-product-hero",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 0;--dm-custom-min-width: 0;--dm-custom-flex-sm: 0 0 auto;--dm-custom-width-sm: 100%;--dm-custom-max-width-sm: 100%;"
+              },
+              "blocks": {
+                "Group-ba109403": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "1",
+                    "align": "center",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap"
+                  },
+                  "blocks": {}
+                },
+                "Text-7cedd385": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Lorem ipsum dolor",
+                    "type": "title",
+                    "tag": "h1",
+                    "color": "var(--dm-foreground)",
+                    "size": "title-lg",
+                    "align": "left",
+                    "weight": "medium",
+                    "decoration": "none",
+                    "margin_top": "2",
+                    "bind": "product.title"
+                  },
+                  "blocks": {}
+                },
+                "Group-f281da9e": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "2",
+                    "align": "center",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap"
+                  },
+                  "blocks": {
+                    "Text-dea7863c": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "",
+                        "size": "title-sm",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "product.price",
+                        "custom_styles_inline": "font-variant-numeric: tabular-nums;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-6c327539": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "title-sm",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "line-through",
+                        "bind": "product.compare_at_price",
+                        "custom_styles_inline": "font-variant-numeric: tabular-nums;"
+                      },
+                      "blocks": {}
+                    },
+                    "Badge-ea4dbe64": {
+                      "type": "dm-badge",
+                      "settings": {
+                        "variant": "primary",
+                        "size": "lg",
+                        "radius": "sm",
+                        "bg": "",
+                        "color": ""
+                      },
+                      "blocks": {
+                        "Text-03191b4f": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Save <span class=\"dm-hl\" data-bind=\"variant.discount_percentage\" data-dm-product-id=\"__DM_PID__\">__DM_P_DISCOUNT_PCT__</span>",
+                            "type": "content",
+                            "tag": "span",
+                            "color": "inherit",
+                            "size": "",
+                            "align": "left",
+                            "weight": "semibold",
+                            "decoration": "none",
+                            "bind": "",
+                            "custom_styles_inline": "font-variant-numeric: tabular-nums;"
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-03191b4f"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-dea7863c",
+                    "Text-6c327539",
+                    "Badge-ea4dbe64"
+                  ]
+                },
+                "Text-974cbbf7": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Turn your cherished pet snapshot into a magnificent historical oil-style portrait that transforms blank walls into a gallery of nobility.",
+                    "type": "content",
+                    "tag": "p",
+                    "color": "var(--dm-muted-foreground)",
+                    "size": "content-md",
+                    "align": "left",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "margin_top": "2",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                },
+                "Group-ddf70a66": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start"
+                  },
+                  "blocks": {
+                    "Group-d33600a9": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "2",
+                        "align": "center",
+                        "justify": "between",
+                        "columns": "auto",
+                        "wrap": "nowrap"
+                      },
+                      "blocks": {
+                        "Text-484d00a7": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "<span class=\"dm-hl\" data-hl-weight=\"semibold\" data-bind=\"product.option_1.name\">__DM_P_OPT1__</span>: <span class=\"dm-hl\" data-bind=\"option_1.selected\" data-dm-product-id=\"__DM_PID__\">__DM_P_OPT1_SEL__</span>",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "var(--dm-foreground)",
+                            "size": "content-sm",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-484d00a7"
+                      ]
+                    },
+                    "OptionPicker-8143bd21": {
+                      "type": "dm-option-picker",
+                      "settings": {
+                        "option": "option_1",
+                        "mode": "clone",
+                        "direction": "row",
+                        "gap": "2",
+                        "align": "center",
+                        "justify": "start",
+                        "wrap": "wrap",
+                        "item_attrs": "data-atom-type=\"card\" data-shadow=\"2xs\" data-card-padding=\"2\" data-card-radius=\"sm\" data-flex-direction=\"row\" data-flex-gap=\"2\" data-flex-align=\"center\" data-flex-justify=\"start\" data-flex-columns=\"auto\" data-flex-wrap=\"nowrap\"",
+                        "item_inline": "--dm-card-bg: transparent; --dm-card-ring-width: 1.5px; --dm-card-ring-color: var(--dm-border);",
+                        "swatches": "8x10 in=#d1d5db|12x15 in=#d1d5db|16x20 in=#d1d5db",
+                        "custom_styles_attrs": "data-flex-columns=\"auto\""
+                      },
+                      "blocks": {
+                        "Text-054e7dae": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Value",
+                            "type": "content",
+                            "tag": "span",
+                            "color": "",
+                            "size": "content-md",
+                            "align": "left",
+                            "weight": "medium",
+                            "decoration": "none",
+                            "bind": "variant.value"
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-054e7dae"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Group-d33600a9",
+                    "OptionPicker-8143bd21"
+                  ]
+                },
+                "Group-0bbcf0fc": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "2",
+                    "align": "stretch",
+                    "justify": "start"
+                  },
+                  "blocks": {
+                    "Text-d0e7350d": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "<span class=\"dm-hl\" data-hl-weight=\"semibold\" data-bind=\"product.option_2.name\">__DM_P_OPT2__</span>: <span class=\"dm-hl\" data-bind=\"option_2.selected\" data-dm-product-id=\"__DM_PID__\">__DM_P_OPT2_SEL__</span>",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-foreground)",
+                        "size": "content-sm",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    },
+                    "OptionPicker-90cf13f5": {
+                      "type": "dm-option-picker",
+                      "settings": {
+                        "option": "option_2",
+                        "mode": "clone",
+                        "direction": "row",
+                        "gap": "2",
+                        "align": "stretch",
+                        "justify": "start",
+                        "wrap": "wrap",
+                        "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"circle\"",
+                        "item_inline": "--dm-swatch-border-width: 1px;",
+                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "custom_styles_attrs": "data-flex-columns=\"auto\""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-d0e7350d",
+                    "OptionPicker-90cf13f5"
+                  ]
+                },
+                "Group-1dd21c12": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start"
+                  },
+                  "blocks": {
+                    "Button-121d1d57": {
+                      "type": "dm-button",
+                      "settings": {
+                        "action": "add-to-cart",
+                        "variant": "primary",
+                        "size": "lg",
+                        "href": "#",
+                        "target": "_self",
+                        "width": "full",
+                        "direction": "row",
+                        "bg": "",
+                        "color": "",
+                        "border_width": "",
+                        "border_color": "",
+                        "bind": ""
+                      },
+                      "blocks": {
+                        "Text-558bbf83": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Add to cart",
+                            "type": "content",
+                            "tag": "span",
+                            "color": "inherit",
+                            "size": "",
+                            "align": "center",
+                            "weight": "inherit",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-558bbf83"
+                      ]
+                    },
+                    "Group-5352f223": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "0",
+                        "align": "center",
+                        "justify": "center",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "margin_top": "3"
+                      },
+                      "blocks": {
+                        "PaymentBadge-7f23fb10": {
+                          "type": "dm-payment-badge",
+                          "settings": {
+                            "badges": "visa,master,american_express,apple_pay,google_pay,paypal,shopify_pay",
+                            "size": "md",
+                            "gap": "2"
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "PaymentBadge-7f23fb10"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Button-121d1d57",
+                    "Group-5352f223"
+                  ]
+                },
+                "Group-06a2052d": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "gap_sm": "3",
+                    "align": "center",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "wrap",
+                    "margin_top": "1"
+                  },
+                  "blocks": {
+                    "Group-1ebce70a": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "1",
+                        "align": "center",
+                        "justify": "start",
+                        "columns": "auto",
+                        "wrap": "nowrap"
+                      },
+                      "blocks": {
+                        "Icon-913aa9f1": {
+                          "type": "dm-icon",
+                          "settings": {
+                            "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M208 40H48a16 16 0 0 0-16 16v56c0 52.72 25.52 84.67 46.93 102.19c23.06 18.86 46 25.26 47 25.53a8 8 0 0 0 4.2 0c1-.27 23.91-6.67 47-25.53C198.48 196.67 224 164.72 224 112V56a16 16 0 0 0-16-16m0 72c0 37.07-13.66 67.16-40.6 89.42a129.3 129.3 0 0 1-39.4 22.2a128.3 128.3 0 0 1-38.92-21.81C61.82 179.51 48 149.3 48 112V56h160ZM82.34 141.66a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32l-56 56a8 8 0 0 1-11.32 0Z\"/></svg>",
+                            "size": "sm",
+                            "color": "var(--dm-primary)"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-7da210d8": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Proof by email",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "",
+                            "size": "content-sm",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Icon-913aa9f1",
+                        "Text-7da210d8"
+                      ]
+                    },
+                    "Group-274adff0": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "1",
+                        "align": "center",
+                        "justify": "start",
+                        "columns": "auto",
+                        "wrap": "nowrap"
+                      },
+                      "blocks": {
+                        "Icon-358de636": {
+                          "type": "dm-icon",
+                          "settings": {
+                            "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m255.42 117l-14-35a15.93 15.93 0 0 0-14.84-10H192v-8a8 8 0 0 0-8-8H32a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h17a32 32 0 0 0 62 0h50a32 32 0 0 0 62 0h17a16 16 0 0 0 16-16v-64a7.9 7.9 0 0 0-.58-3M192 88h34.58l9.6 24H192ZM32 72h144v64H32Zm48 136a16 16 0 1 1 16-16a16 16 0 0 1-16 16m81-24h-50a32 32 0 0 0-62 0H32v-32h144v12.31A32.1 32.1 0 0 0 161 184m31 24a16 16 0 1 1 16-16a16 16 0 0 1-16 16m48-24h-17a32.06 32.06 0 0 0-31-24v-32h48Z\"/></svg>",
+                            "size": "sm",
+                            "color": "var(--dm-primary)"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-8cee0d26": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Ready to hang",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "",
+                            "size": "content-sm",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Icon-358de636",
+                        "Text-8cee0d26"
+                      ]
+                    },
+                    "Group-5460bd56": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "1",
+                        "align": "center",
+                        "justify": "start",
+                        "columns": "auto",
+                        "wrap": "nowrap"
+                      },
+                      "blocks": {
+                        "Icon-6e2410be": {
+                          "type": "dm-icon",
+                          "settings": {
+                            "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M225.86 102.82c-3.77-3.94-7.67-8-9.14-11.57c-1.36-3.27-1.44-8.69-1.52-13.94c-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52c-3.56-1.47-7.63-5.37-11.57-9.14C146.28 23.51 138.44 16 128 16s-18.27 7.51-25.18 14.14c-3.94 3.77-8 7.67-11.57 9.14c-3.25 1.36-8.69 1.44-13.94 1.52c-9.76.15-20.82.31-28.51 8s-7.8 18.75-8 28.51c-.08 5.25-.16 10.67-1.52 13.94c-1.47 3.56-5.37 7.63-9.14 11.57C23.51 109.72 16 117.56 16 128s7.51 18.27 14.14 25.18c3.77 3.94 7.67 8 9.14 11.57c1.36 3.27 1.44 8.69 1.52 13.94c.15 9.76.31 20.82 8 28.51s18.75 7.85 28.51 8c5.25.08 10.67.16 13.94 1.52c3.56 1.47 7.63 5.37 11.57 9.14c6.9 6.63 14.74 14.14 25.18 14.14s18.27-7.51 25.18-14.14c3.94-3.77 8-7.67 11.57-9.14c3.27-1.36 8.69-1.44 13.94-1.52c9.76-.15 20.82-.31 28.51-8s7.85-18.75 8-28.51c.08-5.25.16-10.67 1.52-13.94c1.47-3.56 5.37-7.63 9.14-11.57c6.63-6.9 14.14-14.74 14.14-25.18s-7.51-18.27-14.14-25.18m-11.55 39.29c-4.79 5-9.75 10.17-12.38 16.52c-2.52 6.1-2.63 13.07-2.73 19.82c-.1 7-.21 14.33-3.32 17.43s-10.39 3.22-17.43 3.32c-6.75.1-13.72.21-19.82 2.73c-6.35 2.63-11.52 7.59-16.52 12.38S132 224 128 224s-9.15-4.92-14.11-9.69s-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73c-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82c-2.63-6.35-7.59-11.52-12.38-16.52S32 132 32 128s4.92-9.15 9.69-14.11s9.75-10.17 12.38-16.52c2.52-6.1 2.63-13.07 2.73-19.82c.1-7 .21-14.33 3.32-17.43s10.39-3.22 17.43-3.32c6.75-.1 13.72-.21 19.82-2.73c6.35-2.63 11.52-7.59 16.52-12.38S124 32 128 32s9.15 4.92 14.11 9.69s10.17 9.75 16.52 12.38c6.1 2.52 13.07 2.63 19.82 2.73c7 .1 14.33.21 17.43 3.32s3.22 10.39 3.32 17.43c.1 6.75.21 13.72 2.73 19.82c2.63 6.35 7.59 11.52 12.38 16.52S224 124 224 128s-4.92 9.15-9.69 14.11m-40.65-43.77a8 8 0 0 1 0 11.32l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 0\"/></svg>",
+                            "size": "sm",
+                            "color": "var(--dm-primary)"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-3f672ea2": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Museum quality canvas",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "",
+                            "size": "content-sm",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Icon-6e2410be",
+                        "Text-3f672ea2"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Group-1ebce70a",
+                    "Group-274adff0",
+                    "Group-5460bd56"
+                  ]
+                },
+                "Accordion-deddb518": {
+                  "type": "dm-accordion",
+                  "settings": {
+                    "variant": "ghost",
+                    "size": "md",
+                    "allow_multiple_open": "false",
+                    "gap": "2"
+                  },
+                  "blocks": {
+                    "AccordionItem-08da09c3": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item1",
+                        "default_open": "true",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-e68996ec": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-9fb1438f": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "What if the portrait doesn't capture my pet's actual expression?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-a06f4ab2": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-9fb1438f",
+                            "Icon-a06f4ab2"
+                          ]
+                        },
+                        "AccordionContent-3add7287": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-67a4647f": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "You receive a digital proof via email to review before printing, and revisions are completely free and unlimited until you are happy.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-67a4647f"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-e68996ec",
+                        "AccordionContent-3add7287"
+                      ]
+                    },
+                    "AccordionItem-661dced3": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item2",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-a060e383": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-3f2148bc": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Is the canvas ready to hang when it arrives?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-e02c5320": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-3f2148bc",
+                            "Icon-e02c5320"
+                          ]
+                        },
+                        "AccordionContent-f2d8914a": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-c319846f": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "It arrives gallery-wrapped on a deep wooden frame with hardware attached, ready to hang straight out of the box.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-c319846f"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-a060e383",
+                        "AccordionContent-f2d8914a"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "AccordionItem-08da09c3",
+                    "AccordionItem-661dced3"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-ba109403",
+                "Text-7cedd385",
+                "Group-f281da9e",
+                "Text-974cbbf7",
+                "Group-ddf70a66",
+                "Group-0bbcf0fc",
+                "Group-1dd21c12",
+                "Group-06a2052d",
+                "Accordion-deddb518"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-84d5d254",
+            "Group-5fc7da83"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-04dc570a"
+      ],
+      "settings": {
+        "combination": "0",
+        "padding_top": "8",
+        "padding_top_sm": "6",
+        "padding_bottom": "8",
+        "padding_bottom_sm": "6",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-c40c934a\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-3549101b": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-2e277450": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "column",
+            "gap": "5",
+            "align": "start",
+            "justify": "start",
+            "custom_styles_attrs": "data-custom-max-width",
+            "custom_styles_inline": "--dm-custom-max-width: 640px;"
+          },
+          "blocks": {
+            "Text-6a6e616f": {
+              "type": "dm-text",
+              "settings": {
+                "content": "How it works",
+                "type": "content",
+                "tag": "p",
+                "color": "var(--dm-muted-foreground)",
+                "size": "content-xs",
+                "align": "left",
+                "weight": "medium",
+                "decoration": "none",
+                "bind": "",
+                "custom_styles_inline": "letter-spacing: 0.08em;text-transform: uppercase;"
+              },
+              "blocks": {}
+            },
+            "Text-58f9369a": {
+              "type": "dm-text",
+              "settings": {
+                "content": "Your <span class=\"dm-hl\" style=\"color: var(--dm-hl-color)\">Personal Approval</span> Journey",
+                "type": "title",
+                "tag": "h2",
+                "color": "",
+                "size": "title-xl",
+                "align": "left",
+                "weight": "normal",
+                "decoration": "none",
+                "margin_top": "1",
+                "bind": ""
+              },
+              "blocks": {}
+            },
+            "Text-943877b8": {
+              "type": "dm-text",
+              "settings": {
+                "content": "You approve the proof before anything prints.",
+                "type": "content",
+                "tag": "p",
+                "color": "var(--dm-muted-foreground)",
+                "size": "content-lg",
+                "align": "left",
+                "weight": "normal",
+                "decoration": "none",
+                "margin_top": "2",
+                "bind": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "Text-6a6e616f",
+            "Text-58f9369a",
+            "Text-943877b8"
+          ]
+        },
+        "Group-cc6d3ece": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "row-reverse",
+            "direction_sm": "column",
+            "gap": "24",
+            "gap_sm": "8",
+            "align": "center",
+            "justify": "between",
+            "columns": "auto",
+            "wrap": "nowrap",
+            "margin_top": "8"
+          },
+          "blocks": {
+            "Media-39b84ba8": {
+              "type": "dm-media",
+              "settings": {
+                "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/b158a211-0169-4b31-a408-228f43ee63df.webp?v=1795432221",
+                "alt": "How it works",
+                "poster": "",
+                "aspect_ratio": "1/1",
+                "object_position": "center",
+                "radius": "md",
+                "border_width": "",
+                "border_color": "",
+                "overlay": "",
+                "video_style": "minimal",
+                "bind": "",
+                "loading": "lazy",
+                "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm data-custom-order-sm data-custom-width-sm data-custom-max-width-sm",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 0;--dm-custom-min-width: 0;--dm-custom-flex-sm: 0 0 auto;--dm-custom-order-sm: 1;--dm-custom-width-sm: 100%;--dm-custom-max-width-sm: 100%;"
+              },
+              "blocks": {}
+            },
+            "Group-05fe0d11": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "0",
+                "align": "stretch",
+                "justify": "start",
+                "custom_styles_attrs": "data-custom-flex data-custom-position data-custom-min-width data-custom-flex-sm data-custom-order-sm data-custom-width-sm data-custom-max-width-sm",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 0;--dm-custom-position: relative;--dm-custom-min-width: 0;--dm-custom-flex-sm: 0 0 auto;--dm-custom-order-sm: 0;--dm-custom-width-sm: 100%;--dm-custom-max-width-sm: 100%;"
+              },
+              "blocks": {
+                "Group-03e562f7": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap"
+                  },
+                  "blocks": {
+                    "Group-a4dfa104": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "0",
+                        "align": "center",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-custom-width data-custom-z-index",
+                        "custom_styles_inline": "--dm-custom-width: 40px;--dm-custom-z-index: 1;flex-grow: 0;flex-basis: auto;flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Group-fdd9cffa": {
+                          "type": "dm-group",
+                          "settings": {
+                            "success_message": "Thanks — you're on the list.",
+                            "direction": "column",
+                            "gap": "0",
+                            "align": "center",
+                            "justify": "center",
+                            "custom_styles_attrs": "data-custom-width data-custom-height",
+                            "custom_styles_inline": "--dm-custom-width: 40px;--dm-custom-height: 40px;flex-grow: 0;flex-basis: auto;flex-shrink: 0;border-color: var(--dm-border-a20);border-style: solid;border-radius: 9999px;background-color: var(--dm-card);"
+                          },
+                          "blocks": {
+                            "Text-655ee611": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "1",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-card-foreground)",
+                                "size": "content-md",
+                                "align": "center",
+                                "weight": "bold",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-655ee611"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Group-fdd9cffa"
+                      ]
+                    },
+                    "Group-ac65b1f2": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "start",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-custom-padding-top",
+                        "custom_styles_inline": "flex-grow: 1;flex-basis: 0%;flex-shrink: 1;--dm-custom-padding-top: 2px;"
+                      },
+                      "blocks": {
+                        "Badge-bddc1146": {
+                          "type": "dm-badge",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "sm",
+                            "radius": "full",
+                            "bg": "",
+                            "color": ""
+                          },
+                          "blocks": {
+                            "Text-ce8f34b2": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Upload photo",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "center",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-ce8f34b2"
+                          ]
+                        },
+                        "Text-cbe47ea8": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Send Us Your Favorite Snapshot",
+                            "type": "title",
+                            "tag": "h5",
+                            "color": "",
+                            "size": "title-xs",
+                            "align": "left",
+                            "weight": "medium",
+                            "decoration": "none",
+                            "margin_top": "1",
+                            "bind": "",
+                            "outline_tag": "h3"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-7164e0ec": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Upload a clear, well-lit photo of your pet and choose your preferred size and frame finish.",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "var(--dm-muted-foreground)",
+                            "size": "content-md",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Badge-bddc1146",
+                        "Text-cbe47ea8",
+                        "Text-7164e0ec"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Group-a4dfa104",
+                    "Group-ac65b1f2"
+                  ]
+                },
+                "Divider-66f2e0cb": {
+                  "type": "dm-divider",
+                  "settings": {
+                    "direction": "vertical",
+                    "style": "solid",
+                    "color": "var(--dm-border)",
+                    "spacing": "0",
+                    "width": "full",
+                    "thickness": "medium",
+                    "custom_styles_attrs": "data-custom-top data-custom-left data-custom-bottom data-custom-z-index data-custom-position",
+                    "custom_styles_inline": "--dm-custom-top: 20px;--dm-custom-left: 20px;--dm-custom-bottom: 20px;--dm-custom-z-index: 0;--dm-custom-position: absolute;transform: translateX(-50%);"
+                  },
+                  "blocks": {}
+                },
+                "Group-65a63911": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "margin_top": "8"
+                  },
+                  "blocks": {
+                    "Group-cd73d0ac": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "0",
+                        "align": "center",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-custom-width data-custom-z-index",
+                        "custom_styles_inline": "--dm-custom-width: 40px;--dm-custom-z-index: 1;flex-grow: 0;flex-basis: auto;flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Group-abe94909": {
+                          "type": "dm-group",
+                          "settings": {
+                            "success_message": "Thanks — you're on the list.",
+                            "direction": "column",
+                            "gap": "0",
+                            "align": "center",
+                            "justify": "center",
+                            "custom_styles_attrs": "data-custom-width data-custom-height",
+                            "custom_styles_inline": "--dm-custom-width: 40px;--dm-custom-height: 40px;flex-grow: 0;flex-basis: auto;flex-shrink: 0;border-color: var(--dm-border-a20);border-style: solid;border-radius: 9999px;background-color: var(--dm-card);"
+                          },
+                          "blocks": {
+                            "Text-098a32af": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "2",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-card-foreground)",
+                                "size": "content-md",
+                                "align": "center",
+                                "weight": "bold",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-098a32af"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Group-abe94909"
+                      ]
+                    },
+                    "Group-7322b2db": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "start",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-custom-padding-top",
+                        "custom_styles_inline": "flex-grow: 1;flex-basis: 0%;flex-shrink: 1;--dm-custom-padding-top: 2px;"
+                      },
+                      "blocks": {
+                        "Badge-a882dfd5": {
+                          "type": "dm-badge",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "sm",
+                            "radius": "full",
+                            "bg": "",
+                            "color": ""
+                          },
+                          "blocks": {
+                            "Text-3b11f5bc": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Review proof",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "center",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-3b11f5bc"
+                          ]
+                        },
+                        "Text-43db2df6": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Inspect Your Digital Portrait",
+                            "type": "title",
+                            "tag": "h5",
+                            "color": "",
+                            "size": "title-xs",
+                            "align": "left",
+                            "weight": "medium",
+                            "decoration": "none",
+                            "margin_top": "1",
+                            "bind": "",
+                            "outline_tag": "h3"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-0e0a1010": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "We email you a digital proof to review. Request any adjustments with our unlimited free revisions.",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "var(--dm-muted-foreground)",
+                            "size": "content-md",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Badge-a882dfd5",
+                        "Text-43db2df6",
+                        "Text-0e0a1010"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Group-cd73d0ac",
+                    "Group-7322b2db"
+                  ]
+                },
+                "Group-570c06b8": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "margin_top": "8"
+                  },
+                  "blocks": {
+                    "Group-941b192d": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "0",
+                        "align": "center",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-custom-width data-custom-z-index",
+                        "custom_styles_inline": "--dm-custom-width: 40px;--dm-custom-z-index: 1;flex-grow: 0;flex-basis: auto;flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Group-5cf121db": {
+                          "type": "dm-group",
+                          "settings": {
+                            "success_message": "Thanks — you're on the list.",
+                            "direction": "column",
+                            "gap": "0",
+                            "align": "center",
+                            "justify": "center",
+                            "custom_styles_attrs": "data-custom-width data-custom-height",
+                            "custom_styles_inline": "--dm-custom-width: 40px;--dm-custom-height: 40px;flex-grow: 0;flex-basis: auto;flex-shrink: 0;border-color: var(--dm-border-a20);border-style: solid;border-radius: 9999px;background-color: var(--dm-card);"
+                          },
+                          "blocks": {
+                            "Text-8855b158": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "3",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-card-foreground)",
+                                "size": "content-md",
+                                "align": "center",
+                                "weight": "bold",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-8855b158"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Group-5cf121db"
+                      ]
+                    },
+                    "Group-f41f2423": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "start",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-custom-padding-top",
+                        "custom_styles_inline": "flex-grow: 1;flex-basis: 0%;flex-shrink: 1;--dm-custom-padding-top: 2px;"
+                      },
+                      "blocks": {
+                        "Badge-5ec405fc": {
+                          "type": "dm-badge",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "sm",
+                            "radius": "full",
+                            "bg": "",
+                            "color": ""
+                          },
+                          "blocks": {
+                            "Text-b651832a": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Hang and admire",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "center",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-b651832a"
+                          ]
+                        },
+                        "Text-c0a565b4": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Unbox Your Masterpiece",
+                            "type": "title",
+                            "tag": "h5",
+                            "color": "",
+                            "size": "title-xs",
+                            "align": "left",
+                            "weight": "medium",
+                            "decoration": "none",
+                            "margin_top": "1",
+                            "bind": "",
+                            "outline_tag": "h3"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-af668822": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "We print your approved portrait on gallery-wrapped canvas, ready to hang straight out of the box.",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "var(--dm-muted-foreground)",
+                            "size": "content-md",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Badge-5ec405fc",
+                        "Text-c0a565b4",
+                        "Text-af668822"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Group-941b192d",
+                    "Group-f41f2423"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-03e562f7",
+                "Divider-66f2e0cb",
+                "Group-65a63911",
+                "Group-570c06b8"
+              ]
+            }
+          },
+          "block_order": [
+            "Media-39b84ba8",
+            "Group-05fe0d11"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-2e277450",
+        "Group-cc6d3ece"
+      ],
+      "settings": {
+        "combination": "0",
+        "padding_top": "16",
+        "padding_top_sm": "12",
+        "padding_bottom": "16",
+        "padding_bottom_sm": "12",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-3549101b\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-e51e3dd1": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-69d4e2d4": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "column",
+            "gap": "4",
+            "align": "stretch",
+            "justify": "start"
+          },
+          "blocks": {
+            "Text-74083c8b": {
+              "type": "dm-text",
+              "settings": {
+                "content": "<span class=\"dm-hl\" style=\"color: var(--dm-hl-color)\">Tailored to Your Interior</span>",
+                "type": "title",
+                "tag": "h2",
+                "color": "",
+                "size": "title-xl",
+                "align": "center",
+                "weight": "normal",
+                "decoration": "none",
+                "bind": ""
+              },
+              "blocks": {}
+            },
+            "Text-4d912009": {
+              "type": "dm-text",
+              "settings": {
+                "content": "Select the ideal size and frame finish to complement your home decor.",
+                "type": "content",
+                "tag": "p",
+                "color": "var(--dm-muted-foreground)",
+                "size": "content-lg",
+                "align": "center",
+                "weight": "normal",
+                "decoration": "none",
+                "bind": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "Text-74083c8b",
+            "Text-4d912009"
+          ]
+        },
+        "List-99fd94bd": {
+          "type": "dm-list",
+          "settings": {
+            "desktop_layout": "carousel",
+            "mobile_layout": "carousel",
+            "columns": 4,
+            "gap": "4",
+            "slides_per_view": 3.3,
+            "slides_per_view_sm": 1.3,
+            "width": "contained",
+            "speed": "300",
+            "loop": "rewind",
+            "autoplay": "false",
+            "autoplay_delay": 3000,
+            "pause_on_hover": "true",
+            "bind": "",
+            "media_filled": "",
+            "arrows_show": "true",
+            "arrows_position": "bottom-center",
+            "dots_show": "false",
+            "dots_style": "fluid",
+            "dots_position": "bottom-center",
+            "margin_top": "header",
+            "arrows_gap": "4",
+            "arrows_show_sm": "true",
+            "dots_size": "sm",
+            "dots_show_sm": "true",
+            "thumbs_show": "false",
+            "thumbs_position": "under",
+            "direction": "horizontal",
+            "carousel_style": "slide",
+            "stacked_variant": "default",
+            "custom_styles_attrs": "data-nav-placement=\"below\" data-nav-placement-sm=\"below\" data-nav-style=\"round\""
+          },
+          "blocks": {
+            "Group-d895f7e1": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks, you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Media-ee4800ec": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/1c5c7013-62ac-4b0b-a512-12cbe1d28560.webp?v=1795432221",
+                    "alt": "Product photo: up close",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy"
+                  },
+                  "blocks": {}
+                },
+                "Group-f432dd71": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start",
+                    "margin_top": ""
+                  },
+                  "blocks": {
+                    "Text-89480f7a": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "8x10 in",
+                        "type": "title",
+                        "tag": "h5",
+                        "color": "",
+                        "size": "title-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-a81dee29": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Compact size ideal for cozy nooks and gallery walls.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-89480f7a",
+                    "Text-a81dee29"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-ee4800ec",
+                "Group-f432dd71"
+              ]
+            },
+            "Group-840a25f8": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks, you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Media-eff1a35c": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/510d0bbe-6b24-4b7b-b2fb-8c6978d9bdf6.webp?v=1795432221",
+                    "alt": "Product photo: in everyday use",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy"
+                  },
+                  "blocks": {}
+                },
+                "Group-ddfeafd8": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start",
+                    "margin_top": ""
+                  },
+                  "blocks": {
+                    "Text-09ecbb9f": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "12x15 in",
+                        "type": "title",
+                        "tag": "h5",
+                        "color": "",
+                        "size": "title-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-170c0384": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Medium format for living rooms.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-09ecbb9f",
+                    "Text-170c0384"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-eff1a35c",
+                "Group-ddfeafd8"
+              ]
+            },
+            "Group-77b3f165": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks, you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Media-f0ac1ceb": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/b158a211-0169-4b31-a408-228f43ee63df.webp?v=1795432221",
+                    "alt": "Product photo: made to last",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy"
+                  },
+                  "blocks": {}
+                },
+                "Group-fe44d36d": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start",
+                    "margin_top": ""
+                  },
+                  "blocks": {
+                    "Text-bc5eca54": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "16x20 in",
+                        "type": "title",
+                        "tag": "h5",
+                        "color": "",
+                        "size": "title-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-022d7795": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Statement size designed to anchor a room.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-bc5eca54",
+                    "Text-022d7795"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-f0ac1ceb",
+                "Group-fe44d36d"
+              ]
+            },
+            "Group-f4676895": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks, you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Media-83b5fcf8": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/1c5c7013-62ac-4b0b-a512-12cbe1d28560.webp?v=1795432221",
+                    "alt": "Product photo: easy to carry",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy"
+                  },
+                  "blocks": {}
+                },
+                "Group-e2ef492d": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start",
+                    "margin_top": ""
+                  },
+                  "blocks": {
+                    "Text-2c071475": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Unframed",
+                        "type": "title",
+                        "tag": "h5",
+                        "color": "",
+                        "size": "title-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-ec092706": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Clean gallery-wrapped edge for a modern minimalist look.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-2c071475",
+                    "Text-ec092706"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-83b5fcf8",
+                "Group-e2ef492d"
+              ]
+            },
+            "Group-f5f07cdf": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks, you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Media-46d40915": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/510d0bbe-6b24-4b7b-b2fb-8c6978d9bdf6.webp?v=1795432221",
+                    "alt": "Product photo: every angle",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy"
+                  },
+                  "blocks": {}
+                },
+                "Group-c114211d": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start",
+                    "margin_top": ""
+                  },
+                  "blocks": {
+                    "Text-a7959eb9": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Black frame",
+                        "type": "title",
+                        "tag": "h5",
+                        "color": "",
+                        "size": "title-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-de64561b": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Sleek and contemporary framing that pops on neutral walls.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-a7959eb9",
+                    "Text-de64561b"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-46d40915",
+                "Group-c114211d"
+              ]
+            },
+            "Group-367ceb75": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks, you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Media-0954ae62": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/b158a211-0169-4b31-a408-228f43ee63df.webp?v=1795432221",
+                    "alt": "Product photo: ready to gift",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy"
+                  },
+                  "blocks": {}
+                },
+                "Group-a010ce91": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "1",
+                    "align": "stretch",
+                    "justify": "start",
+                    "margin_top": ""
+                  },
+                  "blocks": {
+                    "Text-8620fa60": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Gold frame",
+                        "type": "title",
+                        "tag": "h5",
+                        "color": "",
+                        "size": "title-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-c4de8734": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Ornate antique finish that elevates the historical aesthetic.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-8620fa60",
+                    "Text-c4de8734"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-0954ae62",
+                "Group-a010ce91"
+              ]
+            },
+            "arrow": {
+              "type": "dm-button",
+              "static": true,
+              "settings": {
+                "variant": "outline",
+                "size": "icon",
+                "href": "#",
+                "target": "_self",
+                "width": "fit",
+                "direction": "row",
+                "bg": "",
+                "color": "",
+                "border_width": "",
+                "border_color": "",
+                "bind": ""
+              },
+              "blocks": {
+                "Icon-307701a3": {
+                  "type": "dm-icon",
+                  "settings": {
+                    "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32\"/></svg>",
+                    "size": "md",
+                    "color": "inherit"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "Icon-307701a3"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-d895f7e1",
+            "Group-840a25f8",
+            "Group-77b3f165",
+            "Group-f4676895",
+            "Group-f5f07cdf",
+            "Group-367ceb75"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-69d4e2d4",
+        "List-99fd94bd"
+      ],
+      "settings": {
+        "combination": "1",
+        "padding_top": "",
+        "padding_bottom": "",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-e51e3dd1\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-02b0e61a": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-6c3a2f7d": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "column",
+            "gap": "4",
+            "align": "stretch",
+            "justify": "start"
+          },
+          "blocks": {
+            "Text-5e85911c": {
+              "type": "dm-text",
+              "settings": {
+                "content": "Crafted Like a Real Oil Painting",
+                "type": "title",
+                "tag": "h2",
+                "color": "",
+                "size": "title-xl",
+                "align": "center",
+                "weight": "normal",
+                "decoration": "none",
+                "bind": ""
+              },
+              "blocks": {}
+            },
+            "Text-47790494": {
+              "type": "dm-text",
+              "settings": {
+                "content": "Every detail is engineered for museum-quality presence on your wall.",
+                "type": "content",
+                "tag": "p",
+                "color": "var(--dm-muted-foreground)",
+                "size": "content-lg",
+                "align": "center",
+                "weight": "normal",
+                "decoration": "none",
+                "bind": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "Text-5e85911c",
+            "Text-47790494"
+          ]
+        },
+        "List-12524767": {
+          "type": "dm-list",
+          "settings": {
+            "desktop_layout": "group",
+            "mobile_layout": "carousel",
+            "columns": 3,
+            "gap": "6",
+            "gap_sm": "4",
+            "slides_per_view": 3,
+            "slides_per_view_sm": 1.15,
+            "width": "contained",
+            "speed": "300",
+            "loop": "none",
+            "autoplay": "false",
+            "autoplay_delay": 3000,
+            "pause_on_hover": "true",
+            "bind": "",
+            "media_filled": "",
+            "arrows_show": "false",
+            "arrows_position": "edges-outside",
+            "dots_show": "false",
+            "dots_style": "fluid",
+            "dots_position": "bottom-center",
+            "margin_top": "12",
+            "arrows_gap": "2",
+            "dots_size": "md",
+            "dots_show_sm": "true",
+            "thumbs_show": "false",
+            "thumbs_show_sm": "false",
+            "thumbs_position": "under",
+            "direction": "horizontal",
+            "carousel_style": "slide",
+            "stacked_variant": "default"
+          },
+          "blocks": {
+            "Card-b3702893": {
+              "type": "dm-card",
+              "settings": {
+                "bar_id": "",
+                "combination": "",
+                "padding": "0",
+                "direction": "column",
+                "gap": "0",
+                "align": "stretch",
+                "justify": "start",
+                "radius": "lg",
+                "bg": "var(--dm-card)",
+                "ring_width": "",
+                "ring_color": "",
+                "custom_styles_attrs": "data-custom-overflow data-hfx-root data-hfx-overflow",
+                "custom_styles_inline": "--dm-custom-overflow: hidden;--dm-hover-overflow: hidden;transition: overflow var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+              },
+              "blocks": {
+                "Media-2e541d73": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/1c5c7013-62ac-4b0b-a512-12cbe1d28560.webp?v=1795432221",
+                    "alt": "Custom pet portrait example",
+                    "poster": "",
+                    "aspect_ratio": "4/3",
+                    "object_position": "center",
+                    "radius": "none",
+                    "border_width": "",
+                    "border_color": "",
+                    "shadow": "none",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy",
+                    "custom_styles_attrs": "data-hfx-root data-hfx-transform",
+                    "custom_styles_inline": "--dm-hover-transform: scale(1.04);transition: transform var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                  },
+                  "blocks": {}
+                },
+                "Card-9d7d4cc0": {
+                  "type": "dm-card",
+                  "settings": {
+                    "bar_id": "",
+                    "combination": "",
+                    "padding": "6",
+                    "direction": "column",
+                    "gap": "2",
+                    "align": "stretch",
+                    "justify": "start",
+                    "radius": "none",
+                    "bg": "var(--dm-card)",
+                    "ring_width": "0px",
+                    "ring_color": "",
+                    "shadow": "none"
+                  },
+                  "blocks": {
+                    "Text-7bf62277": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Deep 1.25-inch Profile",
+                        "type": "title",
+                        "tag": "h4",
+                        "color": "var(--dm-card-foreground)",
+                        "size": "title-sm",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-2267b0fb": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Substantial stretcher bars create a gallery-ready depth that stands out from flat prints.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    },
+                    "Group-316108fa": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "0",
+                        "align": "stretch",
+                        "justify": "center",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "margin_top": "2"
+                      },
+                      "blocks": {
+                        "Badge-9faa4c70": {
+                          "type": "dm-badge",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "sm",
+                            "radius": "xl",
+                            "bg": "var(--dm-primary)",
+                            "color": "var(--dm-primary-foreground)",
+                            "custom_styles_inline": "border-radius: 9999px;"
+                          },
+                          "blocks": {
+                            "Text-02fdcd0d": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Sturdy build",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-02fdcd0d"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Badge-9faa4c70"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-7bf62277",
+                    "Text-2267b0fb",
+                    "Group-316108fa"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-2e541d73",
+                "Card-9d7d4cc0"
+              ]
+            },
+            "Card-ea02ed60": {
+              "type": "dm-card",
+              "settings": {
+                "bar_id": "",
+                "combination": "",
+                "padding": "0",
+                "direction": "column",
+                "gap": "0",
+                "align": "stretch",
+                "justify": "start",
+                "radius": "lg",
+                "bg": "var(--dm-card)",
+                "ring_width": "",
+                "ring_color": "",
+                "custom_styles_attrs": "data-custom-overflow data-hfx-root data-hfx-overflow",
+                "custom_styles_inline": "--dm-custom-overflow: hidden;--dm-hover-overflow: hidden;transition: overflow var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+              },
+              "blocks": {
+                "Media-51354ccb": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/510d0bbe-6b24-4b7b-b2fb-8c6978d9bdf6.webp?v=1795432221",
+                    "alt": "Custom pet portrait example",
+                    "poster": "",
+                    "aspect_ratio": "4/3",
+                    "object_position": "center",
+                    "radius": "none",
+                    "border_width": "",
+                    "border_color": "",
+                    "shadow": "none",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy",
+                    "custom_styles_attrs": "data-hfx-root data-hfx-transform",
+                    "custom_styles_inline": "--dm-hover-transform: scale(1.04);transition: transform var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                  },
+                  "blocks": {}
+                },
+                "Card-bbca3d0b": {
+                  "type": "dm-card",
+                  "settings": {
+                    "bar_id": "",
+                    "combination": "",
+                    "padding": "6",
+                    "direction": "column",
+                    "gap": "2",
+                    "align": "stretch",
+                    "justify": "start",
+                    "radius": "none",
+                    "bg": "var(--dm-card)",
+                    "ring_width": "0px",
+                    "ring_color": "",
+                    "shadow": "none"
+                  },
+                  "blocks": {
+                    "Text-311e93df": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Fade-Resistant Inks",
+                        "type": "title",
+                        "tag": "h4",
+                        "color": "var(--dm-card-foreground)",
+                        "size": "title-sm",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-09f1bca1": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Vibrant full-color digital printing preserves rich earth tones and fine subject details for years.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    },
+                    "Group-25a2d5a0": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "0",
+                        "align": "stretch",
+                        "justify": "center",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "margin_top": "2"
+                      },
+                      "blocks": {
+                        "Badge-99f5b95e": {
+                          "type": "dm-badge",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "sm",
+                            "radius": "xl",
+                            "bg": "var(--dm-primary)",
+                            "color": "var(--dm-primary-foreground)",
+                            "custom_styles_inline": "border-radius: 9999px;"
+                          },
+                          "blocks": {
+                            "Text-b6e9108f": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Long lasting",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-b6e9108f"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Badge-99f5b95e"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-311e93df",
+                    "Text-09f1bca1",
+                    "Group-25a2d5a0"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-51354ccb",
+                "Card-bbca3d0b"
+              ]
+            },
+            "Card-180dd6f9": {
+              "type": "dm-card",
+              "settings": {
+                "bar_id": "",
+                "combination": "",
+                "padding": "0",
+                "direction": "column",
+                "gap": "0",
+                "align": "stretch",
+                "justify": "start",
+                "radius": "lg",
+                "bg": "var(--dm-card)",
+                "ring_width": "",
+                "ring_color": "",
+                "custom_styles_attrs": "data-custom-overflow data-hfx-root data-hfx-overflow",
+                "custom_styles_inline": "--dm-custom-overflow: hidden;--dm-hover-overflow: hidden;transition: overflow var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+              },
+              "blocks": {
+                "Media-1d00db09": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/b158a211-0169-4b31-a408-228f43ee63df.webp?v=1795432221",
+                    "alt": "Custom pet portrait example",
+                    "poster": "",
+                    "aspect_ratio": "4/3",
+                    "object_position": "center",
+                    "radius": "none",
+                    "border_width": "",
+                    "border_color": "",
+                    "shadow": "none",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "",
+                    "loading": "lazy",
+                    "custom_styles_attrs": "data-hfx-root data-hfx-transform",
+                    "custom_styles_inline": "--dm-hover-transform: scale(1.04);transition: transform var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                  },
+                  "blocks": {}
+                },
+                "Card-b59cdc86": {
+                  "type": "dm-card",
+                  "settings": {
+                    "bar_id": "",
+                    "combination": "",
+                    "padding": "6",
+                    "direction": "column",
+                    "gap": "2",
+                    "align": "stretch",
+                    "justify": "start",
+                    "radius": "none",
+                    "bg": "var(--dm-card)",
+                    "ring_width": "0px",
+                    "ring_color": "",
+                    "shadow": "none"
+                  },
+                  "blocks": {
+                    "Text-504e1e56": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Ready to Hang",
+                        "type": "title",
+                        "tag": "h4",
+                        "color": "var(--dm-card-foreground)",
+                        "size": "title-sm",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "outline_tag": "h3"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-10bd641f": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Arrives fully assembled with pre-installed hardware so you can mount it immediately.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    },
+                    "Group-85f0f618": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "0",
+                        "align": "stretch",
+                        "justify": "center",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "margin_top": "2"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-504e1e56",
+                    "Text-10bd641f",
+                    "Group-85f0f618"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-1d00db09",
+                "Card-b59cdc86"
+              ]
+            },
+            "arrow": {
+              "type": "dm-button",
+              "static": true,
+              "settings": {
+                "variant": "outline",
+                "size": "icon",
+                "href": "#",
+                "target": "_self",
+                "width": "fit",
+                "direction": "row",
+                "bg": "",
+                "color": "",
+                "border_width": "",
+                "border_color": "",
+                "bind": ""
+              },
+              "blocks": {
+                "Icon-76de9287": {
+                  "type": "dm-icon",
+                  "settings": {
+                    "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32\"/></svg>",
+                    "size": "md",
+                    "color": "inherit"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "Icon-76de9287"
+              ]
+            }
+          },
+          "block_order": [
+            "Card-b3702893",
+            "Card-ea02ed60",
+            "Card-180dd6f9"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-6c3a2f7d",
+        "List-12524767"
+      ],
+      "settings": {
+        "combination": "0",
+        "padding_top": "16",
+        "padding_top_sm": "12",
+        "padding_bottom": "16",
+        "padding_bottom_sm": "12",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-02b0e61a\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-c49531b8": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-1d65208a": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "row-reverse",
+            "gap": "24",
+            "gap_sm": "6",
+            "align": "start",
+            "justify": "start",
+            "columns": "auto",
+            "wrap": "wrap"
+          },
+          "blocks": {
+            "Group-a68f02c2": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "3",
+                "align": "start",
+                "justify": "start",
+                "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 300px;--dm-custom-min-width: 280px;"
+              },
+              "blocks": {
+                "Text-4fe711c1": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Specifications",
+                    "type": "content",
+                    "tag": "p",
+                    "color": "var(--dm-muted-foreground)",
+                    "size": "content-xs",
+                    "align": "left",
+                    "weight": "medium",
+                    "decoration": "none",
+                    "bind": "",
+                    "custom_styles_inline": "letter-spacing: 0.08em;text-transform: uppercase;"
+                  },
+                  "blocks": {}
+                },
+                "Text-723b18c5": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Built for Lasting Quality",
+                    "type": "title",
+                    "tag": "h2",
+                    "color": "",
+                    "size": "title-xl",
+                    "align": "left",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                },
+                "Text-7c15e407": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Review the technical details of our custom canvas prints.",
+                    "type": "content",
+                    "tag": "p",
+                    "color": "",
+                    "size": "content-md",
+                    "align": "left",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                },
+                "Media-eca26417": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "https://placehold.co/800x600/e8e8e8/e8e8e8?text=%20",
+                    "alt": "The product",
+                    "poster": "",
+                    "aspect_ratio": "4/3",
+                    "object_position": "center",
+                    "radius": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "shadow": "none",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "product.image",
+                    "loading": "lazy",
+                    "margin_top": "6"
+                  },
+                  "blocks": {}
+                },
+                "Button-378b27a8": {
+                  "type": "dm-button",
+                  "settings": {
+                    "variant": "primary",
+                    "size": "lg",
+                    "href": "top",
+                    "target": "_self",
+                    "width": "fit",
+                    "width_sm": "full",
+                    "direction": "row",
+                    "bg": "",
+                    "color": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "margin_top": "6",
+                    "bind": "",
+                    "custom_styles_attrs": "data-hide=\"mobile\""
+                  },
+                  "blocks": {
+                    "Text-753a3822": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Get yours",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "inherit",
+                        "size": "",
+                        "align": "center",
+                        "weight": "inherit",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-753a3822"
+                  ]
+                }
+              },
+              "block_order": [
+                "Text-4fe711c1",
+                "Text-723b18c5",
+                "Text-7c15e407",
+                "Media-eca26417",
+                "Button-378b27a8"
+              ]
+            },
+            "Group-28a0993a": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "0",
+                "align": "stretch",
+                "justify": "start",
+                "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 400px;--dm-custom-min-width: 300px;"
+              },
+              "blocks": {
+                "Group-4fd2653a": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-fb90d636": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Canvas Depth",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-1405c9fd": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "1.25 inches",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-fb90d636",
+                    "Text-1405c9fd"
+                  ]
+                },
+                "Group-c4fbed4a": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-e3cf3fd3": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Available Sizes",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-8843ca91": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "8x10 in, 12x15 in, 16x20 in",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-e3cf3fd3",
+                    "Text-8843ca91"
+                  ]
+                },
+                "Group-a4b0698e": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-380eb40a": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Frame Options",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-10354b7a": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Frame options shown above",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-380eb40a",
+                    "Text-10354b7a"
+                  ]
+                },
+                "Group-b7a6cc76": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-d8659fcb": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Proofing Process",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-11397221": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Digital proof sent via email with unlimited free revisions",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-d8659fcb",
+                    "Text-11397221"
+                  ]
+                },
+                "Group-98086d11": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-accea3ee": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Material",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-19a240bc": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Canvas stretched over a wooden frame",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-accea3ee",
+                    "Text-19a240bc"
+                  ]
+                },
+                "Group-f83d3931": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-ab8362d3": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Finish",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-9d031eae": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Fade-resistant color print",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-ab8362d3",
+                    "Text-9d031eae"
+                  ]
+                },
+                "Group-6d4a15ee": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-02136595": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Hanging Hardware",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-e5058815": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Pre-installed and ready out of the box",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-02136595",
+                    "Text-e5058815"
+                  ]
+                },
+                "Group-74c6ab27": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "row",
+                    "gap": "5",
+                    "align": "start",
+                    "justify": "start",
+                    "columns": "auto",
+                    "wrap": "nowrap",
+                    "custom_styles_attrs": "data-custom-padding-top data-custom-padding-bottom",
+                    "custom_styles_inline": "--dm-custom-padding-top: 16px;border-bottom: 1px solid var(--dm-border);--dm-custom-padding-bottom: 16px;"
+                  },
+                  "blocks": {
+                    "Text-43aabf80": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Care Instructions",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                        "custom_styles_inline": "--dm-custom-flex: 0 0 40%;--dm-custom-min-width: 0;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-dfa7e2ab": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Dust gently with a dry cloth",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-43aabf80",
+                    "Text-dfa7e2ab"
+                  ]
+                },
+                "Button-61fc5732": {
+                  "type": "dm-button",
+                  "settings": {
+                    "variant": "primary",
+                    "size": "lg",
+                    "href": "top",
+                    "target": "_self",
+                    "width": "fit",
+                    "width_sm": "full",
+                    "direction": "row",
+                    "bg": "",
+                    "color": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "margin_top": "6",
+                    "bind": "",
+                    "custom_styles_attrs": "data-hide=\"desktop\""
+                  },
+                  "blocks": {
+                    "Text-ec9e3d55": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Add to cart",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "inherit",
+                        "size": "",
+                        "align": "center",
+                        "weight": "inherit",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-ec9e3d55"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-4fd2653a",
+                "Group-c4fbed4a",
+                "Group-a4b0698e",
+                "Group-b7a6cc76",
+                "Group-98086d11",
+                "Group-f83d3931",
+                "Group-6d4a15ee",
+                "Group-74c6ab27",
+                "Button-61fc5732"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-a68f02c2",
+            "Group-28a0993a"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-1d65208a"
+      ],
+      "settings": {
+        "combination": "1",
+        "padding_top": "",
+        "padding_bottom": "",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-c49531b8\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-c895caac": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-76353545": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "column",
+            "gap": "0",
+            "align": "stretch",
+            "justify": "start"
+          },
+          "blocks": {
+            "Group-1c42e401": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "4",
+                "align": "stretch",
+                "justify": "start"
+              },
+              "blocks": {
+                "Text-4453fbfd": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Frequently Asked Questions",
+                    "type": "title",
+                    "tag": "h2",
+                    "color": "",
+                    "size": "title-xl",
+                    "align": "center",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                },
+                "Text-0ffc5e2d": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Everything you need to know about creating your custom pet portrait.",
+                    "type": "content",
+                    "tag": "p",
+                    "color": "var(--dm-muted-foreground)",
+                    "size": "content-lg",
+                    "align": "center",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "Text-4453fbfd",
+                "Text-0ffc5e2d"
+              ]
+            },
+            "Group-8317617d": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "direction_sm": "column",
+                "gap": "8",
+                "gap_sm": "2",
+                "align": "stretch",
+                "justify": "start",
+                "columns_sm": "auto",
+                "margin_top": "12",
+                "margin_top_sm": "6",
+                "custom_styles_attrs": "data-custom-max-width data-custom-margin-left data-custom-margin-right",
+                "custom_styles_inline": "--dm-custom-max-width: 768px;--dm-custom-margin-left: auto;--dm-custom-margin-right: auto;"
+              },
+              "blocks": {
+                "Accordion-aacf97d5": {
+                  "type": "dm-accordion",
+                  "settings": {
+                    "variant": "minimal",
+                    "size": "md",
+                    "allow_multiple_open": "false",
+                    "gap": "2"
+                  },
+                  "blocks": {
+                    "AccordionItem-0c8d265f": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item1",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-c63a693c": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-00a1676d": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "What if the portrait doesn't capture my pet's actual likeness?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-ab0b025a": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-00a1676d",
+                            "Icon-ab0b025a"
+                          ]
+                        },
+                        "AccordionContent-f62705e8": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-f301bc20": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "You receive a digital proof via email to review before printing, and revisions are completely free and unlimited until you are happy.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-f301bc20"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-c63a693c",
+                        "AccordionContent-f62705e8"
+                      ]
+                    },
+                    "AccordionItem-4a96cc18": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item2",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-aac1a075": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-66463457": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Is the canvas ready to hang when it arrives?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-5dd94d91": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-66463457",
+                            "Icon-5dd94d91"
+                          ]
+                        },
+                        "AccordionContent-addc06b4": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-5903949c": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "It arrives gallery-wrapped on a deep wooden frame with pre-installed hardware, ready to hang straight out of the box.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-5903949c"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-aac1a075",
+                        "AccordionContent-addc06b4"
+                      ]
+                    },
+                    "AccordionItem-8eebd12e": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item3",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-222f23bc": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-bb9616ef": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "How do I know if my photo is clear enough?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-3e699a88": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-bb9616ef",
+                            "Icon-3e699a88"
+                          ]
+                        },
+                        "AccordionContent-d1352f90": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-67460b1b": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Upload a clear, well-lit photo showing your pet's face clearly. If there are any issues, our proofing stage allows adjustments.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-67460b1b"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-222f23bc",
+                        "AccordionContent-d1352f90"
+                      ]
+                    },
+                    "AccordionItem-f13a985d": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item4",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-e8e11df4": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-60e8aee7": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "What sizes are available?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-8b5cd339": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-60e8aee7",
+                            "Icon-8b5cd339"
+                          ]
+                        },
+                        "AccordionContent-e46b75e5": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-10e64f84": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "We offer standard sizing options including 8x10, 12x15, and 16x20 inches to fit any room.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-10e64f84"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-e8e11df4",
+                        "AccordionContent-e46b75e5"
+                      ]
+                    },
+                    "AccordionItem-a22595b9": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item5",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-62a263e6": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-162881b4": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "What frame options do you offer?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-f7eedf9b": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-162881b4",
+                            "Icon-f7eedf9b"
+                          ]
+                        },
+                        "AccordionContent-69876263": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-b2a22e7c": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Frame options shown above.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-b2a22e7c"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-62a263e6",
+                        "AccordionContent-69876263"
+                      ]
+                    },
+                    "AccordionItem-5351b864": {
+                      "type": "dm-accordion-item",
+                      "settings": {
+                        "value": "item6",
+                        "default_open": "false",
+                        "bg": "",
+                        "border_color": ""
+                      },
+                      "blocks": {
+                        "AccordionTrigger-cee085a8": {
+                          "type": "dm-accordion-trigger",
+                          "settings": {
+                            "icon_animation": "rotate"
+                          },
+                          "blocks": {
+                            "Text-358bfe65": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "How do I care for my canvas over time?",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Icon-a71aabad": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z\"/></svg>",
+                                "size": "inherit",
+                                "color": "inherit"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-358bfe65",
+                            "Icon-a71aabad"
+                          ]
+                        },
+                        "AccordionContent-312725b1": {
+                          "type": "dm-accordion-content",
+                          "settings": {},
+                          "blocks": {
+                            "Text-b9d32276": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Dust gently with a dry or slightly damp cloth and keep out of direct, prolonged sunlight.",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-b9d32276"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "AccordionTrigger-cee085a8",
+                        "AccordionContent-312725b1"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "AccordionItem-0c8d265f",
+                    "AccordionItem-4a96cc18",
+                    "AccordionItem-8eebd12e",
+                    "AccordionItem-f13a985d",
+                    "AccordionItem-a22595b9",
+                    "AccordionItem-5351b864"
+                  ]
+                }
+              },
+              "block_order": [
+                "Accordion-aacf97d5"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-1c42e401",
+            "Group-8317617d"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-76353545"
+      ],
+      "settings": {
+        "combination": "0",
+        "padding_top": "16",
+        "padding_top_sm": "12",
+        "padding_bottom": "16",
+        "padding_bottom_sm": "12",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-c895caac\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-d2cceefb": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-876290dd": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "column",
+            "gap": "6",
+            "align": "center",
+            "justify": "center"
+          },
+          "blocks": {
+            "Group-1cd4d911": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "row",
+                "gap": "2",
+                "align": "center",
+                "justify": "start",
+                "columns": "auto",
+                "wrap": "nowrap"
+              },
+              "blocks": {}
+            },
+            "Group-d8454560": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "column",
+                "gap": "4",
+                "align": "stretch",
+                "justify": "start",
+                "margin_top": "4"
+              },
+              "blocks": {
+                "Text-e9226194": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Turn Your <span class=\"dm-hl\" style=\"color: var(--dm-hl-color)\">Pet Into History</span>",
+                    "type": "title",
+                    "tag": "h2",
+                    "color": "",
+                    "size": "title-xl",
+                    "align": "center",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                },
+                "Text-0b0e4749": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Transform your pet into a magnificent historical portrait with free unlimited revisions.",
+                    "type": "content",
+                    "tag": "p",
+                    "color": "var(--dm-muted-foreground)",
+                    "size": "content-lg",
+                    "align": "center",
+                    "weight": "normal",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "Text-e9226194",
+                "Text-0b0e4749"
+              ]
+            },
+            "Button-af495c7e": {
+              "type": "dm-button",
+              "settings": {
+                "variant": "primary",
+                "size": "md",
+                "href": "top",
+                "target": "_self",
+                "width": "fit",
+                "direction": "row",
+                "bg": "",
+                "color": "",
+                "border_width": "",
+                "border_color": "",
+                "margin_top": "8",
+                "margin_top_sm": "6",
+                "bind": ""
+              },
+              "blocks": {
+                "Text-1cece6fc": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "Get yours",
+                    "type": "content",
+                    "tag": "span",
+                    "color": "inherit",
+                    "size": "",
+                    "align": "left",
+                    "weight": "inherit",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "Text-1cece6fc"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-1cd4d911",
+            "Group-d8454560",
+            "Button-af495c7e"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-876290dd"
+      ],
+      "settings": {
+        "combination": "3",
+        "padding_top": "16",
+        "padding_top_sm": "12",
+        "padding_bottom": "16",
+        "padding_bottom_sm": "12",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-d2cceefb\" data-section-bg-position=\"center\""
+      }
+    },
+    "Section-d82237d4": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-b6f41756": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "row",
+            "direction_sm": "column",
+            "gap": "4",
+            "gap_sm": "2",
+            "align": "center",
+            "align_sm": "stretch",
+            "justify": "between",
+            "justify_sm": "start",
+            "columns": "auto",
+            "wrap": "nowrap",
+            "custom_styles_attrs": "data-custom-width data-custom-max-width data-custom-margin-left data-custom-margin-right",
+            "custom_styles_inline": "--dm-custom-width: 100%;--dm-custom-max-width: var(--dm-content-max-width);--dm-custom-margin-left: auto;--dm-custom-margin-right: auto;"
+          },
+          "blocks": {
+            "Group-6403d800": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "row",
+                "gap": "3",
+                "gap_sm": "2",
+                "align": "center",
+                "justify": "start",
+                "columns": "auto",
+                "wrap": "nowrap",
+                "custom_styles_attrs": "data-custom-flex data-custom-min-width data-hide=\"mobile\"",
+                "custom_styles_inline": "--dm-custom-flex: 1 1 auto;--dm-custom-min-width: 0;"
+              },
+              "blocks": {
+                "Media-6ac46ef1": {
+                  "type": "dm-media",
+                  "settings": {
+                    "src": "",
+                    "alt": "",
+                    "poster": "",
+                    "aspect_ratio": "1/1",
+                    "object_position": "center",
+                    "radius": "md",
+                    "border_width": "",
+                    "border_color": "",
+                    "overlay": "",
+                    "video_style": "minimal",
+                    "bind": "product.image",
+                    "loading": "lazy",
+                    "custom_styles_attrs": "data-custom-width data-custom-height data-custom-overflow",
+                    "custom_styles_inline": "--dm-custom-width: 56px;--dm-custom-height: 56px;--dm-custom-overflow: hidden;flex-shrink: 0;"
+                  },
+                  "blocks": {}
+                },
+                "Group-f49ecea5": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "direction_sm": "row",
+                    "gap": "0",
+                    "gap_sm": "2",
+                    "align": "stretch",
+                    "align_sm": "center",
+                    "justify": "center",
+                    "justify_sm": "between",
+                    "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                    "custom_styles_inline": "--dm-custom-flex: 1 1 auto;--dm-custom-min-width: 0;"
+                  },
+                  "blocks": {
+                    "Text-f286e465": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Lorem ipsum",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "semibold",
+                        "decoration": "none",
+                        "bind": "product.title",
+                        "custom_styles_attrs": "data-custom-flex data-custom-overflow data-custom-min-width data-custom-white-space data-custom-white-space-sm",
+                        "custom_styles_inline": "--dm-custom-flex: 1 1 auto;--dm-custom-overflow: hidden;--dm-custom-min-width: 0;--dm-custom-white-space: nowrap;text-overflow: ellipsis;--dm-custom-white-space-sm: normal;"
+                      },
+                      "blocks": {}
+                    },
+                    "Group-de069e0c": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "direction_sm": "column",
+                        "gap": "2",
+                        "gap_sm": "1",
+                        "align": "center",
+                        "justify": "start",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "custom_styles_attrs": "data-hide=\"mobile\"",
+                        "custom_styles_inline": "flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Text-048ebe1c": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "",
+                            "type": "content",
+                            "tag": "span",
+                            "color": "",
+                            "size": "title-sm",
+                            "size_sm": "title-xs",
+                            "align": "left",
+                            "weight": "bold",
+                            "decoration": "none",
+                            "bind": "product.price",
+                            "custom_styles_inline": "font-variant-numeric: tabular-nums;"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-aaa1b03f": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "",
+                            "type": "content",
+                            "tag": "span",
+                            "color": "var(--dm-muted-foreground)",
+                            "size": "title-xs",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "line-through",
+                            "bind": "product.compare_at_price",
+                            "custom_styles_inline": "font-variant-numeric: tabular-nums;"
+                          },
+                          "blocks": {}
+                        },
+                        "Badge-c6ab8446": {
+                          "type": "dm-badge",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "lg",
+                            "radius": "sm",
+                            "bg": "",
+                            "color": ""
+                          },
+                          "blocks": {
+                            "Text-5a2bea55": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Save <span class=\"dm-hl\" data-bind=\"variant.discount_percentage\" data-dm-product-id=\"__DM_PID__\">__DM_P_DISCOUNT_PCT__</span>",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "inherit",
+                                "size": "",
+                                "align": "left",
+                                "weight": "semibold",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_inline": "font-variant-numeric: tabular-nums;"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-5a2bea55"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Text-048ebe1c",
+                        "Text-aaa1b03f",
+                        "Badge-c6ab8446"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-f286e465",
+                    "Group-de069e0c"
+                  ]
+                }
+              },
+              "block_order": [
+                "Media-6ac46ef1",
+                "Group-f49ecea5"
+              ]
+            },
+            "Group-9617cd59": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "row",
+                "gap": "3",
+                "align": "center",
+                "justify": "end",
+                "columns": "auto",
+                "wrap": "nowrap",
+                "custom_styles_inline": "flex-shrink: 0;"
+              },
+              "blocks": {
+                "Button-67cc143b": {
+                  "type": "dm-button",
+                  "settings": {
+                    "action": "add-to-cart",
+                    "variant": "primary",
+                    "size": "md",
+                    "size_sm": "lg",
+                    "href": "#",
+                    "target": "_self",
+                    "width": "fit",
+                    "width_sm": "full",
+                    "direction": "row",
+                    "bg": "",
+                    "color": "",
+                    "border_width": "",
+                    "border_color": "",
+                    "bind": ""
+                  },
+                  "blocks": {
+                    "Text-9bc7be58": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Add to cart",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "inherit",
+                        "size": "",
+                        "align": "center",
+                        "weight": "inherit",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    },
+                    "Text-1e2667d1": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "-",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "inherit",
+                        "size": "",
+                        "align": "center",
+                        "weight": "inherit",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-hide=\"desktop\""
+                      },
+                      "blocks": {}
+                    },
+                    "Text-50c89aaa": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "$0.00",
+                        "type": "content",
+                        "tag": "span",
+                        "color": "inherit",
+                        "size": "",
+                        "align": "center",
+                        "weight": "inherit",
+                        "decoration": "none",
+                        "bind": "product.price",
+                        "custom_styles_attrs": "data-hide=\"desktop\""
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "Text-9bc7be58",
+                    "Text-1e2667d1",
+                    "Text-50c89aaa"
+                  ]
+                }
+              },
+              "block_order": [
+                "Button-67cc143b"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-6403d800",
+            "Group-9617cd59"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-b6f41756"
+      ],
+      "settings": {
+        "combination": "0",
+        "padding_top": "0",
+        "padding_bottom": "0",
+        "padding_left": "0",
+        "padding_right": "0",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "product",
+        "selected_product": "",
+        "custom_styles_attrs": "data-custom-left data-custom-right data-custom-bottom data-custom-z-index data-custom-position data-custom-padding-top data-custom-padding-left data-custom-padding-right data-custom-padding-bottom data-custom-padding-top-sm data-custom-padding-left-sm data-custom-padding-right-sm data-custom-padding-bottom-sm id=\"dm-sec-Section-d82237d4\" data-section-bg-position=\"center\"",
+        "custom_styles_inline": "--dm-custom-left: 0;--dm-custom-right: 0;--dm-custom-bottom: 0;--dm-custom-z-index: 50;--dm-custom-position: fixed;box-shadow: 0 -4px 16px rgba(0,0,0,0.08);--dm-custom-padding-top: var(--dm-space-3);border-color: var(--dm-border);--dm-custom-padding-left: var(--dm-space-5);--dm-custom-padding-right: var(--dm-space-5);--dm-fx-reveal: on-scroll;--dm-custom-padding-bottom: var(--dm-space-3);background-color: var(--dm-background);border-top-style: solid;border-top-width: 1px;--dm-custom-padding-top-sm: 8px;--dm-custom-padding-left-sm: 12px;--dm-custom-padding-right-sm: 12px;--dm-custom-padding-bottom-sm: 8px;"
+      }
+    }
+  },
+  "order": [
+    "dm-head",
+    "Section-c40c934a",
+    "Section-3549101b",
+    "Section-e51e3dd1",
+    "Section-02b0e61a",
+    "Section-c49531b8",
+    "Section-c895caac",
+    "Section-d2cceefb",
+    "Section-d82237d4"
+  ]
+}

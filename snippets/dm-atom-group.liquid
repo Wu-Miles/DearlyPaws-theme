@@ -1,0 +1,121 @@
+{%- comment -%}
+  Shared markup for the `group` atom — the single source of truth for
+  what this atom renders. Two callers, and they must not drift:
+    - blocks/dm-group.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter        — as {% render %} inside a parent's
+                                  dm_inline setting, when nesting would
+                                  otherwise blow Shopify's depth cap of 8
+
+  Params are flat (not a settings object) because Liquid has no object
+  literal, so the inline emitter can only pass key: value pairs.
+  Slot content arrives PRE-RENDERED as string params (children, …): a
+  snippet can never run `content_for`, so the caller captures it.
+
+  No defaults here, deliberately. A {% schema %} `default` is an EDITOR
+  seed — it populates the JSON when a merchant adds a block — NOT a
+  render-time fallback. Our templates are machine-generated, so a setting
+  the emitter omits (`omitValue`) is simply absent and reads blank. Both
+  callers take their values from that same emitter map, so re-declaring
+  defaults here would invent attributes that never render today.
+{%- endcomment -%}
+{%- comment -%}
+  `action` swaps this Group's tag from <div> to a real <form> — a newsletter or
+  contact capture. Shopify's customer form tag emits no CSRF token, only
+  `form_type` + `utf8` hidden inputs, so there is nothing Liquid-only about a
+  customer form and no wrapper atom is needed.
+
+  Hand-rolled rather than wrapped in the Liquid `form` tag on purpose: that tag
+  takes its attributes as NAMED ARGS, and Liquid forbids a conditional inside a
+  tag's arg list — so the whole conditional data-attr list below would have to
+  be duplicated into two branches. The tag name is just a string here, so one
+  list serves both. The only thing the form tag gives up is
+  `form.posted_successfully?`, which we don't need: dm-dropmagic.js stamps
+  `data-form-state` on a successful POST, and on the `?customer_posted=true`
+  reload that a JS-less native submit lands on.
+
+  (Deliberately no Liquid tag delimiters in this comment — an unclosed block tag
+  inside a comment is a parser hazard.)
+
+  Forms can't nest — an `action` Group inside another one is invalid HTML.
+{%- endcomment -%}
+{%- liquid
+  assign tag = 'div'
+  if action != blank and action != 'none'
+    assign tag = 'form'
+  endif
+-%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<{{ tag }}
+  data-atom-type="group"
+  {%- comment -%} The cart's discount form is not a customer POST: dm-cart.js
+     applies the code to the cart. Without JS it GETs /checkout?discount=CODE,
+     which Shopify applies at checkout. {%- endcomment -%}
+  {% if tag == 'form' and action == 'discount' %}method="get" action="/checkout" data-form-action="discount" novalidate{% elsif tag == 'form' %}method="post" action="/contact#contact_form" accept-charset="UTF-8" data-form-action="{{ action }}"{% endif %}
+  {% if direction != blank %}data-flex-direction="{{ direction }}"{% endif %}
+  {% if direction_sm != blank %}data-flex-direction-sm="{{ direction_sm }}"{% endif %}
+  {% if gap != blank %}data-flex-gap="{{ gap }}"{% endif %}
+  {% if gap_sm != blank %}data-flex-gap-sm="{{ gap_sm }}"{% endif %}
+  {% if align != blank %}data-flex-align="{{ align }}"{% endif %}
+  {% if align_sm != blank %}data-flex-align-sm="{{ align_sm }}"{% endif %}
+  {% if justify != blank %}data-flex-justify="{{ justify }}"{% endif %}
+  {% if justify_sm != blank %}data-flex-justify-sm="{{ justify_sm }}"{% endif %}
+  {%- comment -%} Row-only attrs stay off a column / stack host, at each
+     breakpoint — the canvas trims them (`trimRowOnlyFlexAttrs`) and so must the
+     storefront. Publish drops the settings too (`trimRowOnlyFlexSettings`), but
+     Shopify fills an ABSENT block setting from its schema default, so
+     `columns: auto` / `wrap: nowrap` came back on every column host and
+     `[data-flex-direction='column']:not([data-flex-columns])` (gap → per-child
+     margin, what lets `data-mt` replace a slot's gap) never matched: a child's
+     margin-top landed ON TOP of the gap. `columns_sm: auto` survives — it is the
+     reset that takes a desktop grid back to flex. {%- endcomment -%}
+  {%- liquid
+    assign dm_col = false
+    if direction == 'column' or direction == 'stack'
+      assign dm_col = true
+    endif
+    assign dm_dir_sm = direction_sm
+    if dm_dir_sm == blank
+      assign dm_dir_sm = direction
+    endif
+    assign dm_col_sm = false
+    if dm_dir_sm == 'column' or dm_dir_sm == 'stack'
+      assign dm_col_sm = true
+    endif
+  -%}
+  {% if columns != blank and dm_col == false %}data-flex-columns="{{ columns }}"{% endif %}
+  {% if columns_sm != blank %}{% if dm_col_sm == false or columns_sm == 'auto' %}data-flex-columns-sm="{{ columns_sm }}"{% endif %}{% endif %}
+  {% if wrap != blank and dm_col == false %}data-flex-wrap="{{ wrap }}"{% endif %}
+  {% if wrap_sm != blank and dm_col_sm == false %}data-flex-wrap-sm="{{ wrap_sm }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ children }}
+  {%- comment -%} Hidden fields AFTER the children: a column host spaces its
+     items with `> *:not(:first-child) { margin-top }`, and leading inputs made
+     the first visible field a non-first child, so it took a gap the canvas
+     form (no hidden inputs) never shows. {%- endcomment -%}
+  {%- if tag == 'form' and action == 'discount' -%}
+    {%- comment -%} The codes already on the cart, each a remove chip
+       (dm-cart.js), then the error line dm-cart.js fills from the runtime
+       strings when a code doesn't apply. Canvas twin: group/render.tsx. {%- endcomment -%}
+    <div data-discount-codes>
+      {%- for dm_discount in cart.discount_applications -%}
+        {%- if dm_discount.type == 'discount_code' -%}
+          <button type="button" class="dm-discount-chip" data-discount-code="{{ dm_discount.title | escape }}" aria-label="{% render 'dm-runtime-string', key: 'removeDiscount' %} {{ dm_discount.title | escape }}">
+            <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M243.31 136 144 36.69A15.86 15.86 0 0 0 132.69 32H40a8 8 0 0 0-8 8v92.69A15.86 15.86 0 0 0 36.69 144L136 243.31a16 16 0 0 0 22.63 0l84.68-84.68a16 16 0 0 0 0-22.63ZM84 96a12 12 0 1 1 12-12 12 12 0 0 1-12 12Z"/></svg>
+            <span>{{ dm_discount.title | escape }}</span>
+            <svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z"/></svg>
+          </button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <p data-form-error role="alert"></p>
+  {%- elsif tag == 'form' -%}
+    <input type="hidden" name="form_type" value="customer">
+    <input type="hidden" name="utf8" value="✓">
+    <p data-form-success>{{ success_message | escape }}</p>
+  {%- endif -%}
+</{{ tag }}>

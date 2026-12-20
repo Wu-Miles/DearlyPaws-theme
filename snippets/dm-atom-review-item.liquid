@@ -1,0 +1,227 @@
+{%- comment -%}
+  Shared markup for the `review-item` atom — one review card inside a
+  `dm-reviews` widget. Two callers, and they must not drift:
+    - blocks/dm-review-item.liquid — as a Shopify theme block (shallow)
+    - the inline emitter           — as {% render %} inside a parent's
+                                     dm_inline setting (deep trees)
+
+  Mirrors `review-item/render.tsx`: same element, classes and `data-text-*`
+  levels, so the kit styles both surfaces from dm-theme.css. Honesty rules
+  (docs/architecture/reviews-widget.html): the verified mark shows only for a
+  store review; an imported review always carries its source line; no name,
+  face or date is ever invented (the name falls back to "<Source> buyer" /
+  "Customer", the date line is omitted). The avatar is the reviewer's photo
+  when the review carries one (`avatar`, D153: faces on reviews, founder
+  2026-11-21/22), else initials of a real name, else a neutral glyph. Labels come from the runtime strings
+  table in the shopper's language (`dm-runtime-string`; English = REVIEW_COPY
+  in src/utils/builder/reviews.ts).
+
+  Params are flat; no defaults here (see the other dm-atom-* snippets).
+{%- endcomment -%}
+{%- liquid
+  assign stars = rating | default: 5 | plus: 0
+  if stars < 1
+    assign stars = 1
+  endif
+  if stars > 5
+    assign stars = 5
+  endif
+  assign photo_count = 0
+  if photo1 != blank
+    assign photo_count = photo_count | plus: 1
+  endif
+  if photo2 != blank
+    assign photo_count = photo_count | plus: 1
+  endif
+  if photo3 != blank
+    assign photo_count = photo_count | plus: 1
+  endif
+  if photo4 != blank
+    assign photo_count = photo_count | plus: 1
+  endif
+  assign has_date = false
+  assign date_parts = date | strip | split: '-'
+  if date_parts.size == 3 and date_parts[0].size == 4 and date_parts[1].size == 2 and date_parts[2].size == 2
+    assign has_date = true
+  endif
+  assign author_label = author | strip
+  if author_label == blank
+    if source == 'imported' and source_label != blank
+      capture dm_buyer
+        render 'dm-runtime-string', key: 'buyer'
+      endcapture
+      assign author_label = source_label | strip | append: ' ' | append: dm_buyer
+    else
+      capture author_label
+        render 'dm-runtime-string', key: 'customer'
+      endcapture
+    endif
+  endif
+  comment
+    Initials from a REAL name only (twin of `reviewInitials`): first letter
+    of the first and last word. No name → a neutral glyph, never letters from
+    the "<Source> buyer" fallback.
+  endcomment
+  assign initials = ''
+  assign dm_first = ''
+  assign dm_last = ''
+  assign dm_named = 0
+  assign name_words = author | strip | split: ' '
+  for dm_word in name_words
+    comment
+      Words that start with a digit are not the name: "Dolores K., 68" → "DK".
+    endcomment
+    assign dm_c = dm_word | slice: 0
+    if '0123456789' contains dm_c
+      continue
+    endif
+    if dm_named == 0
+      assign dm_first = dm_c
+    else
+      assign dm_last = dm_c
+    endif
+    assign dm_named = dm_named | plus: 1
+  endfor
+  if dm_named > 0
+    assign initials = dm_first | append: dm_last | upcase
+  endif
+  comment
+    First-paint date (dm-reviews.js reprints it in the page locale with
+    Intl): month first in English ("Nov 12, 2026"), day first otherwise.
+  endcomment
+  assign dm_date_format = '%-d %b %Y'
+  assign dm_lang = request.locale.iso_code | default: 'en' | slice: 0, 2
+  if dm_lang == 'en'
+    assign dm_date_format = '%b %-d, %Y'
+  endif
+-%}
+{%- capture dm_photo_alt -%}{%- render 'dm-runtime-string', key: 'photoFromReview' -%}{%- endcapture -%}
+<dm-review-item
+  data-atom-type="review-item"
+  data-review-rating="{{ stars }}"
+  data-review-photos="{{ photo_count }}"
+  {% if has_date %}data-review-date="{{ date | strip | escape }}"{% endif %}
+  {% if source != blank %}data-review-source="{{ source }}"{% endif %}
+  {% if recommends == 'yes' or recommends == 'no' %}data-review-recommends="{{ recommends }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  <div class="dm-review__aside">
+    {%- assign dm_avatar = avatar | strip -%}
+    <span class="dm-review__avatar" aria-hidden="true"{% if dm_avatar != blank %} data-review-face{% elsif initials != blank %} data-review-initials{% endif %}>
+      {%- if dm_avatar != blank -%}<img src="{{ dm_avatar | escape }}" alt="" loading="lazy">{%- elsif initials != blank -%}{{ initials | escape }}{%- else -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor"></circle><path d="M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="currentColor"></path></svg>{%- endif -%}
+    </span>
+    <div class="dm-review__who">
+      <span class="dm-review__author" data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="semibold">{{ author_label | escape }}</span>
+      {%- if verified == 'true' and source != 'imported' -%}
+        <span class="dm-review__verified" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="semibold"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{% render 'dm-runtime-string', key: 'verifiedBuyer' %}</span>
+      {%- endif -%}
+      {%- if has_date -%}
+        <span class="dm-review__when" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal">{{ date | strip | date: dm_date_format }}</span>
+      {%- endif -%}
+      {%- if source == 'imported' -%}
+        <span class="dm-review__source" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal">{% if source_label != blank %}{% render 'dm-runtime-string', key: 'importedFrom' %} {{ source_label | strip | escape }}{% else %}{% render 'dm-runtime-string', key: 'importedReview' %}{% endif %}</span>
+      {%- endif -%}
+    </div>
+    {%- comment -%} Reviewer profile — twin of render.tsx: only what the review carries. {%- endcomment -%}
+    {%- assign dm_reviewing = reviewing | strip -%}
+    {%- assign dm_profile = profile | strip -%}
+    {%- if dm_reviewing != blank or recommends == 'yes' or recommends == 'no' or dm_profile != blank -%}
+      <div class="dm-review__profile">
+        {%- if dm_reviewing != blank -%}
+          <div class="dm-review__reviewing" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal">
+            {%- if reviewing_image != blank -%}<img class="dm-review__reviewing-img" src="{{ reviewing_image | strip | escape }}" alt="" loading="lazy">{%- endif -%}
+            <span class="dm-review__reviewing-text"><span class="dm-review__reviewing-label">{% render 'dm-runtime-string', key: 'reviewing' %}</span><span class="dm-review__reviewing-name">{{ dm_reviewing | escape }}</span></span>
+          </div>
+        {%- endif -%}
+        {%- if recommends == 'yes' or recommends == 'no' -%}
+          <span class="dm-review__recommend" data-recommend="{{ recommends }}" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"></circle>{%- if recommends == 'yes' -%}<path d="M8 11h1.6l2.5-4.3c.3-.5 1-.6 1.4-.2.3.3.4.7.3 1.1L13.3 10h3.1c.8 0 1.4.8 1.2 1.6l-.9 4.2c-.1.7-.7 1.2-1.4 1.2H9.6A1.6 1.6 0 0 1 8 15.4V11Zm-2 0h1v6H6a.5.5 0 0 1-.5-.5v-5A.5.5 0 0 1 6 11Z"></path>{%- else -%}<path d="M16 13h-1.6l-2.5 4.3c-.3.5-1 .6-1.4.2-.3-.3-.4-.7-.3-1.1l.5-2.4H7.6c-.8 0-1.4-.8-1.2-1.6l.9-4.2C7.4 7.5 8 7 8.7 7h5.7c.9 0 1.6.7 1.6 1.6V13Zm2 0h-1V7h1c.3 0 .5.2.5.5v5c0 .3-.2.5-.5.5Z"></path>{%- endif -%}</svg>{%- if recommends == 'yes' -%}{% render 'dm-runtime-string', key: 'recommendYes' %}{%- else -%}{% render 'dm-runtime-string', key: 'recommendNo' %}{%- endif -%}</span>
+        {%- endif -%}
+        {%- if dm_profile != blank -%}
+          <dl class="dm-review__facts" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal">
+            {%- assign dm_lines = dm_profile | newline_to_br | split: '<br />' -%}
+            {%- for dm_line in dm_lines -%}
+              {%- assign dm_fact = dm_line | strip -%}
+              {%- if dm_fact == blank -%}{%- continue -%}{%- endif -%}
+              {%- if dm_fact contains ':' -%}
+                {%- assign dm_label = dm_fact | split: ':' | first | strip -%}
+                {%- assign dm_raw_label = dm_fact | split: ':' | first -%}
+                {%- assign dm_value = dm_fact | remove_first: dm_raw_label | remove_first: ':' | strip -%}
+                <div class="dm-review__fact">{%- if dm_label != blank -%}<dt>{{ dm_label | escape }}</dt>{%- endif -%}<dd>{{ dm_value | escape }}</dd></div>
+              {%- else -%}
+                <div class="dm-review__fact"><dd>{{ dm_fact | escape }}</dd></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="dm-review__main">
+    <div class="dm-review__head">
+      <dm-star-rating data-atom-type="star-rating" data-star-rating-size="sm" aria-hidden="true">
+        {%- for i in (1..5) -%}
+          <span class="dm-star">
+            <svg class="dm-star-empty" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg>
+            <svg class="dm-star-filled" viewBox="0 0 24 24" aria-hidden="true" style="clip-path: inset(0 {% if i <= stars %}0{% else %}100{% endif %}% 0 0)"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg>
+          </span>
+        {%- endfor -%}
+      </dm-star-rating>
+      <span class="dm-review__sr">{% render 'dm-runtime-string', key: 'starsOutOf5', n: stars %}</span>
+      {%- if has_date -%}
+        <span class="dm-review__date" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal">{{ date | strip | date: dm_date_format }}</span>
+      {%- endif -%}
+    </div>
+    {%- if title != blank -%}
+      <p class="dm-review__title" data-text-type="title" data-text-tag="h5" data-text-size="title-xs" data-text-weight="normal">{{ title | strip | escape }}</p>
+    {%- endif -%}
+    {%- if body != blank -%}
+      <p class="dm-review__body" data-text-type="content" data-text-tag="p" data-text-size="content-md" data-text-weight="normal">{{ body | escape }}</p>
+      {%- comment -%} The cut text's trimmed copy (word end, no trailing punctuation, "…"): dm-reviews.js fills it. {%- endcomment -%}
+      <p class="dm-review__excerpt" aria-hidden="true" data-text-type="content" data-text-tag="p" data-text-size="content-md" data-text-weight="normal"></p>
+      {%- comment -%} "Read more" hook (the widget's `body_lines` clamp): dm-reviews.js labels + toggles it; CSS shows it only on a cut text. {%- endcomment -%}
+      <button type="button" class="dm-review__more" data-review-more data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="medium"></button>
+    {%- endif -%}
+    {%- if photo_count > 0 -%}
+      <div class="dm-review__photos">
+        {%- if photo1 != blank -%}<img class="dm-review__photo" src="{{ photo1 | escape }}" alt="{{ dm_photo_alt }}" loading="lazy">{%- endif -%}
+        {%- if photo2 != blank -%}<img class="dm-review__photo" src="{{ photo2 | escape }}" alt="{{ dm_photo_alt }}" loading="lazy">{%- endif -%}
+        {%- if photo3 != blank -%}<img class="dm-review__photo" src="{{ photo3 | escape }}" alt="{{ dm_photo_alt }}" loading="lazy">{%- endif -%}
+        {%- if photo4 != blank -%}<img class="dm-review__photo" src="{{ photo4 | escape }}" alt="{{ dm_photo_alt }}" loading="lazy">{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- comment -%}
+    The review app's footer (D135), twin of render.tsx: "Was this helpful?"
+    with its vote count (a local toggle: dm-reviews.js flips aria-pressed,
+    CSS swaps the count for count + 1), then the store's reply, signed
+    `reply_author` or the store's name. Absent when the review has neither.
+  {%- endcomment -%}
+  {%- assign dm_helpful = helpful | strip -%}
+  {%- assign dm_reply = reply | strip -%}
+  {%- if dm_helpful != blank or dm_reply != blank -%}
+    <div class="dm-review__foot">
+      {%- if dm_helpful != blank -%}
+        {%- assign dm_helpful_n = dm_helpful | plus: 0 -%}
+        {%- if dm_helpful_n < 0 -%}{%- assign dm_helpful_n = 0 -%}{%- endif -%}
+        <div class="dm-review__helpful" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal">
+          <span class="dm-review__helpful-label">{% render 'dm-runtime-string', key: 'wasHelpful' %}</span>
+          <button type="button" class="dm-review__helpful-btn" data-review-helpful aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg><span class="dm-review__sr">{% render 'dm-runtime-string', key: 'helpful' %}</span><span class="dm-review__helpful-n">{{ dm_helpful_n }}</span><span class="dm-review__helpful-n1">{{ dm_helpful_n | plus: 1 }}</span></button>
+        </div>
+      {%- endif -%}
+      {%- if dm_reply != blank -%}
+        {%- assign dm_reply_who = reply_author | strip -%}
+        {%- if dm_reply_who == blank -%}{%- assign dm_reply_who = shop.name | strip -%}{%- endif -%}
+        {%- if dm_reply_who != blank -%}
+          {%- capture dm_reply_line -%}{% render 'dm-runtime-string', key: 'replyFrom' %}{%- endcapture -%}
+          {%- assign dm_reply_line = dm_reply_line | replace: '{name}', dm_reply_who -%}
+        {%- else -%}
+          {%- capture dm_reply_line -%}{% render 'dm-runtime-string', key: 'storeReply' %}{%- endcapture -%}
+        {%- endif -%}
+        <div class="dm-review__reply">
+          <p class="dm-review__reply-who" data-text-type="content" data-text-tag="p" data-text-size="content-xs" data-text-weight="semibold">{{ dm_reply_line | escape }}</p>
+          <p class="dm-review__reply-text" data-text-type="content" data-text-tag="p" data-text-size="content-sm" data-text-weight="normal">{{ dm_reply | escape }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</dm-review-item>

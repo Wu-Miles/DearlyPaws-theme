@@ -1,0 +1,44 @@
+{%- comment -%}
+  Shared markup for the `value-bar` atom (a bar drawn TO SCALE) — the single
+  source of truth for what this atom renders. Two callers, and they must not
+  drift:
+    - blocks/dm-value-bar.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter          — as {% render %} inside a parent's
+                                    dm_inline setting (deep trees)
+  Mirrors `atoms/value-bar/render.tsx`: host → fill (+ part) → cap. The cap is
+  the bar's figure (pre-rendered `children`). No length is written here:
+  dm-value-bar.js reads every bar of the section's axis and sets
+  `--dm-bar-ratio` / `--dm-bar-reserve` / `--dm-bar-seg`, so the store draws
+  exactly what the canvas does. Until it runs the fill is empty.
+  No defaults here — an omitted setting reads blank and its guard drops the
+  attribute (see dm-atom-progress-bar.liquid).
+{%- endcomment -%}
+{%- capture style -%}
+  {%- if fill_color != blank %}--dm-bar-fill: {{ fill_color }};{% endif -%}
+  {%- if segment_color != blank %}--dm-bar-segment: {{ segment_color }};{% endif -%}
+{%- endcapture -%}
+{%- capture all_inline -%}{{ style | strip }}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-value-bar
+  data-atom-type="value-bar"
+  {% if orientation != blank %}data-bar-orientation="{{ orientation }}"{% endif %}
+  {% if size != blank %}data-bar-size="{{ size }}"{% endif %}
+  {% if size_sm != blank %}data-bar-size-sm="{{ size_sm }}"{% endif %}
+  {% if axis != blank %}data-bar-axis="{{ axis }}"{% endif %}
+  {% if value != blank %}data-bar-value="{{ value | escape }}"{% endif %}
+  {% if segment != blank %}data-bar-segment="{{ segment | escape }}"{% endif %}
+  {% if radius != blank %}data-bar-radius="{{ radius }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  <div data-bar-fill aria-hidden="true">
+    {%- if segment != blank -%}
+      <div data-bar-segment>
+        {%- if segment_label != blank -%}<span data-bar-segment-label>{{ segment_label | escape }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div data-bar-cap>{{ children }}</div>
+</dm-value-bar>

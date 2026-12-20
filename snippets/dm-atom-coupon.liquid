@@ -1,0 +1,44 @@
+{%- comment -%}
+  Shared markup for the `coupon` atom — the single source of truth for what
+  this atom renders. Two callers, and they must not drift:
+    - blocks/dm-coupon.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter       — as a render inside a parent's dm_inline setting
+
+  Params are flat. No defaults here (see dm-atom-group.liquid): a setting the
+  emitter omits reads blank.
+
+  The `coupon.*` binds inside it are client-runtime values (like delivery.*):
+  dm-coupon.js fills the code, its value and the selected variant's price
+  after it, live per variant. An empty code renders the host with
+  `data-coupon-empty` (hidden by dm-theme.css), never a blank ticket.
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product | default: product
+  assign coupon_code = code | strip
+-%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-coupon
+  data-atom-type="coupon"
+  data-coupon-code="{{ coupon_code | escape }}"
+  {% if coupon_code == blank %}data-coupon-empty{% endif %}
+  {% if discount_type != blank %}data-coupon-type="{{ discount_type }}"{% endif %}
+  {% if discount_value != blank %}data-coupon-value="{{ discount_value | escape }}"{% endif %}
+  {% if p != blank %}data-dm-product-id="{{ p.id }}"{% endif %}
+  {% if direction != blank %}data-flex-direction="{{ direction }}"{% endif %}
+  {% if direction_sm != blank %}data-flex-direction-sm="{{ direction_sm }}"{% endif %}
+  {% if gap != blank %}data-flex-gap="{{ gap }}"{% endif %}
+  {% if gap_sm != blank %}data-flex-gap-sm="{{ gap_sm }}"{% endif %}
+  {% if align != blank %}data-flex-align="{{ align }}"{% endif %}
+  {% if align_sm != blank %}data-flex-align-sm="{{ align_sm }}"{% endif %}
+  {% if justify != blank %}data-flex-justify="{{ justify }}"{% endif %}
+  {% if justify_sm != blank %}data-flex-justify-sm="{{ justify_sm }}"{% endif %}
+  {% if wrap != blank %}data-flex-wrap="{{ wrap }}"{% endif %}
+  {% if wrap_sm != blank %}data-flex-wrap-sm="{{ wrap_sm }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ children }}
+</dm-coupon>

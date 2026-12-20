@@ -1,0 +1,81 @@
+{%- comment -%}
+  Shared markup for the `rating-summary` atom — mirrors
+  atoms/rating-summary/render.tsx (same element, classes and hooks). The
+  numbers (`summary_*`) are BAKED by the publish transpiler — from the page's
+  ReviewItems (summarizeReviews), or, with `source: 'app'`, from the
+  merchant's own review-app numbers (`app_average` / `app_count`, label
+  `app_label`, and the platform's brand mark `platform_mark`, baked as SVG
+  from src/utils/builder/platform-marks.ts) — so the first paint is complete; dm-rating-summary.js
+  recomputes them in the browser from the same inputs.
+  Two callers: blocks/dm-rating-summary.liquid and the inline emitter.
+{%- endcomment -%}
+{%- liquid
+  assign count = summary_count | default: 0 | plus: 0
+  assign count_display = summary_count_display | default: count
+  assign dist = summary_dist | default: '0,0,0,0,0' | split: ','
+  assign shares = summary_shares | default: '0,0,0,0,0' | split: ','
+  assign avg_stars = summary_stars | default: 0
+  assign star_size = 'sm'
+  if layout == 'snapshot' or size == 'md'
+    assign star_size = 'md'
+  endif
+  if count == 1
+    capture dm_noun
+      render 'dm-runtime-string', key: 'reviewOne'
+    endcapture
+  else
+    capture dm_noun
+      render 'dm-runtime-string', key: 'reviewMany'
+    endcapture
+  endif
+-%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-rating-summary
+  data-atom-type="rating-summary"
+  data-rating-count="{{ count }}"
+  {% if count > 0 %}aria-label="{% render 'dm-runtime-string', key: 'ratingAria', avg: summary_average, n: count_display, reviews: dm_noun %}{% if app_label != blank %} {{ app_label | escape }}{% endif %}{% if platform_mark != blank and platform_label != blank %}, {{ platform_label | escape }}{% endif %}"{% endif %}
+  {% if layout != blank %}data-rating-layout="{{ layout }}"{% endif %}
+  {% if size != blank %}data-rating-size="{{ size }}"{% endif %}
+  {% if show_average != blank %}data-rating-average-show="{{ show_average }}"{% endif %}
+  {% if show_count != blank %}data-rating-count-show="{{ show_count }}"{% endif %}
+  {% if when_empty != blank %}data-rating-empty="{{ when_empty }}"{% endif %}
+  {% if link != blank %}data-rating-link="{{ link }}"{% endif %}
+  {% if source != blank %}data-rating-source="{{ source }}"{% endif %}
+  {% if app_average != blank %}data-rating-app-average="{{ app_average | escape }}"{% endif %}
+  {% if app_count != blank %}data-rating-app-count="{{ app_count | escape }}"{% endif %}
+  {% if platform_mark != blank %}data-rating-platform="{{ platform | escape }}" data-rating-platform-label="{{ platform_label | escape }}"{% endif %}
+  {% if mark_tone != blank %}data-rating-mark-tone="{{ mark_tone }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {%- if platform_mark != blank -%}<span class="dm-rating-summary__mark">{{ platform_mark }}</span>{%- endif -%}
+  <span class="dm-rating-summary__score">
+    <span class="dm-rating-summary__average" data-rating-average>{% if count > 0 %}{{ summary_average }}{% endif %}</span>
+    <span class="dm-reviews__stars" data-rating-stars style="--dm-reviews-avg: {{ avg_stars }}">
+      <dm-star-rating data-atom-type="star-rating" data-star-rating-size="{{ star_size }}" aria-hidden="true">
+        {%- for i in (1..5) -%}
+          <span class="dm-star"><svg class="dm-star-empty" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg><svg class="dm-star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg></span>
+        {%- endfor -%}
+      </dm-star-rating>
+    </span>
+    <span class="dm-rating-summary__count" data-rating-count-label>{%- if count > 0 -%}{%- if layout == 'snapshot' -%}{%- render 'dm-runtime-string', key: 'basedOn', n: count_display, reviews: dm_noun -%}{%- else -%}{%- render 'dm-runtime-string', key: 'reviewCount', n: count_display, reviews: dm_noun -%}{%- endif -%}{%- endif -%}</span>
+    {%- comment -%} A label typed with a leading "·" shows the dot as the label's own ::before (dm-theme.css § mobile review 2), so a wrapped label never starts its line with it. {%- endcomment -%}
+    {%- if app_label != blank -%}{%- assign source_label = app_label | strip -%}{%- assign source_first = source_label | slice: 0 -%}{%- assign source_sep = false -%}{%- if source_first == '·' or source_first == '•' or source_first == '|' -%}{%- assign source_sep = true -%}{%- assign source_label = source_label | slice: 1, 500 | strip -%}{%- endif -%}<span class="dm-rating-summary__source{% if source_sep %} dm-rating-summary__source--sep{% endif %}">{{ source_label | escape }}</span>{%- endif -%}
+  </span>
+  {%- if layout == 'snapshot' -%}
+    <span class="dm-reviews__dist dm-rating-summary__dist">
+      {%- for s in (1..5) reversed -%}
+        {%- assign k = 5 | minus: s -%}
+        <span class="dm-reviews__dist-row" data-rating-dist="{{ s }}" style="--dm-reviews-share: {{ shares[k] | default: 0 }}">
+          <span class="dm-reviews__dist-star">{{ s }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg></span>
+          <span class="dm-reviews__bar"><span class="dm-reviews__bar-fill"></span></span>
+          <span class="dm-reviews__dist-count" data-rating-dist-count>{{ dist[k] | default: 0 }}</span>
+        </span>
+      {%- endfor -%}
+    </span>
+  {%- endif -%}
+  <span class="dm-rating-summary__empty">{{ empty_html }}</span>
+</dm-rating-summary>

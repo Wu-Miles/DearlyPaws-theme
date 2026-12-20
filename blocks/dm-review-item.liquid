@@ -1,0 +1,191 @@
+{%- comment -%}
+  `review-item` — thin shim. The markup lives in
+  snippets/dm-atom-review-item.liquid, shared with the inline emitter. One
+  review = one flat block (no children), so a widget of 30 reviews costs 31
+  blocks, not ~300 (docs/architecture/reviews-widget.html).
+{%- endcomment -%}
+{% render 'dm-atom-review-item',
+  rating: block.settings.rating,
+  title: block.settings.title,
+  body: block.settings.body,
+  author: block.settings.author,
+  date: block.settings.date,
+  verified: block.settings.verified,
+  source: block.settings.source,
+  source_label: block.settings.source_label,
+  avatar: block.settings.avatar,
+  photo1: block.settings.photo1,
+  photo2: block.settings.photo2,
+  photo3: block.settings.photo3,
+  photo4: block.settings.photo4,
+  recommends: block.settings.recommends,
+  reviewing: block.settings.reviewing,
+  reviewing_image: block.settings.reviewing_image,
+  profile: block.settings.profile,
+  helpful: block.settings.helpful,
+  reply: block.settings.reply,
+  reply_author: block.settings.reply_author,
+  shopify_attributes: block.shopify_attributes %}
+
+{% schema %}
+{
+  "name": "DM Review",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "rating",
+      "label": "Stars",
+      "options": [
+        {
+          "label": "1",
+          "value": "1"
+        },
+        {
+          "label": "2",
+          "value": "2"
+        },
+        {
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        },
+        {
+          "label": "5",
+          "value": "5"
+        }
+      ],
+      "default": "5"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "Date (YYYY-MM-DD)"
+    },
+    {
+      "type": "select",
+      "id": "verified",
+      "label": "Verified buyer",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "false"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Source",
+      "options": [
+        {
+          "label": "Store",
+          "value": "store"
+        },
+        {
+          "label": "Imported",
+          "value": "imported"
+        }
+      ],
+      "default": "store"
+    },
+    {
+      "type": "text",
+      "id": "source_label",
+      "label": "Imported from"
+    },
+    {
+      "type": "text",
+      "id": "photo1",
+      "label": "Photo 1"
+    },
+    {
+      "type": "text",
+      "id": "photo2",
+      "label": "Photo 2"
+    },
+    {
+      "type": "text",
+      "id": "photo3",
+      "label": "Photo 3"
+    },
+    {
+      "type": "text",
+      "id": "photo4",
+      "label": "Photo 4"
+    },
+    {
+      "type": "text",
+      "id": "recommends",
+      "label": "Recommends it (yes / no)"
+    },
+    {
+      "type": "text",
+      "id": "reviewing",
+      "label": "Product reviewed"
+    },
+    {
+      "type": "text",
+      "id": "reviewing_image",
+      "label": "Product reviewed (photo)"
+    },
+    {
+      "type": "textarea",
+      "id": "profile",
+      "label": "Reviewer profile",
+      "info": "One \"Label: value\" per line (Usual size: M)."
+    },
+    {
+      "type": "text",
+      "id": "avatar",
+      "label": "Reviewer photo",
+      "info": "Image URL. Empty shows the reviewer's initials."
+    },
+    {
+      "type": "text",
+      "id": "helpful",
+      "label": "Helpful votes",
+      "info": "The \"Was this helpful?\" count. Empty hides the line."
+    },
+    {
+      "type": "textarea",
+      "id": "reply",
+      "label": "Store reply"
+    },
+    {
+      "type": "text",
+      "id": "reply_author",
+      "label": "Reply signed by",
+      "info": "Empty uses the store name."
+    }
+  ],
+  "presets": [
+    {
+      "name": "DM Review"
+    }
+  ]
+}
+{% endschema %}

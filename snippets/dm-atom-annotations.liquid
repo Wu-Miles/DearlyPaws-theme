@@ -1,0 +1,24 @@
+{%- comment -%}
+  Shared markup for the `annotations` atom (the stage: one photo + its
+  marks). Two callers, and they must not drift:
+    - blocks/dm-annotations.liquid — as a Shopify theme block (shallow)
+    - the inline emitter            — as {% render %} inside a parent's
+                                      dm_inline setting past the depth cap
+  Mirror of src/components/builder/blocks/atoms/annotations/render.tsx.
+  CSS-only (dm-theme.css § Annotations); no defaults here, the emitter
+  passes every value.
+{%- endcomment -%}
+<dm-annotations
+  data-atom-type="annotations"
+  {% if photo != blank %}data-ann-photo="{{ photo }}"{% endif %}
+  {% if phone != blank %}data-ann-phone="{{ phone }}"{% endif %}
+  {% if size != blank %}data-ann-size="{{ size }}"{% endif %}
+  {% if size_sm != blank %}data-ann-size-sm="{{ size_sm }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if custom_styles_inline != blank %}style="{{ custom_styles_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ children }}
+</dm-annotations>

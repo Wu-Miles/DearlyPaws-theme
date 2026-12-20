@@ -1,0 +1,19 @@
+{%- comment -%}
+  Shared markup for the `load-more` atom: the host around the collection +
+  its "Load more" Button. Paging is dm-load-more.js. Until it runs, items past
+  the first page are hidden by CSS (dm-theme.css § Conversion parts) so the
+  page doesn't jump. Two callers: blocks/dm-load-more.liquid and the inline
+  emitter.
+{%- endcomment -%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-load-more
+  data-atom-type="load-more"
+  {% if page_size != blank %}data-load-more-size="{{ page_size }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ children }}
+</dm-load-more>

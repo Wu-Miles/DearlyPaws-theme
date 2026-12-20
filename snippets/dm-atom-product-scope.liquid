@@ -1,0 +1,114 @@
+{%- comment -%}
+  Shared markup for the `product-scope` atom — the single source of truth for
+  what this atom renders. Two callers, and they must not drift:
+    - blocks/dm-product-scope.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter              — as {% render %} inside a parent's
+                                        dm_inline setting, when nesting would
+                                        otherwise blow Shopify's depth cap of 8
+
+  A VALUE PROVIDER for product binds: every product read in the subtree was
+  rewritten at publish into a `__DM_S_*` token (`SCOPE_BIND_TOKEN`,
+  transpile/shopify.ts), and this snippet substitutes them on the captured
+  `children` string with the SCOPE's product — the same capture-and-replace
+  every repeater here uses (__DM_V_* pickers, __DM_L_* cart lines). It does not
+  rely on `closest.product`, so it holds identically for block children and
+  for inlined ones.
+
+  Which product:
+    - source `product`      — `all_products[product_handle]` (a merchant pick).
+    - source `recommended`  — `recommendations.products[position - 1]`. That
+      object is only populated when Shopify renders THIS section through the
+      product-recommendations endpoint, so a normal page render emits the
+      scope `hidden` with its anchor (the page product's id) and
+      dm-product-scope.js fetches
+        {routes.root}recommendations/products?product_id=…&intent=…&section_id=…
+      and swaps the filled scope in by `data-scope-key` (= the block id, the
+      same on both renders). Liquid formats every value (money, image_url), so
+      the card reads exactly like a server-rendered one.
+
+  No product (nothing picked, the handle is gone, no recommendation at that
+  position) → the scope renders `hidden` and its tokens blank, so a card
+  never ships a token or the page's own product.
+{%- endcomment -%}
+{%- liquid
+  assign sp = nil
+  if source == 'product'
+    if product_handle != blank
+      assign sp = all_products[product_handle]
+      if sp.id == blank
+        assign sp = nil
+      endif
+    endif
+  elsif recommendations.performed
+    assign rec_idx = position | default: 1 | minus: 1
+    if rec_idx < 0
+      assign rec_idx = 0
+    endif
+    assign sp = recommendations.products[rec_idx]
+  endif
+
+  assign s_title = ''
+  assign s_price = ''
+  assign s_compare = ''
+  assign s_disc_pct = ''
+  assign s_disc_val = ''
+  assign s_vendor = ''
+  assign s_type = ''
+  assign s_handle = ''
+  assign s_url = '#'
+  assign s_image = ''
+  assign s_variant_id = ''
+  if sp
+    assign sv = sp.selected_or_first_available_variant
+    assign s_title = sp.title | escape
+    assign s_vendor = sp.vendor | escape
+    assign s_type = sp.type | escape
+    assign s_handle = sp.handle | escape
+    assign s_url = sp.url
+    if sp.featured_image
+      assign s_image = sp.featured_image | image_url: width: 900
+    endif
+    if sv
+      if sv.available
+        assign s_variant_id = sv.id
+      endif
+      assign s_price = sv.price | money
+      if sv.compare_at_price > sv.price
+        assign s_compare = sv.compare_at_price | money
+        assign s_disc_pct = sv.compare_at_price | minus: sv.price | times: 100.0 | divided_by: sv.compare_at_price | round | append: '%'
+        assign s_disc_val = sv.compare_at_price | minus: sv.price | money
+      endif
+    else
+      assign s_price = sp.price | money
+    endif
+  endif
+
+  assign out = children | replace: '__DM_S_TITLE__', s_title
+  assign out = out | replace: '__DM_S_PRICE__', s_price
+  assign out = out | replace: '__DM_S_COMPARE_AT__', s_compare
+  assign out = out | replace: '__DM_S_DISCOUNT_PCT__', s_disc_pct
+  assign out = out | replace: '__DM_S_DISCOUNT_VAL__', s_disc_val
+  assign out = out | replace: '__DM_S_VENDOR__', s_vendor
+  assign out = out | replace: '__DM_S_TYPE__', s_type
+  assign out = out | replace: '__DM_S_HANDLE__', s_handle
+  assign out = out | replace: '__DM_S_URL__', s_url
+  assign out = out | replace: '__DM_S_IMAGE__', s_image
+  assign out = out | replace: '__DM_S_VARIANT_ID__', s_variant_id
+
+  assign anchor = closest.product | default: product
+-%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-product-scope
+  data-atom-type="product-scope"
+  data-scope-key="{{ block_id }}"
+  {% if source != blank %}data-scope-source="{{ source }}"{% endif %}
+  {% if position != blank %}data-scope-position="{{ position }}"{% endif %}
+  {% if intent != blank %}data-scope-intent="{{ intent }}"{% endif %}
+  {% if source != 'product' and anchor.id != blank %}data-scope-anchor="{{ anchor.id }}"{% endif %}
+  {% if sp %}data-scope-filled data-scope-product="{{ s_handle }}"{% else %}hidden{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ out }}
+</dm-product-scope>

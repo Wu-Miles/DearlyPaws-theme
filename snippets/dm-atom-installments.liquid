@@ -1,0 +1,32 @@
+{%- comment -%}
+  Shared markup for the `installments` atom — Shop Pay Installments' own
+  banner, rendered by Shopify (`payment_terms`) inside a hidden product form
+  whose `id` input follows the selected variant (dm-installments.js). Shopify
+  renders nothing when the store doesn't offer Shop Pay Installments or the
+  price isn't eligible, so this line never claims terms the store can't give.
+  Its words are Shopify's, in the storefront's language (Shopify localizes
+  the banner per `request.locale`); only the canvas / preview stand-in uses our
+  runtime string `payInInstallments`.
+  Two callers: blocks/dm-installments.liquid and the inline emitter.
+{%- endcomment -%}
+{%- assign p = closest.product | default: product -%}
+{%- if p != blank -%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-installments
+  data-atom-type="installments"
+  data-dm-product-id="{{ p.id }}"
+  {% if size != blank %}data-installments-size="{{ size }}"{% endif %}
+  {% if tone != blank %}data-installments-tone="{{ tone }}"{% endif %}
+  {% if align != blank %}data-installments-align="{{ align }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {%- form 'product', p, class: 'dm-installments__form' -%}
+    <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+    {{ form | payment_terms }}
+  {%- endform -%}
+</dm-installments>
+{%- endif -%}

@@ -1,0 +1,378 @@
+{%- comment -%}
+  `reviews` — thin shim. The markup lives in snippets/dm-atom-reviews.liquid,
+  shared with the inline emitter so a deep tree renders identically without
+  spending a block level. This file owns only what a snippet CAN'T do:
+  `content_for` (template-source-only) and the schema block. The `summary_*`
+  settings are written by the publish transpiler (`transpile/shopify.ts`).
+{%- endcomment -%}
+{%- capture children -%}
+  {% content_for 'blocks' %}
+  {{ block.settings.dm_inline_children }}
+{%- endcapture -%}
+{%- comment -%} The widget's own copy: static blocks (`note` / `empty` / `more` slots). {%- endcomment -%}
+{%- capture note_html -%}
+  {% content_for 'block', type: 'dm-text', id: 'note' %}
+  {{ block.settings.dm_inline_note_html }}
+{%- endcapture -%}
+{%- capture empty_html -%}
+  {% content_for 'block', type: 'dm-text', id: 'empty' %}
+  {{ block.settings.dm_inline_empty_html }}
+{%- endcapture -%}
+{%- capture more_html -%}
+  {% content_for 'block', type: 'dm-button', id: 'more' %}
+  {{ block.settings.dm_inline_more_html }}
+{%- endcapture -%}
+{% render 'dm-atom-reviews',
+  layout: block.settings.layout,
+  columns: block.settings.columns,
+  per_page: block.settings.per_page,
+  default_sort: block.settings.default_sort,
+  show_summary: block.settings.show_summary,
+  show_distribution: block.settings.show_distribution,
+  show_toolbar: block.settings.show_toolbar,
+  show_photos: block.settings.show_photos,
+  show_dates: block.settings.show_dates,
+  show_media_strip: block.settings.show_media_strip,
+  show_recommend: block.settings.show_recommend,
+  show_helpful: block.settings.show_helpful,
+  header_layout: block.settings.header_layout,
+  profile_style: block.settings.profile_style,
+  photo_column: block.settings.photo_column,
+  body_lines: block.settings.body_lines,
+  summary_place: block.settings.summary_place,
+  source: block.settings.source,
+  app_average: block.settings.app_average,
+  app_count: block.settings.app_count,
+  app_distribution: block.settings.app_distribution,
+  topics: block.settings.topics,
+  topics_all: block.settings.topics_all,
+  summary_items: block.settings.summary_items,
+  summary_count_display: block.settings.summary_count_display,
+  summary_recommend: block.settings.summary_recommend,
+  summary_recommend_count: block.settings.summary_recommend_count,
+  note_html: note_html,
+  empty_html: empty_html,
+  more_html: more_html,
+  summary_count: block.settings.summary_count,
+  summary_average: block.settings.summary_average,
+  summary_stars: block.settings.summary_stars,
+  summary_dist: block.settings.summary_dist,
+  summary_shares: block.settings.summary_shares,
+  margin_top: block.settings.margin_top,
+  margin_top_sm: block.settings.margin_top_sm,
+  custom_styles_attrs: block.settings.custom_styles_attrs,
+  custom_styles_inline: block.settings.custom_styles_inline,
+  shopify_attributes: block.shopify_attributes,
+  children: children %}
+
+{% schema %}
+{
+  "name": "DM Reviews",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "label": "Grid",
+          "value": "grid"
+        },
+        {
+          "label": "List",
+          "value": "list"
+        },
+        {
+          "label": "Split",
+          "value": "split"
+        },
+        {
+          "label": "Masonry",
+          "value": "masonry"
+        },
+        {
+          "label": "Carousel",
+          "value": "carousel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        {
+          "label": "2",
+          "value": "2"
+        },
+        {
+          "label": "3",
+          "value": "3"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "per_page",
+      "label": "Reviews per page",
+      "options": [
+        {
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        },
+        {
+          "label": "6",
+          "value": "6"
+        },
+        {
+          "label": "8",
+          "value": "8"
+        },
+        {
+          "label": "10",
+          "value": "10"
+        },
+        {
+          "label": "12",
+          "value": "12"
+        }
+      ],
+      "default": "6"
+    },
+    {
+      "type": "select",
+      "id": "default_sort",
+      "label": "Default sort",
+      "options": [
+        {
+          "label": "Featured",
+          "value": "featured"
+        },
+        {
+          "label": "Most recent",
+          "value": "recent"
+        },
+        {
+          "label": "Highest rated",
+          "value": "highest"
+        },
+        {
+          "label": "Lowest rated",
+          "value": "lowest"
+        },
+        {
+          "label": "With photos",
+          "value": "photos"
+        }
+      ],
+      "default": "featured"
+    },
+    {
+      "type": "select",
+      "id": "show_summary",
+      "label": "Rating summary",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "true"
+    },
+    {
+      "type": "select",
+      "id": "show_distribution",
+      "label": "Rating breakdown",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "true"
+    },
+    {
+      "type": "select",
+      "id": "show_toolbar",
+      "label": "Sort and filter",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "true"
+    },
+    {
+      "type": "select",
+      "id": "show_photos",
+      "label": "Photos",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "true"
+    },
+    {
+      "type": "select",
+      "id": "show_dates",
+      "label": "Dates",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "true"
+    },
+    {
+      "type": "select",
+      "id": "show_media_strip",
+      "label": "Photo strip",
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "default": "false"
+    },
+    { "type": "text", "id": "show_recommend", "label": "Would-recommend share" },
+    { "type": "text", "id": "show_helpful", "label": "Helpful votes" },
+    { "type": "text", "id": "header_layout", "label": "Summary layout" },
+    { "type": "text", "id": "profile_style", "label": "Reviewer column" },
+    { "type": "text", "id": "photo_column", "label": "Photos in their own column" },
+    { "type": "text", "id": "summary_recommend", "label": "Would-recommend share (auto)" },
+    { "type": "text", "id": "summary_recommend_count", "label": "Would-recommend answers (auto)" },
+    { "type": "text", "id": "body_lines", "label": "Read more after (lines)" },
+    { "type": "text", "id": "summary_place", "label": "Summary position" },
+    { "type": "text", "id": "source", "label": "Headline numbers from" },
+    { "type": "text", "id": "app_average", "label": "Average rating (review app)" },
+    { "type": "text", "id": "app_count", "label": "Number of reviews (review app)" },
+    { "type": "text", "id": "app_distribution", "label": "Breakdown, 5 to 1 stars (review app)" },
+    { "type": "text", "id": "topics", "label": "Topic filters" },
+    { "type": "text", "id": "topics_all", "label": "All-topics chip" },
+    { "type": "text", "id": "summary_items", "label": "Reviews listed (auto)" },
+    { "type": "text", "id": "summary_count_display", "label": "Review count, formatted (auto)" },
+    {
+      "type": "text",
+      "id": "summary_count",
+      "label": "Review count (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "text",
+      "id": "summary_average",
+      "label": "Average rating (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "text",
+      "id": "summary_stars",
+      "label": "Average, half stars (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "text",
+      "id": "summary_dist",
+      "label": "Counts 5 to 1 (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "text",
+      "id": "summary_shares",
+      "label": "Shares 5 to 1 (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "text",
+      "id": "margin_top",
+      "label": "Margin Top"
+    },
+    {
+      "type": "text",
+      "id": "margin_top_sm",
+      "label": "Margin Top (Mobile)"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_styles_attrs",
+      "label": "Custom styles — data attributes (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "textarea",
+      "id": "custom_styles_inline",
+      "label": "Custom styles — inline CSS (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "liquid",
+      "id": "dm_inline_children",
+      "label": "Inlined children (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "liquid",
+      "id": "dm_inline_note_html",
+      "label": "Inlined note_html (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "liquid",
+      "id": "dm_inline_empty_html",
+      "label": "Inlined empty_html (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    },
+    {
+      "type": "liquid",
+      "id": "dm_inline_more_html",
+      "label": "Inlined more_html (auto)",
+      "info": "Auto-generated by Dropmagic at publish time. Do not edit manually."
+    }
+  ],
+  "presets": [
+    {
+      "name": "DM Reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ]
+}
+{% endschema %}

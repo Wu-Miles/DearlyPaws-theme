@@ -1,0 +1,159 @@
+{%- comment -%}
+  Shared markup for the `reviews` atom — Dropmagic's reviews widget. Two
+  callers, and they must not drift:
+    - blocks/dm-reviews.liquid — as a Shopify theme block (shallow)
+    - the inline emitter       — as {% render %} inside a parent's
+                                 dm_inline setting (deep trees)
+
+  Mirrors `reviews/render.tsx` (same element, classes and hooks). The summary
+  (`summary_*`) is BAKED by the publish transpiler from the ReviewItem
+  children (`summarizeReviews`, src/utils/builder/reviews.ts), so the first
+  paint is complete without JS; `dm-reviews.js` recomputes the same numbers
+  and adds sort / star filter / "Show more". With `source: app` the
+  transpiler bakes the merchant's review-app numbers as the summary instead
+  (`summary_count` = their total, `summary_count_display` grouped) and the
+  LIST's own count as `summary_items` (empty state + paging); absent on
+  older pages, where it equals `summary_count`. The first page is cut by CSS
+  until the runtime sets `data-reviews-ready`. Labels are English, matching
+  REVIEW_COPY / REVIEW_SORT_LABELS.
+
+  Params are flat; no defaults here (see the other dm-atom-* snippets).
+  Slot content (`children` = the review blocks) arrives pre-rendered.
+{%- endcomment -%}
+{%- liquid
+  assign count = summary_count | default: 0 | plus: 0
+  assign items_count = summary_items | default: count | plus: 0
+  assign count_display = summary_count_display | default: count
+  assign page_size = per_page | default: 6 | plus: 0
+  assign dist = summary_dist | default: '0,0,0,0,0' | split: ','
+  assign shares = summary_shares | default: '0,0,0,0,0' | split: ','
+  assign avg_stars = summary_stars | default: 0
+-%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-reviews
+  data-atom-type="reviews"
+  {% if layout != blank %}data-reviews-layout="{{ layout }}"{% endif %}
+  {% if columns != blank %}data-reviews-columns="{{ columns }}"{% endif %}
+  {% if per_page != blank %}data-reviews-per-page="{{ per_page }}"{% endif %}
+  {% if default_sort != blank %}data-reviews-sort="{{ default_sort }}"{% endif %}
+  {% if show_summary != blank %}data-reviews-summary="{{ show_summary }}"{% endif %}
+  {% if show_distribution != blank %}data-reviews-distribution="{{ show_distribution }}"{% endif %}
+  {% if show_toolbar != blank %}data-reviews-toolbar="{{ show_toolbar }}"{% endif %}
+  {% if show_photos != blank %}data-reviews-photos="{{ show_photos }}"{% endif %}
+  {% if show_dates != blank %}data-reviews-dates="{{ show_dates }}"{% endif %}
+  {% if show_media_strip != blank %}data-reviews-media="{{ show_media_strip }}"{% endif %}
+  {% if show_recommend != blank %}data-reviews-recommend="{{ show_recommend }}"{% endif %}
+  {% if show_helpful != blank and show_helpful != 'true' %}data-reviews-helpful="{{ show_helpful }}"{% endif %}
+  {% if header_layout != blank %}data-reviews-header="{{ header_layout }}"{% endif %}
+  {% if profile_style != blank %}data-reviews-profile="{{ profile_style }}"{% endif %}
+  {% if photo_column != blank %}data-reviews-photo-column="{{ photo_column }}"{% endif %}
+  {% if summary_recommend_count != blank and summary_recommend_count != '0' %}data-reviews-recommend-count="{{ summary_recommend_count }}"{% endif %}
+  {% if summary_place != blank and summary_place != 'top' %}data-reviews-summary-place="{{ summary_place }}"{% endif %}
+  {% if body_lines != blank %}data-reviews-clamp="{{ body_lines }}"{% endif %}
+  {% if source != blank %}data-reviews-source="{{ source }}"{% endif %}
+  {% if app_average != blank %}data-reviews-app-average="{{ app_average | escape }}"{% endif %}
+  {% if app_count != blank %}data-reviews-app-count="{{ app_count | escape }}"{% endif %}
+  {% if app_distribution != blank %}data-reviews-app-distribution="{{ app_distribution | escape }}"{% endif %}
+  {% if topics != blank %}data-reviews-topics="{{ topics | escape }}"{% endif %}
+  {% if topics_all != blank and topics_all != 'All' %}data-reviews-topics-all="{{ topics_all | escape }}"{% endif %}
+  {% if source == 'app' and summary_items != blank %}data-reviews-headline="app"{% endif %}
+  data-reviews-count="{{ items_count }}"
+  {% if items_count > page_size and layout != 'carousel' %}data-reviews-has-more{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  <div class="dm-reviews__summary">
+    <div class="dm-reviews__score">
+      <span class="dm-reviews__average" data-text-type="title" data-text-tag="h2" data-text-size="title-xl" data-text-weight="normal" data-reviews-average>{{ summary_average | default: '0.0' }}</span>
+      <div class="dm-reviews__score-meta">
+        <span class="dm-reviews__stars" data-reviews-stars style="--dm-reviews-avg: {{ avg_stars }}">
+          <dm-star-rating data-atom-type="star-rating" data-star-rating-size="md" aria-hidden="true">
+            {%- for i in (1..5) -%}
+              <span class="dm-star">
+                <svg class="dm-star-empty" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg>
+                <svg class="dm-star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg>
+              </span>
+            {%- endfor -%}
+          </dm-star-rating>
+        </span>
+        <span class="dm-reviews__count" data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="normal" data-reviews-count>{%- if count == 1 -%}{%- capture dm_noun -%}{%- render 'dm-runtime-string', key: 'reviewOne' -%}{%- endcapture -%}{%- else -%}{%- capture dm_noun -%}{%- render 'dm-runtime-string', key: 'reviewMany' -%}{%- endcapture -%}{%- endif -%}{%- render 'dm-runtime-string', key: 'basedOn', n: count_display, reviews: dm_noun -%}</span>
+      </div>
+    </div>
+    <div class="dm-reviews__dist">
+      {%- for s in (1..5) reversed -%}
+        {%- assign k = 5 | minus: s -%}
+        {%- assign n = dist[k] | default: 0 | plus: 0 -%}
+        <button type="button" class="dm-reviews__dist-row" data-reviews-filter="{{ s }}" aria-pressed="false" style="--dm-reviews-share: {{ shares[k] | default: 0 }}"{% if n == 0 %} disabled{% endif %}>
+          <span class="dm-reviews__dist-star" data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="medium">{{ s }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" fill="currentColor"></path></svg></span>
+          <span class="dm-reviews__bar"><span class="dm-reviews__bar-fill"></span></span>
+          <span class="dm-reviews__dist-count" data-text-type="content" data-text-tag="span" data-text-size="content-xs" data-text-weight="normal" data-reviews-dist-count>{{ n }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- comment -%} Photo strip: filled by dm-reviews.js from the reviews' own photos. {%- endcomment -%}
+  {%- comment -%} "N% would recommend" — baked share (summary_recommend), split around the number so it can be bold; dm-reviews.js rewrites it the same way. {%- endcomment -%}
+  <p class="dm-reviews__recommend" data-text-type="content" data-text-tag="p" data-text-size="content-sm" data-text-weight="normal" data-reviews-recommend-line>
+    {%- if summary_recommend_count != blank and summary_recommend_count != '0' -%}
+      {%- capture dm_rec -%}{%- render 'dm-runtime-string', key: 'wouldRecommend', n: '§' -%}{%- endcapture -%}
+      {%- assign dm_rec_parts = dm_rec | split: '§' -%}
+      {%- assign dm_rec_after = dm_rec_parts[1] -%}
+      {%- assign dm_rec_unit = '' -%}
+      {%- assign dm_rec_head2 = dm_rec_after | slice: 0, 2 -%}
+      {%- assign dm_rec_head1 = dm_rec_after | slice: 0 -%}
+      {%- if dm_rec_head2 == ' %' -%}
+        {%- assign dm_rec_unit = ' %' -%}{%- assign dm_rec_after = dm_rec_after | remove_first: ' %' -%}
+      {%- elsif dm_rec_head1 == '%' -%}
+        {%- assign dm_rec_unit = '%' -%}{%- assign dm_rec_after = dm_rec_after | remove_first: '%' -%}
+      {%- endif -%}
+      {{- dm_rec_parts[0] -}}<strong>{{ summary_recommend }}{{ dm_rec_unit }}</strong>{{- dm_rec_after -}}
+    {%- endif -%}
+  </p>
+  <div class="dm-reviews__media" data-reviews-media-strip></div>
+  {%- assign note_check = note_html | strip -%}
+  {%- if note_check != blank -%}<div class="dm-reviews__note">{{ note_html }}</div>{%- endif -%}
+  <div class="dm-reviews__topics" data-reviews-topic-bar="" role="group"></div>
+  <div class="dm-reviews__toolbar">
+    <span class="dm-reviews__total" data-text-type="content" data-text-tag="span" data-text-size="content-md" data-text-weight="medium" data-reviews-total>{%- render 'dm-runtime-string', key: 'reviewCount', n: count_display, reviews: dm_noun -%}</span>
+    <div class="dm-reviews__filter-state" data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="normal">
+      <span data-reviews-filter-label></span>
+      <button type="button" class="dm-reviews__clear" data-reviews-clear>{% render 'dm-runtime-string', key: 'clear' %}</button>
+    </div>
+    <label class="dm-reviews__sort dm-reviews__rating-filter" data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="normal">
+      <span class="dm-review__sr">{% render 'dm-runtime-string', key: 'filterRating' %}</span>
+      <select data-reviews-filter-select>
+        <option value="all" selected>{% render 'dm-runtime-string', key: 'filterAll' %}</option>
+        {%- for s in (1..5) reversed -%}
+          {%- assign k = 5 | minus: s -%}
+          {%- assign n = dist[k] | default: 0 | plus: 0 -%}
+          <option value="{{ s }}"{% if n == 0 %} disabled{% endif %}>{{ s }} ★</option>
+        {%- endfor -%}
+      </select>
+    </label>
+    <label class="dm-reviews__sort" data-text-type="content" data-text-tag="span" data-text-size="content-sm" data-text-weight="normal">
+      <span>{% render 'dm-runtime-string', key: 'sortBy' %}</span>
+      <select data-reviews-sort-select>
+        <option value="featured"{% if default_sort == 'featured' or default_sort == blank %} selected{% endif %}>{% render 'dm-runtime-string', key: 'sortFeatured' %}</option>
+        <option value="recent"{% if default_sort == 'recent' %} selected{% endif %}>{% render 'dm-runtime-string', key: 'sortRecent' %}</option>
+        <option value="highest"{% if default_sort == 'highest' %} selected{% endif %}>{% render 'dm-runtime-string', key: 'sortHighest' %}</option>
+        <option value="lowest"{% if default_sort == 'lowest' %} selected{% endif %}>{% render 'dm-runtime-string', key: 'sortLowest' %}</option>
+        <option value="photos"{% if default_sort == 'photos' %} selected{% endif %}>{% render 'dm-runtime-string', key: 'sortPhotos' %}</option>
+      </select>
+    </label>
+  </div>
+  <div class="dm-reviews__list" data-reviews-list>
+    {{ children }}
+  </div>
+  {%- comment -%} Carousel arrows (layout: carousel, desktop): the List carousel's outline icon Button look, driven by dm-reviews.js. Hidden in every other layout. {%- endcomment -%}
+  <div class="dm-reviews__nav">
+    <button type="button" class="dm-reviews__arrow" data-atom-type="button" data-button-variant="outline" data-button-size="md" data-button-icon-only="true" data-reviews-prev aria-label="{% render 'dm-runtime-string', key: 'previousReviews' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+    <button type="button" class="dm-reviews__arrow" data-atom-type="button" data-button-variant="outline" data-button-size="md" data-button-icon-only="true" data-reviews-next aria-label="{% render 'dm-runtime-string', key: 'nextReviews' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+  </div>
+  <div class="dm-reviews__empty">{{ empty_html }}</div>
+  <div class="dm-reviews__more" data-reviews-more>{{ more_html }}</div>
+  {%- comment -%} "Showing 24 of 11,340 reviews": empty hook dm-reviews.js fills when the list ends before the review app's total (source: app). {%- endcomment -%}
+  <p class="dm-reviews__end" data-text-type="content" data-text-tag="p" data-text-size="content-sm" data-text-weight="normal" data-reviews-end></p>
+</dm-reviews>

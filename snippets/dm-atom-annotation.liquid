@@ -1,0 +1,36 @@
+{%- comment -%}
+  Shared markup for the `annotation` atom (one mark on an Annotations
+  photo). Two callers, and they must not drift:
+    - blocks/dm-annotation.liquid — as a Shopify theme block (shallow)
+    - the inline emitter           — as {% render %} past the depth cap
+  Mirror of src/components/builder/blocks/atoms/annotations/annotation/render.tsx:
+  the point layer (the leader line for a callout + the dot), then the label
+  holding the copy. Positions ride inline vars in the photo's % space; the line's SVG
+  coordinates fall back exactly like the render's `coord()`.
+{%- endcomment -%}
+{%- capture all_inline -%}
+  {%- if x != blank -%}--dm-ann-x: {{ x }}; {%- endif -%}
+  {%- if y != blank -%}--dm-ann-y: {{ y }}; {%- endif -%}
+  {%- if label_x != blank -%}--dm-ann-lx: {{ label_x }}; {%- endif -%}
+  {%- if label_y != blank -%}--dm-ann-ly: {{ label_y }}; {%- endif -%}
+{%- endcapture -%}
+<dm-annotation
+  data-atom-type="annotation"
+  {% if kind != blank %}data-ann-kind="{{ kind }}"{% endif %}
+  {% if side != blank %}data-ann-side="{{ side }}"{% endif %}
+  {% if corner != blank %}data-ann-corner="{{ corner }}"{% endif %}
+  {% if marker != blank %}data-ann-marker="{{ marker }}"{% endif %}
+  {% if surface != blank %}data-ann-surface="{{ surface }}"{% endif %}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {%- if kind == 'dot' or kind == 'callout' or kind == blank -%}
+    <span data-ann-point aria-hidden="true">
+      {%- if kind == 'callout' -%}
+        <svg data-ann-line viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="{{ x | default: 50 }}" y1="{{ y | default: 50 }}" x2="{{ label_x | default: 80 }}" y2="{{ label_y | default: 20 }}"></line></svg>
+      {%- endif -%}
+      <span data-ann-dot></span>
+    </span>
+  {%- endif -%}
+  <span data-ann-label>{{- children | strip -}}</span>
+</dm-annotation>

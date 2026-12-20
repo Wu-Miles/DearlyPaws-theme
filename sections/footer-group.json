@@ -1,0 +1,1797 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:names.footer",
+  "sections": {
+    "footer_m9NzUG": {
+      "type": "footer",
+      "blocks": {
+        "group_H6VpwJ": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 6,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_LWt8Pz": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Join our email list</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_f9CFLH": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Get exclusive deals and early access to new products.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_LWt8Pz",
+            "text_f9CFLH"
+          ]
+        },
+        "email_signup_crihX7": {
+          "type": "email-signup",
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "heading": "",
+            "heading_text_color": "",
+            "heading_preset": "h3",
+            "border_style": "all",
+            "input_style": "custom",
+            "border_width": 1,
+            "border_radius": 100,
+            "input_background_color": "{{ settings.color_palette.background }}",
+            "input_text_color": "{{ settings.color_palette.color1 }}",
+            "input_border_color": "{{ settings.color_palette.color2 }}",
+            "input_type_preset": "paragraph",
+            "style_class": "button-unstyled",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "display_type": "arrow",
+            "label": "Sign up",
+            "integrated_button": true,
+            "button_type_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_H6VpwJ",
+        "email_signup_crihX7"
+      ],
+      "disabled": true,
+      "name": "t:names.footer",
+      "settings": {
+        "section_width": "page-width",
+        "gap": 20,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 30,
+        "padding-block-end": 30
+      }
+    },
+    "footer_utilities_jLGE8U": {
+      "type": "footer-utilities",
+      "blocks": {
+        "footer_copyright_jweRK8": {
+          "type": "footer-copyright",
+          "settings": {
+            "show_powered_by": true,
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "footer_policy_list_VCdnpa": {
+          "type": "footer-policy-list",
+          "settings": {
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "social_links_Ew63Kq": {
+          "type": "social-links",
+          "settings": {
+            "icon_color": "",
+            "facebook_url": "https://www.facebook.com/",
+            "instagram_url": "https://www.instagram.com/",
+            "youtube_url": "https://www.youtube.com/",
+            "tiktok_url": "https://www.tiktok.com/",
+            "twitter_url": "https://x.com/",
+            "threads_url": "",
+            "linkedin_url": "",
+            "bluesky_url": "",
+            "snapchat_url": "",
+            "pinterest_url": "",
+            "tumblr_url": "",
+            "vimeo_url": "",
+            "custom_url": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "footer_copyright_jweRK8",
+        "footer_policy_list_VCdnpa",
+        "social_links_Ew63Kq"
+      ],
+      "disabled": true,
+      "name": "t:names.utilities",
+      "settings": {
+        "section_width": "page-width",
+        "gap": 24,
+        "background_color": "{{ settings.color_palette.background }}",
+        "divider_thickness": 1,
+        "divider_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 20,
+        "padding-block-end": 48
+      }
+    },
+    "Section-a71c198c": {
+      "type": "dm-section",
+      "blocks": {
+        "Group-3c429d9c": {
+          "type": "dm-group",
+          "settings": {
+            "success_message": "Thanks — you're on the list.",
+            "direction": "column",
+            "gap": "0",
+            "align": "stretch",
+            "justify": "start"
+          },
+          "blocks": {
+            "Group-80f742d6": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "row",
+                "direction_sm": "column",
+                "gap": "6",
+                "gap_sm": "10",
+                "align": "start",
+                "justify": "start",
+                "columns": "auto",
+                "wrap": "wrap"
+              },
+              "blocks": {
+                "Group-fc1dfc41": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "0",
+                    "align": "start",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm",
+                    "custom_styles_inline": "--dm-custom-flex: 0 0 180px;--dm-custom-min-width: 0;--dm-custom-flex-sm: 1 1 auto;"
+                  },
+                  "blocks": {
+                    "Link-413ceabc": {
+                      "type": "dm-link",
+                      "settings": {
+                        "href": "home",
+                        "target": "_self",
+                        "bind": ""
+                      },
+                      "blocks": {
+                        "Logo-9c6a216d": {
+                          "type": "dm-logo",
+                          "settings": {
+                            "src": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -68 277.7 84.8\" width=\"277.7\" height=\"84.8\" role=\"img\" aria-label=\"DearlyPaws\"><g transform=\"translate(0 0)\"><g fill=\"var(--dm-foreground, #1a1a1a)\" transform=\"translate(0 0)\"><path d=\"M56 0Q51 0 47.5 3.5Q44 7 44 12L44 688Q44 693 47.5 696.5Q51 700 56 700L237 700Q328 700 383 647Q438 594 438 506L438 194Q438 106 383 53Q328 0 237 0L56 0ZM185 126Q185 121 190 121L235 122Q262 123 279 145Q296 167 297 203L297 497Q297 535 280 557Q263 579 234 579L190 579Q185 579 185 574L185 126Z\" transform=\"translate(0 0) scale(0.064 -0.064)\"/><path d=\"M409 225Q409 220 405.5 216.5Q402 213 397 213L177 213Q172 213 172 208L172 171Q172 146 185.5 129.5Q199 113 220 113Q239 113 251 125.5Q263 138 267 157Q270 167 280 167L395 161Q400 161 403.5 157.5Q407 154 406 148Q399 71 352.5 31.5Q306 -8 220 -8Q131 -8 81 36.5Q31 81 31 160L31 354Q31 430 81.5 476Q132 522 220 522Q308 522 358.5 476Q409 430 409 354L409 225ZM220 401Q199 401 185.5 385Q172 369 172 344L172 305Q172 300 177 300L263 300Q268 300 268 305L268 344Q268 369 254.5 385Q241 401 220 401Z\" transform=\"translate(30.46 0) scale(0.064 -0.064)\"/><path d=\"M224 522Q309 522 362 476Q415 430 415 355L415 12Q415 7 411.5 3.5Q408 0 403 0L286 0Q281 0 277.5 3.5Q274 7 274 12L274 34Q274 37 272 38Q270 39 268 36Q235 -6 166 -8Q108 -8 65.5 24Q23 56 23 146Q23 239 74.5 274Q126 309 223 309L269 309Q274 309 274 314L274 339Q274 366 259.5 383.5Q245 401 223 401Q206 401 194.5 390.5Q183 380 180 361Q179 349 167 349L47 350Q35 350 35 362Q40 435 92 478.5Q144 522 224 522ZM214 101Q237 101 255.5 116.5Q274 132 274 158L274 205Q274 210 269 210L228 210Q201 210 184.5 194.5Q168 179 168 152Q168 127 180.5 114Q193 101 214 101Z\" transform=\"translate(57.98 0) scale(0.064 -0.064)\"/><path d=\"M268 520Q295 520 310 510Q318 505 316 495L297 378Q296 367 283 370Q272 374 256 374Q241 374 230 370Q207 366 193 342.5Q179 319 179 288L179 13Q179 8 175.5 4.5Q172 1 167 1L50 1Q45 1 41.5 4.5Q38 8 38 13L38 502Q38 507 41.5 510.5Q45 514 50 514L167 514Q172 514 175.5 510.5Q179 507 179 502L179 463Q179 459 180.5 458.5Q182 458 184 461Q211 520 268 520Z\" transform=\"translate(86.53 0) scale(0.064 -0.064)\"/><path d=\"M46 0Q41 0 37.5 3.5Q34 7 34 12L34 688Q34 693 37.5 696.5Q41 700 46 700L163 700Q168 700 171.5 696.5Q175 693 175 688L175 12Q175 7 171.5 3.5Q168 0 163 0L46 0Z\" transform=\"translate(107.26 0) scale(0.064 -0.064)\"/><path d=\"M38 -199Q36 -199 34 -195.5Q32 -192 32 -187L32 -95Q32 -83 41 -83Q93 -82 115 -66.5Q137 -51 140 -3L139 3L13 502L13 506Q13 515 24 515L150 515Q162 515 163 504L209 207Q210 203 212 203Q214 203 215 207L259 504Q260 515 272 515L398 513Q412 513 409 500L277 -19Q257 -92 234.5 -128.5Q212 -165 168.5 -182Q125 -199 43 -199L38 -199Z\" transform=\"translate(120.64 0) scale(0.064 -0.064)\"/></g><g fill=\"var(--dm-secondary, #a96f3f)\" transform=\"translate(147.71 0)\"><path d=\"M257 701Q312 701 355 674Q398 647 421.5 598.5Q445 550 445 488Q445 395 395 339Q345 283 264 283L189 283Q184 283 184 278L184 12Q184 7 180.5 3.5Q177 0 172 0L55 0Q50 0 46.5 3.5Q43 7 43 12L43 689Q43 694 46.5 697.5Q50 701 55 701L257 701ZM233 393Q265 393 284.5 417.5Q304 442 304 485Q304 529 284.5 554Q265 579 233 579L189 579Q184 579 184 574L184 398Q184 393 189 393L233 393Z\" transform=\"translate(0 0) scale(0.064 -0.064)\"/><path d=\"M224 522Q309 522 362 476Q415 430 415 355L415 12Q415 7 411.5 3.5Q408 0 403 0L286 0Q281 0 277.5 3.5Q274 7 274 12L274 34Q274 37 272 38Q270 39 268 36Q235 -6 166 -8Q108 -8 65.5 24Q23 56 23 146Q23 239 74.5 274Q126 309 223 309L269 309Q274 309 274 314L274 339Q274 366 259.5 383.5Q245 401 223 401Q206 401 194.5 390.5Q183 380 180 361Q179 349 167 349L47 350Q35 350 35 362Q40 435 92 478.5Q144 522 224 522ZM214 101Q237 101 255.5 116.5Q274 132 274 158L274 205Q274 210 269 210L228 210Q201 210 184.5 194.5Q168 179 168 152Q168 127 180.5 114Q193 101 214 101Z\" transform=\"translate(29.76 0) scale(0.064 -0.064)\"/><path d=\"M137 0Q126 0 124 11L16 502L16 506Q16 515 27 515L138 515Q150 515 151 504L194 230Q195 227 197 227Q199 227 200 230L244 504Q245 515 257 515L356 515Q368 515 369 504L416 229Q417 226 419 226.5Q421 227 422 230L464 504Q465 515 477 515L587 513Q600 513 597 500L490 11Q488 0 477 0L363 0Q351 0 350 11L307 265Q306 268 304 268Q302 268 301 265L260 11Q259 0 247 0L137 0Z\" transform=\"translate(57.41 0) scale(0.064 -0.064)\"/><path d=\"M210 -7Q125 -7 74.5 33.5Q24 74 24 142L24 149Q24 154 27.5 157.5Q31 161 36 161L146 161Q151 161 154.5 157.5Q158 154 158 149L158 146Q158 125 173 111.5Q188 98 210 98Q230 98 241.5 109.5Q253 121 253 139Q253 161 234 173.5Q215 186 191.5 194.5Q168 203 159 206Q104 226 66.5 261.5Q29 297 29 364Q29 437 77 479Q125 521 205 521Q288 521 336.5 477Q385 433 385 358Q385 353 381.5 349.5Q378 346 373 346L266 346Q261 346 257.5 349.5Q254 353 254 358L254 366Q254 386 241.5 398.5Q229 411 209 411Q188 411 176 397.5Q164 384 164 366Q164 342 184.5 328.5Q205 315 247 299Q290 283 320.5 266.5Q351 250 373 219.5Q395 189 395 143Q395 74 344.5 33.5Q294 -7 210 -7Z\" transform=\"translate(95.62 0) scale(0.064 -0.064)\"/></g></g></svg>",
+                            "height": 64
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Logo-9c6a216d"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Link-413ceabc"
+                  ]
+                },
+                "Group-e316ac26": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "0",
+                    "align": "start",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm",
+                    "custom_styles_inline": "--dm-custom-flex: 1 1 110px;--dm-custom-min-width: 0;--dm-custom-flex-sm: 1 1 auto;"
+                  },
+                  "blocks": {
+                    "Text-2012c1ef": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "SHOP",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-foreground)",
+                        "size": "content-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_inline": "letter-spacing: 0.08em;text-transform: uppercase;"
+                      },
+                      "blocks": {}
+                    },
+                    "Group-8b9b7adf": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "start",
+                        "justify": "start",
+                        "margin_top": "6"
+                      },
+                      "blocks": {
+                        "Link-ab616cd1": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "product:pet-archer-canvas-portrait",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-d6f52f69": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Canvas Portraits",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-d6f52f69"
+                          ]
+                        },
+                        "Link-cefefa12": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "product:pet-archer-canvas-portrait",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-cca33092": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Best Sellers",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-cca33092"
+                          ]
+                        },
+                            "Link-a1b2c3d4": {"type": "dm-link", "settings": {"href": "page:shop-by-pet", "target": "_self", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {"Text-a1b2c3d5": {"type": "dm-text", "settings": {"content": "Shop by Pet", "type": "content", "tag": "p", "color": "var(--dm-foreground-a70)", "size": "content-md", "align": "left", "weight": "normal", "decoration": "none", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {}}}, "block_order": ["Text-a1b2c3d5"]}, "Link-a1b2c3d6": {"type": "dm-link", "settings": {"href": "page:shop-by-occasion", "target": "_self", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {"Text-a1b2c3d7": {"type": "dm-text", "settings": {"content": "Shop by Occasion", "type": "content", "tag": "p", "color": "var(--dm-foreground-a70)", "size": "content-md", "align": "left", "weight": "normal", "decoration": "none", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {}}}, "block_order": ["Text-a1b2c3d7"]}, "Link-a1b2c3d8": {"type": "dm-link", "settings": {"href": "page:shop-by-pet-count", "target": "_self", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {"Text-a1b2c3d9": {"type": "dm-text", "settings": {"content": "Shop by Pet Count", "type": "content", "tag": "p", "color": "var(--dm-foreground-a70)", "size": "content-md", "align": "left", "weight": "normal", "decoration": "none", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {}}}, "block_order": ["Text-a1b2c3d9"
+                          ]
+                        }                
+                      },
+                      "block_order": [
+                        "Link-ab616cd1",
+                        "Link-cefefa12",
+                        
+                        "Link-a1b2c3d4", "Link-a1b2c3d6", "Link-a1b2c3d8"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-2012c1ef",
+                    "Group-8b9b7adf"
+                  ]
+                },
+                "Group-02fcdb54": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "0",
+                    "align": "start",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm",
+                    "custom_styles_inline": "--dm-custom-flex: 1 1 110px;--dm-custom-min-width: 0;--dm-custom-flex-sm: 1 1 auto;"
+                  },
+                  "blocks": {
+                    "Text-5586553d": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "SUPPORT",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-foreground)",
+                        "size": "content-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_inline": "letter-spacing: 0.08em;text-transform: uppercase;"
+                      },
+                      "blocks": {}
+                    },
+                    "Group-51fa9172": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "start",
+                        "justify": "start",
+                        "margin_top": "6"
+                      },
+                      "blocks": {
+                        "Link-c01beb80": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:photo-tips-size-guide",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-2559b250": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Photo Guide",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-2559b250"
+                          ]
+                        },
+                        "Link-a346a979": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:faq",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-4d372c7d": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "FAQ",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-4d372c7d"
+                          ]
+                        },
+                        "Link-de4b50bd": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:shipping-policy",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-e10a01e8": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Shipping Info",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-e10a01e8"
+                          ]
+                        },
+                        "Link-8d2d484e": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:returns-refund-policy",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-ec4ff974": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Returns",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-ec4ff974"
+                          ]
+                        },
+                        "Link-68ee3268": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:track-your-order",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-3c92d72d": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Track Order",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-3c92d72d"
+                          ]
+                        },
+                        "Link-62d738ea": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:contact",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-78685801": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Contact Us",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-78685801"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Link-c01beb80",
+                        "Link-a346a979",
+                        "Link-de4b50bd",
+                        "Link-8d2d484e",
+                        "Link-68ee3268",
+                        "Link-62d738ea"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-5586553d",
+                    "Group-51fa9172"
+                  ]
+                },
+                "Group-5f0032ad": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "0",
+                    "align": "start",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm",
+                    "custom_styles_inline": "--dm-custom-flex: 1 1 110px;--dm-custom-min-width: 0;--dm-custom-flex-sm: 1 1 auto;"
+                  },
+                  "blocks": {
+                    "Text-b0402ade": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "COMPANY",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-foreground)",
+                        "size": "content-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_inline": "letter-spacing: 0.08em;text-transform: uppercase;"
+                      },
+                      "blocks": {}
+                    },
+                    "Group-63ce2409": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "start",
+                        "justify": "start",
+                        "margin_top": "6"
+                      },
+                      "blocks": {
+                        "Link-8d08f3ea": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:about-us",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-a9ff28a8": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Our Story",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-a9ff28a8"
+                          ]
+                        },
+                        "Link-186fbfc5": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:privacy-policy",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-b324c2bd": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Privacy Policy",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-b324c2bd"
+                          ]
+                        },
+                        "Link-69faf1ef": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:terms-of-service",
+                            "target": "_self",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Text-28de5f0a": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Terms of Service",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground-a70)",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "normal",
+                                "decoration": "none",
+                                "bind": "",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-28de5f0a"
+                          ]
+                        }, "Link-abcdef01": {"type": "dm-link", "settings": {"href": "page:data-sharing-opt-out", "target": "_self", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {"Text-abcdef01": {"type": "dm-text", "settings": {"content": "Your Privacy Choices", "type": "content", "tag": "p", "color": "var(--dm-foreground-a70)", "size": "content-md", "align": "left", "weight": "normal", "decoration": "none", "bind": "", "custom_styles_attrs": "data-hfx-root data-hfx-color", "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"}, "blocks": {}}}, "block_order": ["Text-abcdef01"]
+                        },
+                      }, "block_order": [
+                        "Link-8d08f3ea",
+                        "Link-186fbfc5",
+                        "Link-69faf1ef", "Link-abcdef01"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-b0402ade",
+                    "Group-63ce2409"
+                  ]
+                },
+                "Group-34a91a7e": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks — you're on the list.",
+                    "direction": "column",
+                    "gap": "0",
+                    "align": "start",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-flex data-custom-min-width data-custom-flex-sm",
+                    "custom_styles_inline": "--dm-custom-flex: 0 1 200px;--dm-custom-min-width: 0;--dm-custom-flex-sm: 1 1 auto;"
+                  },
+                  "blocks": {
+                    "Text-9360a944": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "PEEPS & PAWS",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-muted-foreground)",
+                        "size": "content-xs",
+                        "align": "left",
+                        "weight": "medium",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_inline": "letter-spacing: 0.08em;text-transform: uppercase;"
+                      },
+                      "blocks": {}
+                    },
+                    "Text-cb229e74": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Send us your favorite pet photo and we will turn it into a royal portrait, with a digital proof to review before printing.",
+                        "type": "content",
+                        "tag": "p",
+                        "color": "var(--dm-foreground-a70)",
+                        "size": "content-md",
+                        "align": "left",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": "",
+                        "custom_styles_attrs": "data-custom-margin-top",
+                        "custom_styles_inline": "--dm-custom-margin-top: var(--dm-space-8);"
+                      },
+                      "blocks": {}
+                    },
+                    "Link-515f892f": {
+                      "type": "dm-link",
+                      "settings": {
+                        "href": "product:pet-archer-canvas-portrait",
+                        "target": "_self",
+                        "bind": "",
+                        "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                        "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                      },
+                      "blocks": {
+                        "Text-ac10f752": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Submit Photo",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "var(--dm-foreground-a70)",
+                            "size": "content-md",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-ac10f752"
+                      ]
+                    },
+                    "Group-11e8b93e": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks — you're on the list.",
+                        "direction": "row",
+                        "gap": "5",
+                        "align": "center",
+                        "justify": "start",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "margin_top": "12"
+                      },
+                      "blocks": {
+                        "Link-9475295a": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "email:support@dearlypaws.com",
+                            "target": "_blank",
+                            "bind": "",
+                            "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                            "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                          },
+                          "blocks": {
+                            "Icon-8e790ec8": {
+                              "type": "dm-icon",
+                              "settings": {
+                                "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8m-20.57 16L128 133.15L52.57 64ZM216 192H40V74.19l82.59 75.71a8 8 0 0 0 10.82 0L216 74.19z\"/></svg>",
+                                "size": "md",
+                                "color": "var(--dm-foreground-a70)",
+                                "custom_styles_attrs": "data-hfx-root data-hfx-color",
+                                "custom_styles_inline": "--dm-hover-color: var(--dm-foreground);transition: color var(--dm-hfx-dur, 150ms) var(--dm-hfx-ease, ease);"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Icon-8e790ec8"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Link-9475295a"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Text-9360a944",
+                    "Text-cb229e74",
+                    "Link-515f892f",
+                    "Group-11e8b93e"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-fc1dfc41",
+                "Group-e316ac26",
+                "Group-02fcdb54",
+                "Group-5f0032ad",
+                "Group-34a91a7e"
+              ]
+            },
+            "Divider-5edb31e9": {
+              "type": "dm-divider",
+              "settings": {
+                "direction": "horizontal",
+                "style": "solid",
+                "color": "var(--dm-foreground-a20)",
+                "spacing": "0",
+                "width": "full",
+                "thickness": "thin",
+                "margin_top": "12"
+              },
+              "blocks": {}
+            },
+            "Group-2fb26cac": {
+              "type": "dm-group",
+              "settings": {
+                "success_message": "Thanks — you're on the list.",
+                "direction": "row",
+                "direction_sm": "column",
+                "gap": "6",
+                "gap_sm": "6",
+                "align": "center",
+                "align_sm": "start",
+                "justify": "between",
+                "columns": "auto",
+                "wrap": "wrap",
+                "margin_top": "6"
+              },
+              "blocks": {
+                "Text-caca6954": {
+                  "type": "dm-text",
+                  "settings": {
+                    "content": "© 2026 DearlyPaws. All rights reserved.",
+                    "type": "content",
+                    "tag": "p",
+                    "color": "var(--dm-muted-foreground)",
+                    "size": "content-sm",
+                    "align": "left",
+                    "weight": "medium",
+                    "decoration": "none",
+                    "bind": ""
+                  },
+                  "blocks": {}
+                },
+                "PaymentBadge-64832225": {
+                  "type": "dm-payment-badge",
+                  "settings": {
+                    "badges": "amazon_pay,american_express,apple_pay,diners_club,discover,google_pay,jcb,master,paypal,shopify_pay,visa",
+                    "size": "md",
+                    "gap": "2"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "Text-caca6954",
+                "PaymentBadge-64832225"
+              ]
+            }
+          },
+          "block_order": [
+            "Group-80f742d6",
+            "Divider-5edb31e9",
+            "Group-2fb26cac"
+          ]
+        }
+      },
+      "block_order": [
+        "Group-3c429d9c"
+      ],
+      "name": "DM Section",
+      "settings": {
+        "combination": "3",
+        "padding_top": "16",
+        "padding_bottom": "8",
+        "padding_left": "4",
+        "padding_right": "4",
+        "max_width": "theme",
+        "min_height": "auto",
+        "background_color": "",
+        "background_image": "",
+        "background_video": "",
+        "background_size": "cover",
+        "background_overlay": "none",
+        "background_overlay_color": "",
+        "mask_top": "none",
+        "mask_top_height": "md",
+        "mask_bottom": "none",
+        "mask_bottom_height": "md",
+        "dynamic_context": "none",
+        "selected_product": "",
+        "custom_styles_attrs": "id=\"dm-sec-Section-a71c198c\" data-section-bg-position=\"center\""
+      }
+    },
+    "dm-cart-drawer": {
+      "type": "dm-cart-drawer",
+      "blocks": {
+        "Sheet-fdc502ad": {
+          "type": "dm-sheet",
+          "settings": {
+            "open_on": "cart",
+            "combination": "0",
+            "has_empty": true,
+            "side": "right",
+            "size": "lg",
+            "animation": "normal",
+            "closing_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z\"/></svg>",
+            "overlay_color": ""
+          },
+          "blocks": {
+            "content": {
+              "type": "dm-sheet-content",
+              "static": true,
+              "settings": {
+                "bg": ""
+              },
+              "blocks": {
+                "Group-d7ac2a4e": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "5",
+                    "align": "stretch",
+                    "justify": "start",
+                    "custom_styles_attrs": "data-custom-height",
+                    "custom_styles_inline": "--dm-custom-height: 100%;"
+                  },
+                  "blocks": {
+                    "Group-a3d245be": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks, you're on the list.",
+                        "direction": "row",
+                        "gap": "2",
+                        "align": "center",
+                        "justify": "between",
+                        "columns": "auto",
+                        "wrap": "nowrap",
+                        "custom_styles_inline": "flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Text-b1ee242d": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Your Cart",
+                            "type": "title",
+                            "tag": "h4",
+                            "color": "",
+                            "size": "title-sm",
+                            "align": "left",
+                            "weight": "normal",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-b1ee242d"
+                      ]
+                    },
+                    "Group-72c9dc28": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks, you're on the list.",
+                        "direction": "column",
+                        "gap": "2",
+                        "align": "stretch",
+                        "justify": "start",
+                        "custom_styles_attrs": "data-hide=\"all\"",
+                        "custom_styles_inline": "flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Text-f19f063c": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "You are <span class=\"dm-hl\" data-bind=\"cart.goal_remaining\">__DM_C_GOAL_REMAINING__</span> away from free shipping!",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "",
+                            "size": "content-sm",
+                            "align": "center",
+                            "weight": "medium",
+                            "decoration": "none",
+                            "bind": "cart.goal_unreached"
+                          },
+                          "blocks": {}
+                        },
+                        "Text-ad8feaa0": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "You unlocked free shipping on your custom portrait.",
+                            "type": "content",
+                            "tag": "p",
+                            "color": "",
+                            "size": "content-sm",
+                            "align": "center",
+                            "weight": "medium",
+                            "decoration": "none",
+                            "bind": "cart.goal_reached"
+                          },
+                          "blocks": {}
+                        },
+                        "ProgressBar-85260709": {
+                          "type": "dm-progress-bar",
+                          "settings": {
+                            "source": "cart-goal",
+                            "duration_seconds": 3600,
+                            "value": 50,
+                            "progress_direction": "drain",
+                            "size": "sm",
+                            "radius": "9999px",
+                            "track_color": "",
+                            "fill_color": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-f19f063c",
+                        "Text-ad8feaa0",
+                        "ProgressBar-85260709"
+                      ]
+                    },
+                    "CartItems-9f281c3a": {
+                      "type": "dm-cart-items",
+                      "settings": {
+                        "direction": "column",
+                        "gap": "4",
+                        "align": "stretch",
+                        "item_attrs": "data-atom-type=\"group\" data-flex-direction=\"row\" data-flex-gap=\"3\" data-flex-align=\"start\" data-flex-justify=\"start\" data-flex-columns=\"auto\" data-flex-wrap=\"nowrap\"",
+                        "custom_styles_attrs": "data-custom-flex data-custom-overflow data-custom-min-height",
+                        "custom_styles_inline": "--dm-custom-flex: 1;--dm-custom-overflow: auto;--dm-custom-min-height: 0;"
+                      },
+                      "blocks": {
+                        "Media-48230890": {
+                          "type": "dm-media",
+                          "settings": {
+                            "src": "https://placehold.co/800x400/e2e8f0/64748b?text=Image",
+                            "alt": "",
+                            "poster": "",
+                            "aspect_ratio": "1/1",
+                            "max_width": 72,
+                            "object_position": "center",
+                            "radius": "md",
+                            "border_width": "",
+                            "border_color": "",
+                            "overlay": "",
+                            "video_style": "minimal",
+                            "bind": "line.image"
+                          },
+                          "blocks": {}
+                        },
+                        "Group-10ebecff": {
+                          "type": "dm-group",
+                          "settings": {
+                            "success_message": "Thanks — you're on the list.",
+                            "direction": "column",
+                            "gap": "2",
+                            "align": "stretch",
+                            "justify": "start",
+                            "custom_styles_attrs": "data-custom-flex data-custom-min-width",
+                            "custom_styles_inline": "--dm-custom-flex: 1;--dm-custom-min-width: 0;"
+                          },
+                          "blocks": {
+                            "Group-9cb1d706": {
+                              "type": "dm-group",
+                              "settings": {
+                                "success_message": "Thanks — you're on the list.",
+                                "direction": "row",
+                                "gap": "2",
+                                "align": "stretch",
+                                "justify": "between",
+                                "columns": "auto",
+                                "wrap": "nowrap"
+                              },
+                              "blocks": {
+                                "Group-caad15c6": {
+                                  "type": "dm-group",
+                                  "settings": {
+                                    "success_message": "Thanks — you're on the list.",
+                                    "direction": "column",
+                                    "gap": "1",
+                                    "align": "start",
+                                    "justify": "start"
+                                  },
+                                  "blocks": {
+                                    "Text-e385209a": {
+                                      "type": "dm-text",
+                                      "settings": {
+                                        "content": "Product title",
+                                        "type": "content",
+                                        "tag": "p",
+                                        "color": "",
+                                        "size": "",
+                                        "align": "left",
+                                        "weight": "medium",
+                                        "decoration": "none",
+                                        "bind": "line.title"
+                                      },
+                                      "blocks": {}
+                                    },
+                                    "Text-f1790b96": {
+                                      "type": "dm-text",
+                                      "settings": {
+                                        "content": "Variant",
+                                        "type": "content",
+                                        "tag": "p",
+                                        "color": "var(--dm-muted-foreground)",
+                                        "size": "content-sm",
+                                        "align": "left",
+                                        "weight": "normal",
+                                        "decoration": "none",
+                                        "bind": "line.variant_title"
+                                      },
+                                      "blocks": {}
+                                    },
+                                    "Text-832cb5ca": {
+                                      "type": "dm-text",
+                                      "settings": {
+                                        "content": "",
+                                        "type": "content",
+                                        "tag": "p",
+                                        "color": "var(--dm-muted-foreground)",
+                                        "size": "content-xs",
+                                        "align": "left",
+                                        "weight": "normal",
+                                        "decoration": "none",
+                                        "bind": "line.selling_plan"
+                                      },
+                                      "blocks": {}
+                                    },
+                                    "Text-ca482790": {
+                                      "type": "dm-text",
+                                      "settings": {
+                                        "content": "",
+                                        "type": "content",
+                                        "tag": "p",
+                                        "color": "var(--dm-muted-foreground)",
+                                        "size": "content-xs",
+                                        "align": "left",
+                                        "weight": "normal",
+                                        "decoration": "none",
+                                        "bind": "line.discount_title"
+                                      },
+                                      "blocks": {}
+                                    }
+                                  },
+                                  "block_order": [
+                                    "Text-e385209a",
+                                    "Text-f1790b96",
+                                    "Text-832cb5ca",
+                                    "Text-ca482790"
+                                  ]
+                                },
+                                "Button-f3095f11": {
+                                  "type": "dm-button",
+                                  "settings": {
+                                    "action": "cart-remove",
+                                    "variant": "ghost",
+                                    "size": "icon-sm",
+                                    "href": "#",
+                                    "target": "_self",
+                                    "width": "fit",
+                                    "direction": "row",
+                                    "bg": "",
+                                    "color": "",
+                                    "border_width": "",
+                                    "border_color": "",
+                                    "shadow": "none",
+                                    "bind": ""
+                                  },
+                                  "blocks": {
+                                    "Icon-48f20fac": {
+                                      "type": "dm-icon",
+                                      "settings": {
+                                        "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M216 48h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a8 8 0 0 0 0 16h8v144a16 16 0 0 0 16 16h128a16 16 0 0 0 16-16V64h8a8 8 0 0 0 0-16M96 40a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v8H96Zm96 168H64V64h128Zm-80-104v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0m48 0v64a8 8 0 0 1-16 0v-64a8 8 0 0 1 16 0\"/></svg>",
+                                        "size": "md",
+                                        "color": ""
+                                      },
+                                      "blocks": {}
+                                    }
+                                  },
+                                  "block_order": [
+                                    "Icon-48f20fac"
+                                  ]
+                                }
+                              },
+                              "block_order": [
+                                "Group-caad15c6",
+                                "Button-f3095f11"
+                              ]
+                            },
+                            "Group-ea37ee0e": {
+                              "type": "dm-group",
+                              "settings": {
+                                "success_message": "Thanks — you're on the list.",
+                                "direction": "row",
+                                "gap": "2",
+                                "align": "center",
+                                "justify": "start",
+                                "columns": "auto",
+                                "wrap": "nowrap"
+                              },
+                              "blocks": {
+                                "Text-2e96d721": {
+                                  "type": "dm-text",
+                                  "settings": {
+                                    "content": "",
+                                    "type": "content",
+                                    "tag": "p",
+                                    "color": "var(--dm-muted-foreground)",
+                                    "size": "content-sm",
+                                    "align": "left",
+                                    "weight": "normal",
+                                    "decoration": "line-through",
+                                    "bind": "line.original_line_price"
+                                  },
+                                  "blocks": {}
+                                },
+                                "Text-e5bf8e00": {
+                                  "type": "dm-text",
+                                  "settings": {
+                                    "content": "$0.00",
+                                    "type": "content",
+                                    "tag": "p",
+                                    "color": "",
+                                    "size": "",
+                                    "align": "left",
+                                    "weight": "semibold",
+                                    "decoration": "none",
+                                    "bind": "line.line_price"
+                                  },
+                                  "blocks": {}
+                                }
+                              },
+                              "block_order": [
+                                "Text-2e96d721",
+                                "Text-e5bf8e00"
+                              ]
+                            },
+                            "Card-1040123d": {
+                              "type": "dm-card",
+                              "settings": {
+                                "bar_id": "",
+                                "combination": "",
+                                "padding": "0_5",
+                                "direction": "row",
+                                "gap": "0",
+                                "align": "center",
+                                "justify": "start",
+                                "columns": "auto",
+                                "wrap": "nowrap",
+                                "radius": "md",
+                                "bg": "transparent",
+                                "ring_width": "1px",
+                                "ring_color": "var(--dm-border)",
+                                "shadow": "none",
+                                "custom_styles_attrs": "data-custom-width",
+                                "custom_styles_inline": "--dm-custom-width: fit-content;"
+                              },
+                              "blocks": {
+                                "Quantity-7ebf5d66": {
+                                  "type": "dm-quantity",
+                                  "settings": {
+                                    "min": "1",
+                                    "max": "",
+                                    "step": "1",
+                                    "gap": "2"
+                                  },
+                                  "blocks": {
+                                    "Button-6c87200a": {
+                                      "type": "dm-button",
+                                      "settings": {
+                                        "action": "cart-decrease",
+                                        "variant": "ghost",
+                                        "size": "xs",
+                                        "href": "#",
+                                        "target": "_self",
+                                        "width": "fit",
+                                        "direction": "row",
+                                        "bg": "",
+                                        "color": "",
+                                        "border_width": "0px",
+                                        "border_color": "var(--dm-border)",
+                                        "shadow": "none",
+                                        "bind": "",
+                                        "dm_inline_children": "{% render 'dm-atom-icon', name: '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M224 128a8 8 0 0 1-8 8H40a8 8 0 0 1 0-16h176a8 8 0 0 1 8 8\"/></svg>', size: 'sm', color: 'inherit', custom_styles_attrs: 'data-icon-mark=\"minus\"', block_id: 'Icon-5dd572c5' %}"
+                                      },
+                                      "blocks": {}
+                                    },
+                                    "Text-d68c28a3": {
+                                      "type": "dm-text",
+                                      "settings": {
+                                        "content": "1",
+                                        "type": "content",
+                                        "tag": "span",
+                                        "color": "",
+                                        "size": "content-sm",
+                                        "align": "center",
+                                        "weight": "medium",
+                                        "decoration": "none",
+                                        "bind": "line.quantity"
+                                      },
+                                      "blocks": {}
+                                    },
+                                    "Button-bb60d4bc": {
+                                      "type": "dm-button",
+                                      "settings": {
+                                        "action": "cart-increase",
+                                        "variant": "ghost",
+                                        "size": "xs",
+                                        "href": "#",
+                                        "target": "_self",
+                                        "width": "fit",
+                                        "direction": "row",
+                                        "bg": "",
+                                        "color": "",
+                                        "border_width": "0px",
+                                        "border_color": "var(--dm-border)",
+                                        "shadow": "none",
+                                        "bind": "",
+                                        "dm_inline_children": "{% render 'dm-atom-icon', name: '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M224 128a8 8 0 0 1-8 8h-80v80a8 8 0 0 1-16 0v-80H40a8 8 0 0 1 0-16h80V40a8 8 0 0 1 16 0v80h80a8 8 0 0 1 8 8\"/></svg>', size: 'sm', color: 'inherit', custom_styles_attrs: 'data-icon-mark=\"plus\"', block_id: 'Icon-7bd92954' %}"
+                                      },
+                                      "blocks": {}
+                                    }
+                                  },
+                                  "block_order": [
+                                    "Button-6c87200a",
+                                    "Text-d68c28a3",
+                                    "Button-bb60d4bc"
+                                  ]
+                                }
+                              },
+                              "block_order": [
+                                "Quantity-7ebf5d66"
+                              ]
+                            }
+                          },
+                          "block_order": [
+                            "Group-9cb1d706",
+                            "Group-ea37ee0e",
+                            "Card-1040123d"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Media-48230890",
+                        "Group-10ebecff"
+                      ]
+                    },
+                    "Group-4e1da636": {
+                      "type": "dm-group",
+                      "settings": {
+                        "success_message": "Thanks, you're on the list.",
+                        "direction": "column",
+                        "gap": "3",
+                        "align": "stretch",
+                        "justify": "start",
+                        "custom_styles_inline": "flex-shrink: 0;"
+                      },
+                      "blocks": {
+                        "Group-e4165b64": {
+                          "type": "dm-group",
+                          "settings": {
+                            "success_message": "Thanks, you're on the list.",
+                            "direction": "row",
+                            "gap": "4",
+                            "align": "center",
+                            "justify": "between",
+                            "columns": "auto",
+                            "wrap": "nowrap"
+                          },
+                          "blocks": {
+                            "Text-72f83e30": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Subtotal",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "",
+                                "size": "content-md",
+                                "align": "left",
+                                "weight": "medium",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            },
+                            "Group-ea0981e1": {
+                              "type": "dm-group",
+                              "settings": {
+                                "success_message": "Thanks, you're on the list.",
+                                "direction": "row",
+                                "gap": "2",
+                                "align": "center",
+                                "justify": "start",
+                                "columns": "auto",
+                                "wrap": "nowrap"
+                              },
+                              "blocks": {
+                                "Text-d0902d9a": {
+                                  "type": "dm-text",
+                                  "settings": {
+                                    "content": "",
+                                    "type": "content",
+                                    "tag": "p",
+                                    "color": "var(--dm-muted-foreground)",
+                                    "size": "content-sm",
+                                    "align": "left",
+                                    "weight": "normal",
+                                    "decoration": "line-through",
+                                    "bind": "cart.original_total_price"
+                                  },
+                                  "blocks": {}
+                                },
+                                "Text-7cefee8b": {
+                                  "type": "dm-text",
+                                  "settings": {
+                                    "content": "$0.00",
+                                    "type": "content",
+                                    "tag": "p",
+                                    "color": "",
+                                    "size": "",
+                                    "align": "left",
+                                    "weight": "semibold",
+                                    "decoration": "none",
+                                    "bind": "cart.total_price"
+                                  },
+                                  "blocks": {}
+                                }
+                              },
+                              "block_order": [
+                                "Text-d0902d9a",
+                                "Text-7cefee8b"
+                              ]
+                            }
+                          },
+                          "block_order": [
+                            "Text-72f83e30",
+                            "Group-ea0981e1"
+                          ]
+                        },
+                        "Button-3b057c44": {
+                          "type": "dm-button",
+                          "settings": {
+                            "variant": "primary",
+                            "size": "md",
+                            "href": "checkout",
+                            "target": "_self",
+                            "width": "full",
+                            "direction": "row",
+                            "bg": "",
+                            "color": "",
+                            "border_width": "",
+                            "border_color": "",
+                            "bind": ""
+                          },
+                          "blocks": {
+                            "Text-9aeea137": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Proceed to Checkout",
+                                "type": "content",
+                                "tag": "span",
+                                "color": "",
+                                "size": "",
+                                "align": "left",
+                                "weight": "semibold",
+                                "decoration": "none",
+                                "bind": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-9aeea137"
+                          ]
+                        },
+                        "Group-c2562b5d": {
+                          "type": "dm-group",
+                          "settings": {
+                            "success_message": "Thanks, you're on the list.",
+                            "direction": "row",
+                            "gap": "4",
+                            "align": "center",
+                            "justify": "center",
+                            "columns": "auto",
+                            "wrap": "nowrap"
+                          },
+                          "blocks": {
+                            "PaymentBadge-44559b40": {
+                              "type": "dm-payment-badge",
+                              "settings": {
+                                "badges": "visa,master,american_express,apple_pay,google_pay,paypal,shopify_pay",
+                                "size": "md",
+                                "gap": "2"
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "PaymentBadge-44559b40"
+                          ]
+                        }
+                      },
+                      "block_order": [
+                        "Group-e4165b64",
+                        "Button-3b057c44",
+                        "Group-c2562b5d"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Group-a3d245be",
+                    "Group-72c9dc28",
+                    "CartItems-9f281c3a",
+                    "Group-4e1da636"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-d7ac2a4e"
+              ]
+            },
+            "emptyContent": {
+              "type": "dm-sheet-content",
+              "static": true,
+              "settings": {
+                "bg": ""
+              },
+              "blocks": {
+                "Group-a7d755be": {
+                  "type": "dm-group",
+                  "settings": {
+                    "success_message": "Thanks, you're on the list.",
+                    "direction": "column",
+                    "gap": "4",
+                    "align": "center",
+                    "justify": "center",
+                    "custom_styles_attrs": "data-custom-min-height",
+                    "custom_styles_inline": "--dm-custom-min-height: 100%;"
+                  },
+                  "blocks": {
+                    "Card-a3f58d69": {
+                      "type": "dm-card",
+                      "settings": {
+                        "bar_id": "",
+                        "combination": "",
+                        "padding": "0",
+                        "direction": "column",
+                        "gap": "4",
+                        "align": "center",
+                        "justify": "center",
+                        "radius": "md",
+                        "bg": "var(--dm-muted)",
+                        "ring_width": "",
+                        "ring_color": "",
+                        "custom_styles_attrs": "data-custom-width data-custom-height",
+                        "custom_styles_inline": "--dm-custom-width: 120px;--dm-custom-height: 120px;border-top-left-radius: 9999px;border-top-right-radius: 9999px;border-bottom-left-radius: 9999px;border-bottom-right-radius: 9999px;"
+                      },
+                      "blocks": {
+                        "Icon-c58833c2": {
+                          "type": "dm-icon",
+                          "settings": {
+                            "name": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"m223.68 66.15l-88-48.15a15.88 15.88 0 0 0-15.36 0l-88 48.17a16 16 0 0 0-8.32 14v95.64a16 16 0 0 0 8.32 14l88 48.17a15.88 15.88 0 0 0 15.36 0l88-48.17a16 16 0 0 0 8.32-14V80.18a16 16 0 0 0-8.32-14.03M128 32l80.34 44l-29.77 16.3l-80.35-44Zm0 88L47.66 76l33.9-18.56l80.34 44ZM40 90l80 43.78v85.79l-80-43.75Zm176 85.78l-80 43.79v-85.75l32-17.51V152a8 8 0 0 0 16 0v-44.45L216 90v85.77Z\"/></svg>",
+                            "size": "xl",
+                            "color": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Icon-c58833c2"
+                      ]
+                    },
+                    "Text-2a343b2b": {
+                      "type": "dm-text",
+                      "settings": {
+                        "content": "Your cart is empty",
+                        "type": "title",
+                        "tag": "h4",
+                        "color": "",
+                        "size": "title-sm",
+                        "align": "center",
+                        "weight": "normal",
+                        "decoration": "none",
+                        "bind": ""
+                      },
+                      "blocks": {}
+                    },
+                    "Button-0bb69481": {
+                      "type": "dm-button",
+                      "settings": {
+                        "variant": "primary",
+                        "size": "md",
+                        "href": "home",
+                        "target": "_self",
+                        "width": "fit",
+                        "direction": "row",
+                        "bg": "",
+                        "color": "",
+                        "border_width": "",
+                        "border_color": "",
+                        "bind": ""
+                      },
+                      "blocks": {
+                        "Text-04d4e445": {
+                          "type": "dm-text",
+                          "settings": {
+                            "content": "Start Portrait",
+                            "type": "content",
+                            "tag": "span",
+                            "color": "",
+                            "size": "",
+                            "align": "left",
+                            "weight": "semibold",
+                            "decoration": "none",
+                            "bind": ""
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "Text-04d4e445"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "Card-a3f58d69",
+                    "Text-2a343b2b",
+                    "Button-0bb69481"
+                  ]
+                }
+              },
+              "block_order": [
+                "Group-a7d755be"
+              ]
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "Sheet-fdc502ad"
+      ],
+      "name": "DM Cart Drawer",
+      "settings": {
+        "goal_amount": 10000,
+        "goal_type": "subtotal"
+      }
+    }
+},
+  "order": [
+    "footer_m9NzUG",
+    "footer_utilities_jLGE8U",
+    "Section-a71c198c",
+    "dm-cart-drawer"
+  ]
+}

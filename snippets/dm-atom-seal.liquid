@@ -1,0 +1,112 @@
+{%- comment -%}
+  Shared markup for the `seal` atom — the single source of truth for what
+  this atom renders on the storefront. Two callers, and they must not drift:
+    - blocks/dm-seal.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter     — as {% render %} inside a parent's dm_inline
+                               setting, when nesting would otherwise blow
+                               Shopify's depth cap of 8
+
+  The drawing mirrors `sealSvg` in src/utils/builder/seal.ts BY HAND (Liquid
+  can't import it): the same viewBox, rings, radii, ring-text fill rule and
+  value sizes. Change one, change both. Colours are classes painted by
+  dm-theme.css § SEAL from the kit roles, never literals.
+
+  The ring path's id is derived from the seal's own words (md5): two seals
+  with the same words and style draw the same path, so a shared id is
+  harmless; different seals never collide.
+
+  `children` is the centre glyph (an Icon block), shown only with no value.
+{%- endcomment -%}
+{%- assign st = style | default: 'stamp' -%}
+{%- if st == 'ribbon' -%}
+  {%- assign text_r = 75 -%}{%- assign base_font = 23 -%}{%- assign view_h = 236 -%}
+{%- elsif st == 'minimal' -%}
+  {%- assign text_r = 79 -%}{%- assign base_font = 23 -%}{%- assign view_h = 200 -%}
+{%- else -%}
+  {%- assign st = 'stamp' -%}
+  {%- assign text_r = 77 -%}{%- assign base_font = 23 -%}{%- assign view_h = 200 -%}
+{%- endif -%}
+{%- assign words = text | strip | split: ' ' | join: ' ' | upcase -%}
+{%- assign val = value | strip -%}
+{%- assign cap = caption | strip | upcase -%}
+{%- assign uid = words | append: '|' | append: val | append: '|' | append: cap | append: '|' | append: st | md5 | slice: 0, 10 | prepend: 'dm-seal-' -%}
+{%- comment -%} 2πr × 0.985, one decimal (TURN in seal.ts). {%- endcomment -%}
+{%- assign ring_len = text_r | times: 6.18893752 | times: 10 | round | divided_by: 10.0 -%}
+{%- assign ring_font = base_font -%}
+{%- assign line = '' -%}
+{%- if words != blank -%}
+  {%- assign last = words | slice: -1 -%}
+  {%- if '·•★✦|—–-' contains last -%}
+    {%- assign unit = words | append: ' ' -%}
+  {%- else -%}
+    {%- assign unit = words | append: ' · ' -%}
+  {%- endif -%}
+  {%- assign unit_len = unit | size -%}
+  {%- assign advance = base_font | times: 0.78 -%}
+  {%- assign fit = ring_len | divided_by: advance | round -%}
+  {%- assign repeats = fit | times: 1.0 | divided_by: unit_len | round | at_least: 1 -%}
+  {%- for i in (1..repeats) -%}{%- assign line = line | append: unit -%}{%- endfor -%}
+  {%- assign line_len = unit_len | times: repeats -%}
+  {%- assign roomy = fit | times: 1.12 -%}
+  {%- if line_len > roomy -%}
+    {%- assign floor_font = base_font | times: 0.92 | times: 10 | round | divided_by: 10.0 -%}
+    {%- assign ring_font = base_font | times: fit | divided_by: line_len | times: 10 | round | divided_by: 10.0 | at_least: floor_font -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign val_len = val | remove: ' ' | size -%}
+{%- if val_len <= 2 -%}{%- assign val_font = 60 -%}
+{%- elsif val_len == 3 -%}{%- assign val_font = 48 -%}
+{%- elsif val_len == 4 -%}{%- assign val_font = 40 -%}
+{%- elsif val_len == 5 -%}{%- assign val_font = 33 -%}
+{%- else -%}{%- assign val_font = 28 -%}{%- endif -%}
+{%- capture label -%}{{ text | strip }}{% if val != blank %}, {{ val }}{% if caption != blank %} {{ caption | strip }}{% endif %}{% endif %}{%- endcapture -%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-seal
+  data-atom-type="seal"
+  data-seal-style="{{ st }}"
+  {% if tone != blank %}data-seal-tone="{{ tone }}"{% endif %}
+  {% if size != blank %}data-seal-size="{{ size }}"{% endif %}
+  {% if size_sm != blank %}data-seal-size-sm="{{ size_sm }}"{% endif %}
+  role="img"
+  aria-label="{{ label | strip | escape }}"
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  <span class="dm-seal__art"><svg class="dm-seal__svg" viewBox="0 0 200 {{ view_h }}" aria-hidden="true" focusable="false">
+    {%- if st == 'ribbon' -%}
+      <path class="dm-seal__tail" d="M 70 160 L 46 230 L 64 220 L 76 234 L 98 172 Z"/>
+      <path class="dm-seal__tail" d="M 130 160 L 154 230 L 136 220 L 124 234 L 102 172 Z"/>
+      <path class="dm-seal__paper" d="M 100.0 2.0 L 107.1 9.3 L 115.3 3.2 L 121.2 11.5 L 130.3 6.8 L 134.8 15.9 L 144.5 12.7 L 147.5 22.4 L 157.6 20.7 L 159.1 30.8 L 169.3 30.7 L 169.2 40.9 L 179.3 42.4 L 177.6 52.5 L 187.3 55.5 L 184.1 65.2 L 193.2 69.7 L 188.5 78.8 L 196.8 84.7 L 190.7 92.9 L 198.0 100.0 L 190.7 107.1 L 196.8 115.3 L 188.5 121.2 L 193.2 130.3 L 184.1 134.8 L 187.3 144.5 L 177.6 147.5 L 179.3 157.6 L 169.2 159.1 L 169.3 169.3 L 159.1 169.2 L 157.6 179.3 L 147.5 177.6 L 144.5 187.3 L 134.8 184.1 L 130.3 193.2 L 121.2 188.5 L 115.3 196.8 L 107.1 190.7 L 100.0 198.0 L 92.9 190.7 L 84.7 196.8 L 78.8 188.5 L 69.7 193.2 L 65.2 184.1 L 55.5 187.3 L 52.5 177.6 L 42.4 179.3 L 40.9 169.2 L 30.7 169.3 L 30.8 159.1 L 20.7 157.6 L 22.4 147.5 L 12.7 144.5 L 15.9 134.8 L 6.8 130.3 L 11.5 121.2 L 3.2 115.3 L 9.3 107.1 L 2.0 100.0 L 9.3 92.9 L 3.2 84.7 L 11.5 78.8 L 6.8 69.7 L 15.9 65.2 L 12.7 55.5 L 22.4 52.5 L 20.7 42.4 L 30.8 40.9 L 30.7 30.7 L 40.9 30.8 L 42.4 20.7 L 52.5 22.4 L 55.5 12.7 L 65.2 15.9 L 69.7 6.8 L 78.8 11.5 L 84.7 3.2 L 92.9 9.3 Z"/>
+      <circle class="dm-seal__line" cx="100" cy="100" r="87" stroke-width="1.4"/>
+      <circle class="dm-seal__line" cx="100" cy="100" r="61" stroke-width="1.4"/>
+    {%- elsif st == 'stamp' -%}
+      <circle class="dm-seal__paper" cx="100" cy="100" r="97"/>
+      <circle class="dm-seal__line" cx="100" cy="100" r="92" stroke-width="1.6"/>
+      <circle class="dm-seal__line" cx="100" cy="100" r="62" stroke-width="1.6"/>
+      <circle class="dm-seal__line" cx="100" cy="100" r="58.5" stroke-width="0.8"/>
+    {%- else -%}
+      <circle class="dm-seal__line" cx="100" cy="100" r="96" stroke-width="2.2"/>
+      <circle class="dm-seal__line" cx="100" cy="100" r="62" stroke-width="1.2"/>
+    {%- endif -%}
+    {%- if line != blank -%}
+      {%- assign two_r = text_r | times: 2 -%}
+      <path id="{{ uid }}" class="dm-seal__path" d="M {{ 100 | minus: text_r }} 100 a {{ text_r }} {{ text_r }} 0 1 1 {{ two_r }} 0 a {{ text_r }} {{ text_r }} 0 1 1 -{{ two_r }} 0" fill="none"/>
+      <text class="dm-seal__ring" font-size="{{ ring_font }}" dominant-baseline="central"><textPath href="#{{ uid }}" textLength="{{ ring_len }}" lengthAdjust="spacing">{{ line | escape }}</textPath></text>
+    {%- endif -%}
+    {%- if val != blank -%}
+      {%- if st == 'ribbon' -%}
+        <path class="dm-seal__star" d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" transform="translate(79.44 52.44) scale(0.38)"/>
+        <path class="dm-seal__star" d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" transform="translate(94.72 48.72) scale(0.44)"/>
+        <path class="dm-seal__star" d="M12 17.27 5.82 21l1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73L18.18 21z" transform="translate(111.44 52.44) scale(0.38)"/>
+      {%- endif -%}
+      <text class="dm-seal__value" x="100" y="{% if cap != blank %}90{% else %}101{% endif %}" font-size="{{ val_font }}" text-anchor="middle" dominant-baseline="central">{{ val | escape }}</text>
+      {%- if cap != blank -%}
+        <text class="dm-seal__caption" x="100" y="130" font-size="16" text-anchor="middle" dominant-baseline="central">{{ cap | escape }}</text>
+      {%- endif -%}
+    {%- endif -%}
+  </svg></span>
+  {%- if val == blank -%}<span class="dm-seal__center">{{ children }}</span>{%- endif -%}
+</dm-seal>

@@ -1,0 +1,141 @@
+{%- comment -%}
+  Shared markup for the `countdown` atom — the single source of truth for
+  what this atom renders. Two callers, and they must not drift:
+    - blocks/dm-countdown.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter        — as {% render %} inside a parent's
+                                  dm_inline setting, when nesting would
+                                  otherwise blow Shopify's depth cap of 8
+
+  Params are flat (not a settings object) because Liquid has no object
+  literal, so the inline emitter can only pass key: value pairs.
+  Slot content arrives PRE-RENDERED as string params (children, …): a
+  snippet can never run `content_for`, so the caller captures it.
+
+  No defaults here, deliberately. A {% schema %} `default` is an EDITOR
+  seed — it populates the JSON when a merchant adds a block — NOT a
+  render-time fallback. Our templates are machine-generated, so a setting
+  the emitter omits (`omitValue`) is simply absent and reads blank. Both
+  callers take their values from that same emitter map, so re-declaring
+  defaults here would invent attributes that never render today.
+{%- endcomment -%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+{%- comment -%}
+  First paint. The digits are filled by dm-countdown.js, but the page must
+  read right before it runs (and without it): a bound figure the transpiler
+  wrapped in `<!--dm-cd:UNIT-->…<!--/dm-cd-->` gets the time left NOW,
+  computed here with the runtime's own arithmetic (the largest unit shown
+  carries the remainder; a unit the format leaves out keeps its authored
+  text). A template published before the markers existed has none, and this
+  whole step is skipped: it renders byte for byte what it did.
+    date       ends_at minus now (nothing without a date)
+    daily      the next cut-off, on the shop's clock (the visitor's own clock
+               is unknown here; the runtime corrects it)
+    evergreen  the full window, which is what a first visit shows
+    duration   (legacy) the full window
+{%- endcomment -%}
+{%- if children contains '<!--dm-cd:' -%}
+  {%- liquid
+    assign cd_total = ''
+    assign cd_mode = mode | default: 'duration'
+    case cd_mode
+      when 'date'
+        if ends_at != blank
+          assign cd_now = 'now' | date: '%s' | plus: 0
+          assign cd_total = ends_at | date: '%s' | minus: cd_now | at_least: 0
+        endif
+      when 'daily'
+        assign cd_wall = 'now' | date: '%H' | times: 3600
+        assign cd_wall_m = 'now' | date: '%M' | times: 60
+        assign cd_wall = 'now' | date: '%S' | plus: cd_wall | plus: cd_wall_m
+        assign cd_cut = 86400
+        if daily_time contains ':'
+          assign cd_time = daily_time | split: ':'
+          assign cd_cut_m = cd_time[1] | times: 60
+          assign cd_cut = cd_time[0] | times: 3600 | plus: cd_cut_m
+        endif
+        assign cd_dow = 'now' | date: '%w' | plus: 0
+        for cd_i in (0..7)
+          assign cd_day = cd_dow | plus: cd_i | modulo: 7 | append: ''
+          assign cd_left = cd_i | times: 86400 | plus: cd_cut | minus: cd_wall
+          if cd_left > 0
+            if daily_days == blank or daily_days contains cd_day
+              assign cd_total = cd_left
+              break
+            endif
+          endif
+        endfor
+      else
+        assign cd_total = duration_seconds | plus: 0
+    endcase
+  -%}
+  {%- if cd_total != '' -%}
+    {%- liquid
+      assign cd_format = format | default: 'hms'
+      assign cd_units = 'days,hours,minutes,seconds' | split: ','
+    -%}
+    {%- for cd_unit in cd_units -%}
+      {%- liquid
+        assign cd_value = ''
+        case cd_unit
+          when 'days'
+            if cd_format == 'dhms'
+              assign cd_value = cd_total | divided_by: 86400 | floor
+            endif
+          when 'hours'
+            if cd_format == 'dhms'
+              assign cd_value = cd_total | modulo: 86400 | divided_by: 3600 | floor
+            elsif cd_format == 'hms' or cd_format == 'hm'
+              assign cd_value = cd_total | divided_by: 3600 | floor
+            endif
+          when 'minutes'
+            if cd_format == 'ms'
+              assign cd_value = cd_total | divided_by: 60 | floor
+            elsif cd_format != 's'
+              assign cd_value = cd_total | modulo: 3600 | divided_by: 60 | floor
+            endif
+          when 'seconds'
+            if cd_format == 's'
+              assign cd_value = cd_total
+            elsif cd_format != 'hm'
+              assign cd_value = cd_total | modulo: 60
+            endif
+        endcase
+        assign cd_open = '<!--dm-cd:' | append: cd_unit | append: '-->'
+        assign cd_chunks = children | split: cd_open
+      -%}
+      {%- if cd_value != '' and cd_chunks.size > 1 -%}
+        {%- if pad_digits != 'one' and cd_value < 10 -%}
+          {%- assign cd_value = cd_value | prepend: '0' -%}
+        {%- endif -%}
+        {%- capture children -%}
+          {{- cd_chunks[0] -}}
+          {%- for cd_chunk in cd_chunks offset: 1 -%}
+            {%- assign cd_old = cd_chunk | split: '<!--/dm-cd-->' | first -%}
+            {{- cd_value -}}{{- cd_chunk | remove_first: cd_old | remove_first: '<!--/dm-cd-->' -}}
+          {%- endfor -%}
+        {%- endcapture -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+<dm-countdown
+  data-atom-type="countdown"
+  {% if mode != blank %}data-countdown-mode="{{ mode }}"{% endif %}
+  {% if ends_at != blank %}data-countdown-ends-at="{{ ends_at | escape }}"{% endif %}
+  {% if daily_time != blank %}data-countdown-daily-time="{{ daily_time | escape }}"{% endif %}
+  {% if daily_days != blank %}data-countdown-daily-days="{{ daily_days | escape }}"{% endif %}
+  {% if daily_clock == 'store' %}data-countdown-daily-clock="store" data-countdown-tz="{{ 'now' | date: '%z' }}"{% endif %}
+  {% if expired_action != blank %}data-countdown-expired-action="{{ expired_action }}"{% endif %}
+  {% if expired_text != blank %}data-countdown-expired-text="{{ expired_text | escape }}"{% endif %}
+  {% if countdown_key != blank %}data-countdown-key="{{ countdown_key }}"{% endif %}
+  {% if duration_seconds != blank %}data-countdown-duration="{{ duration_seconds }}"{% endif %}
+  {% if pad_digits != blank %}data-countdown-pad="{{ pad_digits }}"{% endif %}
+  {% if format != blank %}data-countdown-format="{{ format }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ children }}
+</dm-countdown>

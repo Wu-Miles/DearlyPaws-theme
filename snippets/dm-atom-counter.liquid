@@ -1,0 +1,37 @@
+{%- comment -%}
+  Shared markup for the `counter` atom — the single source of truth for what
+  this atom renders. Two callers, and they must not drift:
+    - blocks/dm-counter.liquid  — as a Shopify theme block (shallow)
+    - the inline emitter        — as a render inside a parent's dm_inline setting
+
+  Params are flat. No defaults here (see dm-atom-group.liquid): a setting the
+  emitter omits reads blank.
+
+  The `counter.value` bind inside it is a client-runtime value (like
+  coupon.*): dm-counter.js writes each visitor's number (value ± range, kept
+  for their session) over the authored "—" placeholder.
+{%- endcomment -%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+<dm-counter
+  data-atom-type="counter"
+  {% if value != blank %}data-counter-value="{{ value | escape }}"{% endif %}
+  {% if range != blank %}data-counter-range="{{ range | escape }}"{% endif %}
+  {% if interval != blank %}data-counter-interval="{{ interval | escape }}"{% endif %}
+  {% if direction != blank %}data-flex-direction="{{ direction }}"{% endif %}
+  {% if direction_sm != blank %}data-flex-direction-sm="{{ direction_sm }}"{% endif %}
+  {% if gap != blank %}data-flex-gap="{{ gap }}"{% endif %}
+  {% if gap_sm != blank %}data-flex-gap-sm="{{ gap_sm }}"{% endif %}
+  {% if align != blank %}data-flex-align="{{ align }}"{% endif %}
+  {% if align_sm != blank %}data-flex-align-sm="{{ align_sm }}"{% endif %}
+  {% if justify != blank %}data-flex-justify="{{ justify }}"{% endif %}
+  {% if justify_sm != blank %}data-flex-justify-sm="{{ justify_sm }}"{% endif %}
+  {% if wrap != blank %}data-flex-wrap="{{ wrap }}"{% endif %}
+  {% if wrap_sm != blank %}data-flex-wrap-sm="{{ wrap_sm }}"{% endif %}
+  {{ custom_styles_attrs }}
+  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
+  {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
+  {{ shopify_attributes }}
+>
+  {{ children }}
+</dm-counter>
