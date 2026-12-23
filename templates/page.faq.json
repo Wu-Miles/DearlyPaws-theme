@@ -93,7 +93,7 @@
                 "text_xen6NJ": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>1. Choose your portrait on the <a href=\"/products/pet-archer-canvas-portrait\" title=\"/products/pet-archer-canvas-portrait\">Custom Royal Pet Portrait</a> page — pick a size, a costume and a frame. 2. Upload your pet's photo (one pet per upload). 3. We email you a digital proof. 4. Approve it — only then do we print and ship your portrait.</p>",
+                    "text": "<p>1. Choose your portrait on the <a href=\"/pages/shop-by-style\" title=\"/pages/shop-by-style\">Shop by Style</a> page — pick a style, size and frame. 2. Upload your pet's photo (one pet per upload). 3. We email you a digital proof. 4. Approve it — only then do we print and ship your portrait.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -286,7 +286,7 @@
               "type": "_accordion-row",
               "name": "t:names.accordion_row",
               "settings": {
-                "heading": "Can I choose a background colour?",
+                "heading": "Can I choose a background color?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -295,7 +295,7 @@
                 "text_EyCWHH": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Yes. Pick your favourite costume — The Archer, The King, The Queen, The General or The Duchess — and choose a background colour for your pet's portrait.</p>",
+                    "text": "<p>Yes. Pick your favorite costume — The Archer, The King, The Queen, The General or The Duchess — and choose a background color for your pet's portrait.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -474,7 +474,7 @@
                 "text_FKajqR": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Yes. Every order includes free unlimited revisions before printing. Tell us what to change — pose, costume, background colour, name or dates — and we will update your proof until you love it.</p>",
+                    "text": "<p>Yes. Every order includes free unlimited revisions before printing. Tell us what to change — pose, costume, background color, name or dates — and we will update your proof until you love it.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -505,7 +505,7 @@
               "type": "_accordion-row",
               "name": "t:names.accordion_row",
               "settings": {
-                "heading": "What if I never approve my proof?",
+                "heading": "What if I don't reply to my proof?",
                 "open_by_default": false,
                 "icon": "none",
                 "width": 20
@@ -515,7 +515,7 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<p>Nothing prints until you approve it. There is no rush and no deadline: your order waits until you approve your proof. If you decide not to go ahead, nothing is printed. See the <a href=\"/pages/returns-refund-policy\">Returns & Refund Policy</a> for cancelling before printing.</p>",
+                    "text": "<p>We email your proof within 1–2 business days, and nothing prints until you approve it. If we don't hear back, we'll send friendly reminders on days 3, 7 and 12. If we still haven't received your approval or revision requests within 14 calendar days of the proof email (or of the latest revised proof), we'll cancel the order and refund the full amount paid to your original payment method, and email you to confirm. You're welcome to place a new order anytime. Replying to the proof email at any point — to approve it or to request free revisions before printing — keeps your order active.</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -652,7 +652,7 @@
                 "text_XQWFRe": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>A canvas portrait is printed on canvas, stretched over a pine stretcher frame and arrives ready to hang. Canvas from $59.95. Optional framed add-ons are available for canvas in Black, Gold or White: $20 for 8\" x 10\", $25 for 12\" x 15\" and $30 for 16\" x 20\".</p>",
+                    "text": "<p>A canvas portrait is printed on canvas, stretched over a pine stretcher frame and arrives ready to hang. Canvas from $59.95. Choose unframed gallery-wrapped canvas, or upgrade to a Modern, Floating or Cassetta frame in four finishes each. Framed canvas starts at $79.95 (Modern), $84.95 (Floating) and $94.95 (Cassetta) for 8\" x 10\".</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
@@ -1342,7 +1342,7 @@
                 "text_P4KJf7": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Reviews coming soon — DearlyPaws is a new store, and reviews will appear here once our first portraits are delivered.</p>",
+                    "text": "",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",

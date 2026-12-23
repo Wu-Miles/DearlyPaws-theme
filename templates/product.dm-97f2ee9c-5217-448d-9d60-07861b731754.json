@@ -434,7 +434,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Charcoal Matte=#3a3a3a|Brushed Gold=#c2a878|Piano White=#ffffff|Light Oak=#d9c3a5|Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a|Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -850,7 +850,7 @@
                             "Text-346fa73d": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Yes, it is printed on a gallery-wrapped canvas that is 1.25 inches deep and comes ready to hang.",
+                                "content": "Yes, it is printed on a gallery-wrapped canvas that is gallery-wrapped and comes ready to hang.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",
@@ -1094,7 +1094,7 @@
                             "Text-e333a9bf": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Built with a sturdy 1.25-inch depth for a high-end framing look.",
+                                "content": "Built with a sturdy gallery-wrapped depth for a high-end framing look.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "var(--dm-foreground-a50)",
@@ -2861,7 +2861,7 @@
                     "Text-c4133653": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "1.25 inches deep",
+                        "content": "gallery-wrapped",
                         "type": "content",
                         "tag": "p",
                         "color": "",
@@ -3069,7 +3069,7 @@
                     "Text-322f9c81": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Cotton blend canvas",
+                        "content": "polyester-fiber canvas",
                         "type": "content",
                         "tag": "p",
                         "color": "",
@@ -3540,7 +3540,7 @@
                             "Text-0237365a": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Yes, every canvas is printed on a gallery-wrapped frame that is 1.25 inches deep and comes fully equipped with hanging hardware.",
+                                "content": "Yes, every canvas is printed on a gallery-wrapped frame that is gallery-wrapped and comes fully equipped with hanging hardware.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",

@@ -434,7 +434,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"circle\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Charcoal Matte=#3a3a3a|Brushed Gold=#c2a878|Piano White=#ffffff|Light Oak=#d9c3a5|Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a|Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -2294,7 +2294,7 @@
                     "Text-7bf62277": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Deep 1.25-inch Profile",
+                        "content": "Deep Profile",
                         "type": "title",
                         "tag": "h4",
                         "color": "var(--dm-card-foreground)",
@@ -3882,7 +3882,7 @@
                             "Text-b9d32276": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Dust gently with a dry or slightly damp cloth and keep out of direct, prolonged sunlight.",
+                                "content": "Dust gently with a dry cloth and keep out of direct, prolonged sunlight.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",

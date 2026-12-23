@@ -3024,7 +3024,7 @@
                             "Text-515c2f5c": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Arrives stretched over a sturdy hardwood frame with hooks attached.",
+                                "content": "Arrives stretched over a sturdy pine frame with hooks attached.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "var(--dm-foreground-a50)",
@@ -5431,7 +5431,7 @@
                     "Text-7c4aa44f": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "1.25 inches (canvas stretcher frame; not a decorative frame)",
+                        "content": "(canvas stretcher frame; not a decorative frame)",
                         "type": "content",
                         "tag": "p",
                         "color": "",

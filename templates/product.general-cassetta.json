@@ -434,7 +434,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -850,7 +850,7 @@
                             "Text-346fa73d": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Yes, it is printed on polyester-fibre canvas with a 52 mm (2 in) cassetta frame that is 52 mm (2 in) cassetta frame and comes ready to hang.",
+                                "content": "Yes, it is printed on polyester-fiber canvas with a 52 mm (2 in) cassetta frame that is 52 mm (2 in) cassetta frame and comes ready to hang.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",
@@ -3219,7 +3219,7 @@
                     "Text-322f9c81": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Polyester-fibre canvas over a pine stretcher frame, with a PS outer frame",
+                        "content": "Polyester-fiber canvas over a pine stretcher frame, with a PS outer frame",
                         "type": "content",
                         "tag": "p",
                         "color": "",
@@ -3690,7 +3690,7 @@
                             "Text-0237365a": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Yes, every canvas is printed on polyester-fibre canvas with a 52 mm (2 in) cassetta frame and comes fully equipped with hanging hardware.",
+                                "content": "Yes, every canvas is printed on polyester-fiber canvas with a 52 mm (2 in) cassetta frame and comes fully equipped with hanging hardware.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",

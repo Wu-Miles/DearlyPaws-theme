@@ -679,7 +679,7 @@
                         "wrap_sm": "",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"circle\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a",
                         "badges": "",
                         "custom_styles_attrs": "data-flex-columns=\"auto\"",
                         "custom_styles_inline": "",
@@ -2854,7 +2854,7 @@
                             "Text-02ad5019": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Polyester-fibre canvas over a pine stretcher frame, with a PS outer frame.",
+                                "content": "Polyester-fiber canvas over a pine stretcher frame, with a PS outer frame.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "var(--dm-muted-foreground)",
@@ -3304,7 +3304,7 @@
                                 "Text-b3b4c1db": {
                                   "type": "dm-text",
                                   "settings": {
-                                    "content": "Polyester-fibre canvas, pine stretcher, PS outer frame",
+                                    "content": "Polyester-fiber canvas, pine stretcher, PS outer frame",
                                     "type": "title",
                                     "tag": "h4",
                                     "color": "",
@@ -3328,7 +3328,7 @@
                                 "Text-6d5d8822": {
                                   "type": "dm-text",
                                   "settings": {
-                                    "content": "Built with polyester-fibre canvas and protected against fading over time.",
+                                    "content": "Built with polyester-fiber canvas and protected against fading over time.",
                                     "type": "content",
                                     "tag": "p",
                                     "color": "",
@@ -5231,7 +5231,7 @@
                     "Text-ab536ef8": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Polyester-fibre canvas over a pine stretcher frame, with a PS outer frame",
+                        "content": "Polyester-fiber canvas over a pine stretcher frame, with a PS outer frame",
                         "type": "content",
                         "tag": "p",
                         "color": "",

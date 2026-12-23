@@ -467,7 +467,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Charcoal Matte=#3a3a3a|Brushed Gold=#c2a878|Piano White=#ffffff|Light Oak=#d9c3a5|Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a|Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -3114,7 +3114,7 @@
                     "Text-ccb6b95b": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Stretched over a sturdy 1.25-inch wooden frame for a substantial, premium art-gallery feel.",
+                        "content": "Stretched over a sturdy wooden frame for a substantial, premium art-gallery feel.",
                         "type": "content",
                         "tag": "p",
                         "color": "var(--dm-muted-foreground)",
@@ -4965,7 +4965,7 @@
                             "Text-9238a641": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "We use gallery-wrapped canvas stretched over a solid 1.25-inch wooden frame.",
+                                "content": "We use gallery-wrapped canvas stretched over a pine wooden frame.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",
@@ -6090,7 +6090,7 @@
                                 "Text-3b0828d8": {
                                   "type": "dm-text",
                                   "settings": {
-                                    "content": "Gallery-wrapped 1.25-inch thick canvas arrives completely ready to hang on your wall.",
+                                    "content": "Gallery-wrapped thick canvas arrives completely ready to hang on your wall.",
                                     "type": "content",
                                     "tag": "p",
                                     "color": "",

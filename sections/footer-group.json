@@ -323,7 +323,7 @@
                         "Link-ab616cd1": {
                           "type": "dm-link",
                           "settings": {
-                            "href": "product:pet-archer-canvas-portrait",
+                            "href": "page:shop-by-style",
                             "target": "_self",
                             "bind": "",
                             "custom_styles_attrs": "data-hfx-root data-hfx-color",
@@ -355,7 +355,7 @@
                         "Link-cefefa12": {
                           "type": "dm-link",
                           "settings": {
-                            "href": "product:pet-archer-canvas-portrait",
+                            "href": "page:shop-by-style",
                             "target": "_self",
                             "bind": "",
                             "custom_styles_attrs": "data-hfx-root data-hfx-color",
@@ -811,7 +811,7 @@
                     "Text-9360a944": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "PEEPS & PAWS",
+                        "content": "DearlyPaws",
                         "type": "content",
                         "tag": "p",
                         "color": "var(--dm-muted-foreground)",
@@ -827,7 +827,7 @@
                     "Text-cb229e74": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Send us your favorite pet photo and we will turn it into a royal portrait, with a digital proof to review before printing.",
+                        "content": "Turn your favorite pet photo into custom canvas wall art. Printed in the USA with free shipping on every order. Questions? Email us at info@dearlypaws.com.",
                         "type": "content",
                         "tag": "p",
                         "color": "var(--dm-foreground-a70)",
@@ -844,7 +844,7 @@
                     "Link-515f892f": {
                       "type": "dm-link",
                       "settings": {
-                        "href": "product:pet-archer-canvas-portrait",
+                        "href": "page:shop-by-style",
                         "target": "_self",
                         "bind": "",
                         "custom_styles_attrs": "data-hfx-root data-hfx-color",
@@ -889,7 +889,7 @@
                         "Link-9475295a": {
                           "type": "dm-link",
                           "settings": {
-                            "href": "email:support@dearlypaws.com",
+                            "href": "email:info@dearlypaws.com",
                             "target": "_blank",
                             "bind": "",
                             "custom_styles_attrs": "data-hfx-root data-hfx-color",
@@ -1111,7 +1111,7 @@
                         "Text-f19f063c": {
                           "type": "dm-text",
                           "settings": {
-                            "content": "You are <span class=\"dm-hl\" data-bind=\"cart.goal_remaining\">__DM_C_GOAL_REMAINING__</span> away from free shipping!",
+                            "content": "Add <span class=\"dm-hl\" data-bind=\"cart.goal_remaining\">__DM_C_GOAL_REMAINING__</span> more for free US shipping",
                             "type": "content",
                             "tag": "p",
                             "color": "",
@@ -1126,7 +1126,7 @@
                         "Text-ad8feaa0": {
                           "type": "dm-text",
                           "settings": {
-                            "content": "You unlocked free shipping on your custom portrait.",
+                            "content": "You've unlocked free US shipping!",
                             "type": "content",
                             "tag": "p",
                             "color": "",
@@ -1783,7 +1783,7 @@
       ],
       "name": "DM Cart Drawer",
       "settings": {
-        "goal_amount": 10000,
+        "goal_amount": 5000,
         "goal_type": "subtotal"
       }
     }
