@@ -17,7 +17,7 @@
 {%- enddoc -%}
 
 {% liquid
-  assign worker_endpoint = upload_endpoint | default: 'https://dearlypaws-photo-upload.wxlonghero.workers.dev/upload'
+  assign worker_endpoint = upload_endpoint | default: 'https://api.dearlypaws.com/upload'
   assign uid = instance_id | default: 'default'
   assign max_mb = max_file_size_mb | default: 15
   assign max_count = max_photos | default: 3

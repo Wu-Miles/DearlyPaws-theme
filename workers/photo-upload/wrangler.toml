@@ -7,8 +7,6 @@ binding = "UPLOADS_BUCKET"
 bucket_name = "dearlypaws-uploads"
 
 [vars]
-PUBLIC_BASE_URL = "https://pub-49b4587859d14203ae25c2e806e721fe.r2.dev"
-# 开发联调阶段先允许 *；上线前建议改为你的正式域名和 myshopify 域名（英文逗号分隔），例如：
-# ALLOWED_ORIGINS = "https://dearlypaws.com,https://your-store.myshopify.com"
-ALLOWED_ORIGINS = "*"
+PUBLIC_BASE_URL = "https://uploads.dearlypaws.com"
+ALLOWED_ORIGINS = "https://dearlypaws.com,https://t10fiw-az.myshopify.com"
 MAX_FILE_SIZE_MB = "15"
