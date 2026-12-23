@@ -263,6 +263,7 @@ class ProductFormComponent extends Component {
     return fetch(`${Theme.routes.cart_url}.json`, {
       headers: { Accept: 'application/json' },
       credentials: 'same-origin',
+      cache: 'no-store',
     }).then((response) => {
       if (!response.ok) throw new Error(`Failed to fetch cart: ${response.status}`);
       return response.json();
@@ -624,6 +625,8 @@ class ProductFormComponent extends Component {
 
     fetch(Theme.routes.cart_add_url, {
       method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',

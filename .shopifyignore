@@ -1,0 +1,2 @@
+# Ignore Cloudflare Worker source files when pushing/serving Shopify theme
+workers/

@@ -59,6 +59,10 @@
   {%- if border_color != blank -%}--dm-button-border-color: {{ border_color }}; {%- endif -%}
 {%- endcapture -%}
 {%- capture all_inline -%}{{ button_inline }}{{ custom_styles_inline }}{%- endcapture -%}
+{%- if action == 'add-to-cart' and width == 'full' and request.page_type == 'product' and p != blank -%}
+  {%- assign dm_upload_uid = 'dm-' | append: p.id -%}
+  {%- render 'pet-photo-upload', instance_id: dm_upload_uid, product_id: p.id -%}
+{%- endif -%}
 <a
   data-atom-type="button"
   {% if bind != blank %}data-bind="{{ bind }}"{% endif %}

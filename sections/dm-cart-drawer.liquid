@@ -48,6 +48,32 @@
 {%- endcomment -%}
 <script src="{{ 'dm-wordmark.js' | asset_url }}" defer></script>
 
+{% stylesheet %}
+  .dm-cart-photo-status {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin: 2px 0 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .dm-cart-photo-status[data-uploaded='true'] {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+  }
+
+  .dm-cart-photo-status[data-uploaded='false'] {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "DM Cart Drawer",

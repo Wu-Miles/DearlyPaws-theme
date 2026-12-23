@@ -1,0 +1,6 @@
+# Cloudflare Wrangler local state
+.wrangler/
+
+# Dependencies & OS metadata
+node_modules/
+.DS_Store

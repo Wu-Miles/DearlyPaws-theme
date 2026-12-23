@@ -647,6 +647,7 @@ export class CartItemsComponent extends createViewEventElement(Component) {
       const response = await fetch(`${Theme.routes.cart_url}.json`, {
         headers: { Accept: 'application/json' },
         credentials: 'same-origin',
+        cache: 'no-store',
       });
       if (!response.ok) throw new Error(`Failed to fetch cart: ${response.status} ${response.statusText}`);
       const data = await response.json();

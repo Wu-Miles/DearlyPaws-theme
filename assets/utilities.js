@@ -185,6 +185,8 @@ export function fetchConfig(type = 'json', config = {}) {
 
   return {
     method: 'POST',
+    credentials: 'same-origin',
+    cache: 'no-store',
     headers: /** @type {HeadersInit} */ (headers),
     body: config.body,
   };

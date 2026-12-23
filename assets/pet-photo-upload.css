@@ -1,0 +1,379 @@
+.pet-photo-upload {
+  display: block;
+  width: 100%;
+  margin-block-end: var(--gap-sm, 10px);
+  color: var(--dm-foreground, var(--color-foreground, #1a1a1a));
+  font-family: var(--font-body--family, inherit);
+}
+
+dm-input[data-pet-photo-dm-input] {
+  display: none !important;
+}
+
+[data-button-action='add-to-cart'][data-pet-photo-busy='true'] {
+  opacity: 0.65;
+  cursor: wait !important;
+}
+
+.pet-photo-upload__file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pet-photo-upload__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: var(--font-size--xs, 0.8125rem);
+  font-weight: 600;
+}
+
+.pet-photo-upload__header[hidden] {
+  display: none;
+}
+
+.pet-photo-upload__count {
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / var(--opacity-subdued-text, 0.65));
+  font-variant-numeric: tabular-nums;
+}
+
+.pet-photo-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pet-photo-upload__list[hidden] {
+  display: none;
+}
+
+.pet-photo-upload__trigger-wrap[hidden] {
+  display: none;
+}
+
+.pet-photo-upload__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: var(--height-buy-buttons, 52px);
+  border: 1.5px dashed rgb(var(--color-foreground-rgb, 26 26 26) / 0.28);
+  border-radius: var(--style-border-radius-buttons-primary, 8px);
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pet-photo-upload__trigger:hover,
+.pet-photo-upload__trigger:focus-visible {
+  border-color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.65);
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.06);
+  outline: none;
+}
+
+.pet-photo-upload__trigger:focus-visible {
+  box-shadow: 0 0 0 2px rgb(var(--color-foreground-rgb, 26 26 26) / 0.2);
+}
+
+.pet-photo-upload__trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--dm-background, var(--color-background, #ffffff));
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.14);
+}
+
+.pet-photo-upload__trigger-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pet-photo-upload__trigger-label {
+  font-size: var(--font-size--sm, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pet-photo-upload__trigger-hint {
+  font-size: var(--font-size--xs, 0.8125rem);
+  line-height: 1.3;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / var(--opacity-subdued-text, 0.65));
+}
+
+.pet-photo-upload__preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.18);
+  border-radius: var(--style-border-radius-buttons-primary, 8px);
+  background: var(--dm-background, var(--color-background, #ffffff));
+}
+
+.pet-photo-upload__thumb-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.06);
+}
+
+.pet-photo-upload__thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pet-photo-upload__spinner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.pet-photo-upload__spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgb(255 255 255 / 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: pet-photo-spin 0.75s linear infinite;
+}
+
+@keyframes pet-photo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pet-photo-upload__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pet-photo-upload__filename {
+  margin: 0;
+  font-size: var(--font-size--sm, 0.875rem);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pet-photo-upload__status {
+  margin: 0;
+  font-size: var(--font-size--xs, 0.8125rem);
+  line-height: 1.3;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / var(--opacity-subdued-text, 0.7));
+}
+
+.pet-photo-upload__preview[data-status='success'] .pet-photo-upload__status {
+  color: #166534;
+}
+
+.pet-photo-upload__preview[data-status='error'] .pet-photo-upload__status {
+  color: #b91c1c;
+}
+
+.pet-photo-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.pet-photo-upload__action-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size--xs, 0.8125rem);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.pet-photo-upload__action-btn--danger {
+  color: #b91c1c;
+}
+
+.pet-photo-upload__action-btn:hover {
+  opacity: 0.75;
+}
+
+.pet-photo-upload__limit-note {
+  margin: 0;
+  font-size: var(--font-size--xs, 0.8125rem);
+  line-height: 1.4;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / var(--opacity-subdued-text, 0.7));
+}
+
+.pet-photo-upload__limit-note[hidden] {
+  display: none;
+}
+
+.pet-photo-upload__error {
+  margin: 6px 0 0;
+  font-size: var(--font-size--xs, 0.8125rem);
+  line-height: 1.4;
+  color: #b91c1c;
+}
+
+.pet-photo-upload__error[hidden] {
+  display: none;
+}
+
+.pet-photo-dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  margin: auto;
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.14);
+  border-radius: 12px;
+  background: var(--dm-background, var(--color-background, #ffffff));
+  color: var(--dm-foreground, var(--color-foreground, #1a1a1a));
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.22);
+}
+
+.pet-photo-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.pet-photo-dialog__panel {
+  padding: 20px;
+}
+
+.pet-photo-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pet-photo-dialog__title {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pet-photo-dialog__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / var(--opacity-subdued-text, 0.7));
+}
+
+.pet-photo-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.12);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pet-photo-dialog__close:hover,
+.pet-photo-dialog__close:focus-visible {
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.06);
+}
+
+.pet-photo-dialog__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pet-photo-dialog__option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--color-foreground-rgb, 26 26 26) / 0.16);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pet-photo-dialog__option:hover {
+  border-color: rgb(var(--color-foreground-rgb, 26 26 26) / 0.5);
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.03);
+}
+
+.pet-photo-dialog__option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgb(var(--color-foreground-rgb, 26 26 26) / 0.06);
+}
+
+.pet-photo-dialog__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pet-photo-dialog__option-text strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pet-photo-dialog__option-text span {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: rgb(var(--color-foreground-rgb, 26 26 26) / var(--opacity-subdued-text, 0.65));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-photo-upload__spinner {
+    animation-duration: 1.8s;
+  }
+
+  .pet-photo-upload__trigger,
+  .pet-photo-dialog__option {
+    transition: none;
+  }
+}

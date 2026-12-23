@@ -527,6 +527,8 @@
     var f = window.__dmOrigFetch || window.fetch;
     return f("/cart/update.js", {
       method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(body),
     });
@@ -691,6 +693,8 @@
     items = items.concat(collectAddOns(productId, origin));
     return fetch("/cart/add.js", {
       method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ items: mergeIdenticalItems(items) }),
     }).then(function (res) {

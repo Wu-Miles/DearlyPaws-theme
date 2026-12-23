@@ -157,9 +157,10 @@
   // whose response we don't parse (/cart/add returns the line, not item_count).
   function refreshCartCount() {
     if (!countEls().length) return; // no bubble on the page → nothing to sync
-    origFetch("/cart.js", {
+    origFetch(withCacheBuster("/cart.js"), {
       headers: { Accept: "application/json" },
       cache: "no-store",
+      credentials: "same-origin",
     })
       .then(function (r) {
         return r.ok ? r.json() : null;
@@ -177,24 +178,120 @@
   // reload produces, so it ALWAYS reflects the current cart.
   // `done` runs after the refresh settles (success OR failure) — used to
   // open-after-fill so the first-add empty→filled morph never shows.
-  function refreshDrawer(done) {
+  // Monotonic sequence guard so a slower/stale refresh can never overwrite a
+  // newer cart state, plus a short-lived post-add expectation so a stale/cached
+  // empty section render from the proxy/CDN cannot wipe a just-added item.
+  var refreshSeq = 0;
+  var cacheBustSeq = 0;
+  var lastAddAt = 0;
+  var POST_ADD_GUARD_MS = 10000;
+
+  function withCacheBuster(url) {
+    var hashIdx = url.indexOf("#");
+    var base = hashIdx === -1 ? url : url.slice(0, hashIdx);
+    var hash = hashIdx === -1 ? "" : url.slice(hashIdx);
+    var sep = base.indexOf("?") === -1 ? "?" : "&";
+    return base + sep + "_dm_t=" + Date.now() + "-" + ++cacheBustSeq + hash;
+  }
+
+  function fetchCartItemCount() {
+    return origFetch(withCacheBuster("/cart.js"), {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      credentials: "same-origin",
+    })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (data) {
+        if (data && typeof data.item_count === "number") {
+          syncCartCount(data.item_count);
+          return data.item_count;
+        }
+        return null;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  function guardEmptyOverwrite(nextDoc, seq, retryFn, onConfirmedEmpty, onKeepLive) {
+    var nextDrawer =
+      nextDoc && nextDoc.querySelector('dm-sheet[data-sheet-open-on="cart"]');
+    var nextEmpty = nextDrawer ? nextDrawer.getAttribute("data-cart-empty") : null;
+    var liveDrawer = getDrawer();
+    var liveNonEmpty =
+      liveDrawer && liveDrawer.getAttribute("data-cart-empty") === "false";
+    var recentlyAdded = Date.now() - lastAddAt < POST_ADD_GUARD_MS;
+
+    if (nextEmpty === "true" && (liveNonEmpty || recentlyAdded)) {
+      // Cross-check the authoritative /cart.js before letting an empty section
+      // render wipe the drawer.
+      return fetchCartItemCount().then(function (count) {
+        if (seq !== refreshSeq) return false;
+        if (count != null && count > 0) {
+          // Server cart genuinely has items — the section HTML was stale/cached.
+          if (retryFn) retryFn();
+          else {
+            setLoading(null);
+            if (onKeepLive) onKeepLive();
+          }
+          return true;
+        }
+        if (count == null && liveNonEmpty) {
+          // Could not verify /cart.js — keep the optimistic line instead of blanking.
+          setLoading(null);
+          if (onKeepLive) onKeepLive();
+          return true;
+        }
+        if (count === 0) {
+          console.warn(
+            "[dm-cart] Cart drawer refreshed to empty because /cart.js returned item_count=0."
+          );
+        }
+        if (onConfirmedEmpty) onConfirmedEmpty();
+        return false;
+      });
+    }
+    return null;
+  }
+
+  function refreshDrawer(done, attempt) {
     var sectionId = getSectionId();
     if (!sectionId) {
       setLoading(null);
       if (done) done();
       return;
     }
+    var seq = ++refreshSeq;
+    var retryCount = attempt || 0;
+    var retryLater =
+      retryCount < 2
+        ? function () {
+            setTimeout(function () {
+              if (seq !== refreshSeq) return;
+              refreshDrawer(done, retryCount + 1);
+            }, 350);
+          }
+        : null;
+
     origFetch(
-      window.location.pathname + "?sections=" + encodeURIComponent(sectionId),
-      // no-store — the section response is cacheable, and a 304 served the STALE
-      // (e.g. empty) cart, which morphed the drawer to the wrong state then
-      // corrected via the fallback = a visible blink. Always fetch live.
-      { headers: { Accept: "application/json" }, cache: "no-store" }
+      withCacheBuster(
+        window.location.pathname + "?sections=" + encodeURIComponent(sectionId)
+      ),
+      // no-store + cache-buster — prevent browser/CDN/dev-proxy from serving a
+      // stale (e.g. empty) cart render right after /cart/add.js.
+      {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+        credentials: "same-origin",
+      }
     )
       .then(function (r) {
         return r.ok ? r.json() : null;
       })
       .then(function (data) {
+        if (seq !== refreshSeq) return;
         // Accept the section under its exact id OR any returned key for the
         // cart-drawer (group-section response keys can differ from the id sent).
         var html = null;
@@ -213,39 +310,80 @@
         }
         if (html) {
           var doc = new DOMParser().parseFromString(html, "text/html");
+          var guarded = guardEmptyOverwrite(
+            doc,
+            seq,
+            retryLater,
+            function () {
+              applyPanel(doc);
+              setLoading(null);
+              if (done) done();
+            },
+            done
+          );
+          if (guarded) return;
           if (applyPanel(doc)) {
             setLoading(null);
             if (done) done();
             return;
           }
         }
-        refreshDrawerFromPage(sectionId, done);
+        refreshDrawerFromPage(sectionId, done, seq, retryCount);
       })
       .catch(function () {
-        refreshDrawerFromPage(sectionId, done);
+        if (seq !== refreshSeq) return;
+        refreshDrawerFromPage(sectionId, done, seq, retryCount);
       });
   }
 
   // Bulletproof fallback — fetch the current page HTML and lift the drawer
   // section out of it by `#shopify-section-<id>`.
-  function refreshDrawerFromPage(sectionId, done) {
-    origFetch(window.location.href, {
+  function refreshDrawerFromPage(sectionId, done, expectedSeq, attempt) {
+    var seq = expectedSeq != null ? expectedSeq : ++refreshSeq;
+    var retryCount = attempt || 0;
+    var retryLater =
+      retryCount < 2
+        ? function () {
+            setTimeout(function () {
+              if (seq !== refreshSeq) return;
+              refreshDrawer(done, retryCount + 1);
+            }, 350);
+          }
+        : null;
+
+    origFetch(withCacheBuster(window.location.href), {
       headers: { Accept: "text/html" },
       cache: "no-store",
+      credentials: "same-origin",
     })
       .then(function (r) {
         return r.ok ? r.text() : null;
       })
       .then(function (html) {
+        if (seq !== refreshSeq) return;
         if (html) {
           var doc = new DOMParser().parseFromString(html, "text/html");
           var section = doc.getElementById("shopify-section-" + sectionId);
-          applyPanel(section || doc);
+          var root = section || doc;
+          var guarded = guardEmptyOverwrite(
+            root,
+            seq,
+            retryLater,
+            function () {
+              applyPanel(root);
+              setLoading(null);
+              if (done) done();
+            },
+            done
+          );
+          if (guarded) return;
+          applyPanel(root);
         }
         setLoading(null);
         if (done) done();
       })
       .catch(function () {
+        if (seq !== refreshSeq) return;
         // leave the stale drawer rather than break the page, but never leave
         // the spinner stuck — and still open it (filled if we got that far).
         setLoading(null);
@@ -261,6 +399,8 @@
     var sectionId = getSectionId();
     origFetch("/cart/change.js", {
       method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
@@ -403,7 +543,30 @@
 
     var holder = document.createElement("template");
     holder.innerHTML = html;
-    return holder.content.firstElementChild;
+    var node = holder.content.firstElementChild;
+    if (node) {
+      var props = item.properties || {};
+      var photoStatus = props["Pet photo"] ? String(props["Pet photo"]).trim() : "";
+      if (!photoStatus) {
+        var count = 0;
+        if (props._pet_photo_url) count++;
+        if (props._pet_photo_url_2) count++;
+        if (props._pet_photo_url_3) count++;
+        photoStatus = count > 0 ? "Uploaded (" + count + ")" : "Not uploaded";
+      }
+      var variantEl = node.querySelector('[data-bind="line.variant_title"]');
+      if (variantEl && variantEl.parentNode) {
+        var badge = document.createElement("p");
+        badge.className = "dm-cart-photo-status";
+        badge.setAttribute(
+          "data-uploaded",
+          photoStatus.indexOf("Uploaded") !== -1 ? "true" : "false"
+        );
+        badge.textContent = "Pet photo: " + photoStatus;
+        variantEl.parentNode.insertBefore(badge, variantEl.nextSibling);
+      }
+    }
+    return node;
   }
 
   // Render the added items instantly + open. Returns true if it handled the add
@@ -452,6 +615,8 @@
 
     if (!rendered) return false;
 
+    // Mark recent successful add so a stale/cached empty refresh cannot wipe it.
+    lastAddAt = Date.now();
     // Flip the body toggle to filled (applyPanel re-syncs from the reconcile).
     drawer.setAttribute("data-cart-empty", "false");
     // Move the header count bubble by the optimistic delta now; refreshCartCount
@@ -574,6 +739,8 @@
     }
     origFetch("/cart/update.js", {
       method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(body),
     })
@@ -774,6 +941,8 @@
             ? current + 1
             : Math.max(0, current - 1);
         if (next === current) return;
+        // Clear post-add empty guard when the user explicitly removes/decreases.
+        if (next === 0) lastAddAt = 0;
         // Hold until reconcile — do NOT mutate the line's qty / price / presence
         // optimistically. A new qty against an unchanged line total (or a removed
         // line against an unchanged subtotal) reads as a wrong price for ~150ms
@@ -814,20 +983,41 @@
     );
   }
 
+  function isCartRequest(url) {
+    return (
+      isCartWrite(url) ||
+      url.indexOf("/cart.js") !== -1 ||
+      url.indexOf("/cart.json") !== -1
+    );
+  }
+
   window.fetch = function (input, init) {
     var url =
       typeof input === "string"
         ? input
         : (input && input.url) || "";
-    var promise = origFetch(input, init);
+    var nextInit = init;
+    if (url && isCartRequest(url)) {
+      nextInit = Object.assign(
+        { credentials: "same-origin", cache: "no-store" },
+        init || {}
+      );
+      if (nextInit.credentials == null) nextInit.credentials = "same-origin";
+      if (nextInit.cache == null) nextInit.cache = "no-store";
+    }
+    var promise = origFetch(input, nextInit);
     if (url && isCartWrite(url) && getDrawer() && !inEditor()) {
       promise
         .then(function (res) {
           if (!res || !res.ok) return;
+          if (url.indexOf("/cart/clear") !== -1) {
+            lastAddAt = 0;
+          }
           // Keep the header count bubble live for this mutation regardless of
           // who made it (/cart/add returns only the line, so read /cart.js).
           refreshCartCount();
           if (url.indexOf("/cart/add") !== -1) {
+            lastAddAt = Date.now();
             // Optimistic add — render the new line(s) from the response + open
             // INSTANTLY (no round-trip), then reconcile in place. clone() so we
             // never disturb the original caller's res.json() (dm-dropmagic.js's

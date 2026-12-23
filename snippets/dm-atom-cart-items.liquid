@@ -138,6 +138,48 @@
       assign item_html = item_html | replace: '__DM_L_DISCOUNT__', line_discount
       assign item_html = item_html | replace: '__DM_L_PLAN__', line_plan
       assign item_html = item_html | replace: '__DM_L_IMAGE__', line_image
+
+      # Visible pet photo upload status badge for the sidecart drawer.
+      # Prefers the visible `Pet photo` property (also shown on /cart and Checkout),
+      # and falls back to counting legacy hidden `_pet_photo_url*` properties.
+      assign photo_status = item.properties['Pet photo']
+      if photo_status == blank
+        assign legacy_photo_count = 0
+        if item.properties['_pet_photo_url'] != blank
+          assign legacy_photo_count = legacy_photo_count | plus: 1
+        endif
+        if item.properties['_pet_photo_url_2'] != blank
+          assign legacy_photo_count = legacy_photo_count | plus: 1
+        endif
+        if item.properties['_pet_photo_url_3'] != blank
+          assign legacy_photo_count = legacy_photo_count | plus: 1
+        endif
+        if legacy_photo_count > 0
+          assign photo_status = 'Uploaded (' | append: legacy_photo_count | append: ')'
+        else
+          assign photo_status = 'Not uploaded'
+        endif
+      endif
+
+      assign photo_status_escaped = photo_status | escape
+      assign photo_is_uploaded = 'false'
+      if photo_status contains 'Uploaded'
+        assign photo_is_uploaded = 'true'
+      endif
+      assign photo_badge_html = '<p class="dm-cart-photo-status" data-uploaded="' | append: photo_is_uploaded | append: '">Pet photo: ' | append: photo_status_escaped | append: '</p>'
+
+      assign variant_marker = 'data-bind="line.variant_title"'
+      if item_html contains variant_marker
+        assign vt_parts = item_html | split: variant_marker
+        if vt_parts.size == 2
+          assign vt_tail = vt_parts[1]
+          if vt_tail contains '</p>'
+            assign close_p_with_badge = '</p>' | append: photo_badge_html
+            assign vt_tail = vt_tail | replace_first: '</p>', close_p_with_badge
+            assign item_html = vt_parts[0] | append: variant_marker | append: vt_tail
+          endif
+        endif
+      endif
     -%}
     <div
       data-cart-items-line
