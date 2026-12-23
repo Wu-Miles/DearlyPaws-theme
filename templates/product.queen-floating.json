@@ -434,7 +434,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -2616,7 +2616,7 @@
                     "Text-2e1ab74e": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Polyester-fibre canvas over a pine stretcher frame, with a PS outer frame",
+                        "content": "Polyester-fiber canvas over a pine stretcher frame, with a PS outer frame",
                         "type": "content",
                         "tag": "p",
                         "color": "",
@@ -3338,7 +3338,7 @@
                             "Text-870175ff": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "We print your masterpiece on polyester-fibre canvas with a 8 mm (0.3 in) floating frame and a floating frame and ship it straight to your door.",
+                                "content": "We print your masterpiece on polyester-fiber canvas with a 8 mm (0.3 in) floating frame and a floating frame and ship it straight to your door.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",

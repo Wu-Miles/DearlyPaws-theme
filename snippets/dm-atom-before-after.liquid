@@ -40,12 +40,12 @@
   {%- if image_after contains 'placehold.co' -%}{%- assign image_after = '' -%}{%- endif -%}
   <div data-ba-frame>
     {% if image_before != blank %}
-      <img data-ba-image-before src="{{ image_before }}" alt="" draggable="false" />
+      <img data-ba-image-before src="{{ image_before }}" alt="{{ alt_before | escape }}" draggable="false" />
     {% else %}
       <div data-ba-image-before data-media-placeholder></div>
     {% endif %}
     {% if image_after != blank %}
-      <img data-ba-image-after src="{{ image_after }}" alt="" draggable="false" />
+      <img data-ba-image-after src="{{ image_after }}" alt="{{ alt_after | escape }}" draggable="false" />
     {% elsif image_before != blank %}
       <div data-ba-image-after data-media-placeholder></div>
     {% endif %}

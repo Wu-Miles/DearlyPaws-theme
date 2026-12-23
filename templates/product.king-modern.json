@@ -467,7 +467,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"circle\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Charcoal Matte=#3a3a3a|Brushed Gold=#c2a878|Piano White=#ffffff|Light Oak=#d9c3a5",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -1676,7 +1676,7 @@
             "Text-e88d2785": {
               "type": "dm-text",
               "settings": {
-                "content": "Polyester-fibre canvas material",
+                "content": "Polyester-fiber canvas material",
                 "type": "content",
                 "tag": "p",
                 "color": "var(--dm-primary)",
@@ -2722,7 +2722,7 @@
                                     "Text-491b433d": {
                                       "type": "dm-text",
                                       "settings": {
-                                        "content": "Polyester-fibre canvas",
+                                        "content": "Polyester-fiber canvas",
                                         "type": "content",
                                         "tag": "p",
                                         "color": "",
@@ -4327,7 +4327,7 @@
                     "Text-5d8c0c34": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Polyester-fibre canvas",
+                        "content": "Polyester-fiber canvas",
                         "type": "content",
                         "tag": "p",
                         "color": "",
@@ -5101,7 +5101,7 @@
                             "Text-fcea4048": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "We print your approved design on polyester-fibre canvas and ship it directly to your door, ready to hang.",
+                                "content": "We print your approved design on polyester-fiber canvas and ship it directly to your door, ready to hang.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",

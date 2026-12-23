@@ -467,7 +467,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"circle\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -1174,7 +1174,7 @@
                             "Text-7f899369": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Polyester-fibre canvas over a pine stretcher frame, with a 8 mm (0.3 in) floating frame.",
+                                "content": "Polyester-fiber canvas over a pine stretcher frame, with a 8 mm (0.3 in) floating frame.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "var(--dm-foreground-a50)",
@@ -2996,7 +2996,7 @@
                 "Text-5671901f": {
                   "type": "dm-text",
                   "settings": {
-                    "content": "Polyester-fibre canvas over a pine stretcher frame, with a PS outer frame, designed to honor your pet and elevate your walls.",
+                    "content": "Polyester-fiber canvas over a pine stretcher frame, with a PS outer frame, designed to honor your pet and elevate your walls.",
                     "type": "content",
                     "tag": "p",
                     "color": "",

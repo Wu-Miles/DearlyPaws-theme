@@ -679,7 +679,7 @@
                         "wrap_sm": "",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Charcoal Matte=#3a3a3a|Brushed Gold=#c2a878|Piano White=#ffffff|Light Oak=#d9c3a5|Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a|Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "badges": "",
                         "custom_styles_attrs": "data-flex-columns=\"auto\"",
                         "custom_styles_inline": "",
@@ -1689,7 +1689,7 @@
                                     "Text-8ace0110": {
                                       "type": "dm-text",
                                       "settings": {
-                                        "content": "1.25-inch gallery depth",
+                                        "content": "Gallery-wrapped depth",
                                         "type": "content",
                                         "tag": "p",
                                         "color": "",
@@ -3149,7 +3149,7 @@
                     "Text-f360f2a1": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Clean minimalist edges with the 1.25-inch canvas wrapping the sides.",
+                        "content": "Clean minimalist edges with the gallery-wrapped canvas wrapping the sides.",
                         "type": "content",
                         "tag": "p",
                         "color": "var(--dm-muted-foreground)",
@@ -3995,7 +3995,7 @@
                     "Text-b2fb9327": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Stands 1.25 inches off the wall for genuine architectural presence.",
+                        "content": "Arrives ready to hang with pre-installed hardware.",
                         "type": "content",
                         "tag": "p",
                         "color": "var(--dm-muted-foreground)",
@@ -4563,7 +4563,7 @@
                     "Text-505522c8": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "1.25 inches deep",
+                        "content": "gallery-wrapped",
                         "type": "content",
                         "tag": "p",
                         "color": "",
@@ -6693,7 +6693,7 @@
                         "Text-de6671d3": {
                           "type": "dm-text",
                           "settings": {
-                            "content": "3 Ready to hang with 1.25-inch gallery wrap",
+                            "content": "3 Ready to hang with gallery wrap",
                             "type": "content",
                             "tag": "p",
                             "color": "var(--dm-card-foreground)",

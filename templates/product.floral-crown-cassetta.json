@@ -679,7 +679,7 @@
                         "wrap_sm": "",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "badges": "",
                         "custom_styles_attrs": "data-flex-columns=\"auto\"",
                         "custom_styles_inline": "",
@@ -5011,7 +5011,7 @@
                     "Text-fc0a6f51": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Polyester-fibre canvas over a pine stretcher frame, with a PS outer frame",
+                        "content": "Polyester-fiber canvas over a pine stretcher frame, with a PS outer frame",
                         "type": "content",
                         "tag": "p",
                         "color": "",

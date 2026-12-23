@@ -414,7 +414,7 @@
                         "wrap": "wrap",
                         "item_attrs": "data-atom-type=\"color-swatch\" data-swatch-size=\"lg\" data-swatch-shape=\"rounded\"",
                         "item_inline": "--dm-swatch-border-width: 1px;",
-                        "swatches": "Unframed=#d1d5db|Black=#000000|Gold=#fbbf24|White=#ffffff",
+                        "swatches": "Charcoal Matte=#3a3a3a|Brushed Gold=#c2a878|Piano White=#ffffff|Light Oak=#d9c3a5|Matte Black Oak=#1f1f1f|Moonlight Mist Gold=#d8c9a3|Natural Wood=#c8a87e|Mahogany=#6b3a2a|Antique Bronze Gold=#a67c44|Black & Gold=#2b2118|Light Blue & Gold=#a8c3d1|Mineral Grey Oak=#9a958c",
                         "custom_styles_attrs": "data-flex-columns=\"auto\""
                       },
                       "blocks": {}
@@ -2100,7 +2100,7 @@
                                 "Text-c5533fe3": {
                                   "type": "dm-text",
                                   "settings": {
-                                    "content": "Dust gently with a dry or slightly damp cloth to keep the printed surface looking pristine.",
+                                    "content": "Dust gently with a dry cloth to keep the printed surface looking pristine.",
                                     "type": "content",
                                     "tag": "p",
                                     "color": "",
@@ -4028,7 +4028,7 @@
                             "Text-0b08b6dc": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Once approved, we print your portrait on thick 1.25-inch gallery-wrapped canvas and ship it to you.",
+                                "content": "Once approved, we print your portrait on thick gallery-wrapped canvas and ship it to you.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",
@@ -4460,7 +4460,7 @@
                             "Text-be09554c": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Each canvas is built on a thick 1.25-inch gallery-wrapped wood frame designed to be sturdy and ready to hang immediately.",
+                                "content": "Each canvas is built on a thick gallery-wrapped wood frame designed to be sturdy and ready to hang immediately.",
                                 "type": "content",
                                 "tag": "p",
                                 "color": "inherit",
