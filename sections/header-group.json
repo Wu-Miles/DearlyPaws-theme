@@ -789,6 +789,48 @@
                             "Text-3cbfa03e"
                           ]
                         },
+                        "Link-photo-guide": {
+                          "type": "dm-link",
+                          "settings": {
+                            "href": "page:photo-tips-size-guide",
+                            "target": "_self",
+                            "bind": "",
+                            "margin_top": "",
+                            "margin_top_sm": "",
+                            "custom_styles_attrs": "",
+                            "custom_styles_inline": "",
+                            "dm_inline_children": ""
+                          },
+                          "blocks": {
+                            "Text-photo-guide": {
+                              "type": "dm-text",
+                              "settings": {
+                                "content": "Photo & Size Guide",
+                                "type": "content",
+                                "tag": "p",
+                                "color": "var(--dm-foreground)",
+                                "size": "content-lg",
+                                "size_sm": "",
+                                "align": "left",
+                                "align_sm": "",
+                                "weight": "medium",
+                                "weight_sm": "",
+                                "decoration": "none",
+                                "spans": "[]",
+                                "margin_top": "",
+                                "margin_top_sm": "",
+                                "bind": "",
+                                "custom_styles_attrs": "",
+                                "custom_styles_inline": "",
+                                "outline_tag": ""
+                              },
+                              "blocks": {}
+                            }
+                          },
+                          "block_order": [
+                            "Text-photo-guide"
+                          ]
+                        },
                         "Link-9093ac7f": {
                           "type": "dm-link",
                           "settings": {
@@ -835,6 +877,7 @@
                       "block_order": [
                         "Link-cccbb966",
                         "Link-8990b613",
+                        "Link-photo-guide",
                         "Link-9093ac7f"
                       ]
                     }
