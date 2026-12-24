@@ -20,6 +20,19 @@
 {%- endcomment -%}
 {%- liquid
   assign p = closest.product | default: product
+  # DearlyPaws Zepto fix 2026-12-24: a button whose custom_styles_attrs carry
+  # data-zepto-submit renders as the product form's real submit button (no
+  # data-button-action, so dm-dropmagic.js does not intercept it and Zepto's
+  # validation/add-on pricing engage). data-zepto-sticky-trigger renders a
+  # plain anchor the product-form script forwards to that submit button.
+  assign dp_zepto_submit = false
+  assign dp_zepto_sticky = false
+  if custom_styles_attrs contains 'data-zepto-submit'
+    assign dp_zepto_submit = true
+  endif
+  if custom_styles_attrs contains 'data-zepto-sticky-trigger'
+    assign dp_zepto_sticky = true
+  endif
 -%}
 {%- capture href -%}{%- render 'dm-resolve-link', link: href -%}{%- endcapture -%}
 {%- liquid
@@ -59,15 +72,16 @@
   {%- if border_color != blank -%}--dm-button-border-color: {{ border_color }}; {%- endif -%}
 {%- endcapture -%}
 {%- capture all_inline -%}{{ button_inline }}{{ custom_styles_inline }}{%- endcapture -%}
-<a
+{% if dp_zepto_submit %}<button type="submit" name="add"{% else %}<a{% endif %}
   data-atom-type="button"
   {% if bind != blank %}data-bind="{{ bind }}"{% endif %}
   {%- comment -%} An action button (add to cart, ±, carousel arrows, cart lines)
      never navigates — it is a BUTTON to assistive tech even though it
      publishes as an <a>. dm-dropmagic.js adds the Space-key activation an
      <a> lacks. {%- endcomment -%}
-  {% if action != blank and action != 'link' %}data-button-action="{{ action }}" role="button"{% if p != blank %} data-dm-product-id="{{ p.id }}"{% endif %}{% endif %}
-  href="{{ href | escape }}"
+  {% if action != blank and action != 'link' and dp_zepto_submit == false and dp_zepto_sticky == false %}data-button-action="{{ action }}" role="button"{% if p != blank %} data-dm-product-id="{{ p.id }}"{% endif %}{% endif %}
+  {% if dp_zepto_sticky %}role="button"{% endif %}
+  {% unless dp_zepto_submit %}href="{{ href | escape }}"{% endunless %}
   {%- comment -%} active-state (2026-10-20): the link to the page being viewed is
      `aria-current="page"`; a nav that opts in (`--dm-fx-current`) styles it. {%- endcomment -%}
   {% if href == request.path %}aria-current="page"{% endif %}
@@ -83,10 +97,10 @@
   {% if width_sm != blank %}data-button-width-sm="{{ width_sm }}"{% endif %}
   {% if direction != blank %}data-button-direction="{{ direction }}"{% endif %}
   {{ custom_styles_attrs }}
-  {% if all_inline != blank %}style="{{ all_inline }}"{% endif %}
+  {% if dp_zepto_submit %}style="font: inherit; cursor: pointer; appearance: none; -webkit-appearance: none; {{ all_inline }}"{% elsif all_inline != blank %}style="{{ all_inline }}"{% endif %}
   {% if margin_top != blank and margin_top != '0' %}data-mt="{{ margin_top }}"{% endif %}
   {% if margin_top_sm != blank and margin_top_sm != '0' %}data-mt-sm="{{ margin_top_sm }}"{% endif %}
   {{ shopify_attributes }}
 >
   {{ children }}
-</a>
+{% if dp_zepto_submit %}</button>{% else %}</a>{% endif %}

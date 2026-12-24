@@ -488,7 +488,7 @@
                     "Text-e3b0a283": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Free US Shipping on Every Order",
+                        "content": "Free US Shipping on Orders Over $50",
                         "type": "content",
                         "tag": "p",
                         "color": "",

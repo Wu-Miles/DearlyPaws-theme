@@ -43,14 +43,19 @@
   if action != blank and action != 'none'
     assign tag = 'form'
   endif
+  # DearlyPaws Zepto fix 2026-12-24: action 'product' renders this group as a
+  # standard Shopify product form (the shape Shopify's product form tag emits) so
+  # personalization apps that attach to the product form (Zepto) can find it.
+  # Inert unless a template sets action: 'product' on the buy-box group.
+  assign dp_product = closest.product | default: product
 -%}
-{%- capture all_inline -%}{{ custom_styles_inline }}{%- endcapture -%}
+{%- capture all_inline -%}{{ custom_styles_inline }}{% if action == 'product' %}margin: 0;{% endif %}{%- endcapture -%}
 <{{ tag }}
   data-atom-type="group"
   {%- comment -%} The cart's discount form is not a customer POST: dm-cart.js
      applies the code to the cart. Without JS it GETs /checkout?discount=CODE,
      which Shopify applies at checkout. {%- endcomment -%}
-  {% if tag == 'form' and action == 'discount' %}method="get" action="/checkout" data-form-action="discount" novalidate{% elsif tag == 'form' %}method="post" action="/contact#contact_form" accept-charset="UTF-8" data-form-action="{{ action }}"{% endif %}
+  {% if tag == 'form' and action == 'product' %}method="post" action="/cart/add" id="product-form-{{ dp_product.id }}" accept-charset="UTF-8" class="shopify-product-form" enctype="multipart/form-data" data-dp-zepto-form{% if dp_product != blank %} data-dm-product-id="{{ dp_product.id }}"{% endif %}{% elsif tag == 'form' and action == 'discount' %}method="get" action="/checkout" data-form-action="discount" novalidate{% elsif tag == 'form' %}method="post" action="/contact#contact_form" accept-charset="UTF-8" data-form-action="{{ action }}"{% endif %}
   {% if direction != blank %}data-flex-direction="{{ direction }}"{% endif %}
   {% if direction_sm != blank %}data-flex-direction-sm="{{ direction_sm }}"{% endif %}
   {% if gap != blank %}data-flex-gap="{{ gap }}"{% endif %}
@@ -113,6 +118,67 @@
       {%- endfor -%}
     </div>
     <p data-form-error role="alert"></p>
+  {%- elsif tag == 'form' and action == 'product' -%}
+    <input type="hidden" name="form_type" value="product">
+    <input type="hidden" name="utf8" value="✓">
+    <input type="hidden" name="id" value="{{ dp_product.selected_or_first_available_variant.id }}" data-dp-variant-id>
+    <input type="hidden" name="quantity" value="1">
+    <script>
+      // DearlyPaws Zepto fix 2026-12-24. The DM option pickers keep the
+      // selected variant in JS state only; mirror it into this form's
+      // input[name="id"] so the form (and Zepto, which reads it) always
+      // submits the variant the shopper picked. The sticky bar's button is
+      // forwarded to this form's submit button so it cannot bypass Zepto's
+      // required-field validation (Zepto's documented sticky-bar recipe).
+      (function () {
+        if (window.__dpZeptoForm) return;
+        window.__dpZeptoForm = true;
+        function form() { return document.querySelector('form[data-dp-zepto-form]'); }
+        function setVariant(id) {
+          var f = form();
+          if (!f || id == null) return;
+          var input = f.querySelector('input[name="id"][data-dp-variant-id]');
+          if (input) input.value = id;
+        }
+        function syncFromDm() {
+          var f = form();
+          if (!f || !window.dropmagic || !window.dropmagic.getPurchaseState) return;
+          var s = window.dropmagic.getPurchaseState(f.getAttribute('data-dm-product-id'));
+          if (s && s.variantId != null) setVariant(s.variantId);
+        }
+        document.addEventListener('dm:variant-resolved', function (e) {
+          var f = form();
+          if (!f || !e.detail) return;
+          if (String(e.detail.productId) !== String(f.getAttribute('data-dm-product-id'))) return;
+          setVariant(e.detail.variantId);
+          var btn = f.querySelector('[data-zepto-submit]');
+          if (btn) btn.disabled = e.detail.available === false;
+        });
+        document.addEventListener('dm:option-selected', function () { setTimeout(syncFromDm, 0); });
+        // Capture phase: refresh the variant id before Zepto reads the form.
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest) return;
+          if (e.target.closest('[data-zepto-submit]')) { syncFromDm(); return; }
+          var sticky = e.target.closest('[data-zepto-sticky-trigger]');
+          if (sticky) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var f = form();
+            var btn = f && f.querySelector('[data-zepto-submit]');
+            if (btn) btn.click();
+          }
+        }, true);
+        document.addEventListener('submit', function (e) {
+          if (e.target && e.target.matches && e.target.matches('form[data-dp-zepto-form]')) syncFromDm();
+        }, true);
+        // Enter inside a personalization text field must not submit the form.
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter') return;
+          var t = e.target;
+          if (t && t.tagName === 'INPUT' && t.type === 'text' && t.closest && t.closest('form[data-dp-zepto-form]')) e.preventDefault();
+        }, true);
+      })();
+    </script>
   {%- elsif tag == 'form' -%}
     <input type="hidden" name="form_type" value="customer">
     <input type="hidden" name="utf8" value="✓">

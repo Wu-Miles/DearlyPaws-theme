@@ -44,6 +44,35 @@
       assign alt = '__DM_L_TITLE__'
   endcase
 -%}
+{%- comment -%} DearlyPaws gallery 4:5 fix 2026-12-24: scene originals are
+  ~4:5 vertical; the old 1/1 gallery centre-crop cut frame tops (87/247 scenes
+  top-crowded or cut). Gallery slides render 4/5; detail-section scene/front/
+  angled images get ratios that show the whole frame, and wide product.image
+  slots anchor to the top instead of centre-cropping the frame top away. {%- endcomment -%}
+{%- if template.name == 'product' -%}
+  {%- assign dp_gallery_45 = false -%}
+  {%- if product_media_pos != blank -%}
+    {%- assign dp_pos45 = product_media_pos | plus: 0 -%}
+    {%- if dp_pos45 == 1 -%}{%- assign dp_gallery_45 = true -%}{%- endif -%}
+  {%- endif -%}
+  {%- if dp_gallery_45 -%}
+    {%- assign aspect_ratio = '4/5' -%}
+    {%- assign aspect_ratio_sm = '4/5' -%}
+  {%- elsif bind == 'product.image' -%}
+    {%- assign object_position = 'top' -%}
+  {%- elsif product_media_pos == blank and bind == blank and src != blank -%}
+    {%- assign dp_src45 = src | downcase -%}
+    {%- if dp_src45 contains 'angled' or dp_src45 contains '-front' -%}
+      {%- if aspect_ratio == '4/3' -%}{%- assign aspect_ratio = '1/1' -%}{%- assign aspect_ratio_sm = '' -%}{%- endif -%}
+    {%- elsif dp_src45 contains '-scene' -%}
+      {%- if aspect_ratio == '1/1' -%}
+        {%- assign aspect_ratio = '4/5' -%}{%- assign aspect_ratio_sm = '' -%}
+      {%- elsif aspect_ratio == '4/3' -%}
+        {%- assign object_position = 'top' -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign src_lower = src | downcase | split: '?' | first -%}
 {%- comment -%}
   Static gallery slide → the variant(s) it belongs to. TWO mechanisms, and the

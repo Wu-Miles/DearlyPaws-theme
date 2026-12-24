@@ -24,7 +24,7 @@
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
   assign dp_home_title = 'Custom Pet Portrait Canvas from Your Photo | Dog & Cat Portraits | DearlyPaws'
-  assign dp_home_description = 'Turn your pet photo into a custom pet portrait canvas. Approve your digital proof before printing, with free US shipping on every order.'
+  assign dp_home_description = 'Turn your pet photo into a custom pet portrait canvas. Approve your digital proof before printing, with free US shipping on orders over $50.'
   if request.page_type == 'index'
     assign og_title = dp_home_title
     assign og_description = dp_home_description
