@@ -455,7 +455,7 @@
                 "Text-e4b69a93": {
                   "type": "dm-text",
                   "settings": {
-                    "content": "Turn your favorite photo of your dog into a minimal Charcoal portrait in fine black linework, with free unlimited revisions on your digital proof before printing. The image shown is an example of the Charcoal style. Your portrait will be created from your own pet photo.",
+                    "content": "Turn your favorite photo of your dog into a timeless Charcoal portrait with soft black-and-white shading, with free unlimited revisions on your digital proof before printing. The image shown is an example of the Charcoal style. Your portrait will be created from your own pet photo.",
                     "type": "content",
                     "tag": "p",
                     "color": "var(--dm-muted-foreground)",
@@ -3444,7 +3444,7 @@
             "Text-ddc119e9": {
               "type": "dm-text",
               "settings": {
-                "content": "Made for calm, minimalist spaces",
+                "content": "Made for living rooms, studies and calm, classic spaces",
                 "type": "title",
                 "tag": "h2",
                 "color": "",
@@ -3963,7 +3963,7 @@
                             "Text-22cc806e": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Fine black linework",
+                                "content": "Classic black-and-white shading",
                                 "type": "content",
                                 "tag": "span",
                                 "color": "inherit",

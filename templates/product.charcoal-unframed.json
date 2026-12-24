@@ -140,7 +140,7 @@
                         "Media-0bfa518b-g1": {
                           "type": "dm-media",
                           "settings": {
-                            "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-gallery-wrap-scene.jpg",
+                            "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-scene.jpg",
                             "alt": "Charcoal custom pet portrait unframed gallery wrap example",
                             "poster": "",
                             "aspect_ratio": "1/1",
@@ -168,7 +168,7 @@
                         "Media-0bfa518b-g2": {
                           "type": "dm-media",
                           "settings": {
-                            "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-gallery-wrap-front.jpg",
+                            "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-front.jpg",
                             "alt": "Charcoal custom pet portrait unframed gallery wrap example",
                             "poster": "",
                             "aspect_ratio": "1/1",
@@ -455,7 +455,7 @@
                 "Text-e4b69a93": {
                   "type": "dm-text",
                   "settings": {
-                    "content": "Turn your favorite photo of your dog into a minimal Charcoal portrait in fine black linework, with free unlimited revisions on your digital proof before printing. The image shown is an example of the Charcoal style. Your portrait will be created from your own pet photo.",
+                    "content": "Turn your favorite photo of your dog into a timeless Charcoal portrait with soft black-and-white shading, with free unlimited revisions on your digital proof before printing. The image shown is an example of the Charcoal style. Your portrait will be created from your own pet photo.",
                     "type": "content",
                     "tag": "p",
                     "color": "var(--dm-muted-foreground)",
@@ -1397,7 +1397,7 @@
             "Media-37d79080": {
               "type": "dm-media",
               "settings": {
-                "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-gallery-wrap-scene.jpg",
+                "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-scene.jpg",
                 "alt": "Charcoal custom pet portrait unframed gallery wrap example",
                 "poster": "",
                 "aspect_ratio": "1/1",
@@ -3308,7 +3308,7 @@
             "Text-ddc119e9": {
               "type": "dm-text",
               "settings": {
-                "content": "Made for calm, minimalist spaces",
+                "content": "Made for living rooms, studies and calm, classic spaces",
                 "type": "title",
                 "tag": "h2",
                 "color": "",
@@ -3677,7 +3677,7 @@
                 "Media-184c0b6f": {
                   "type": "dm-media",
                   "settings": {
-                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-gallery-wrap-front.jpg",
+                    "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-front.jpg",
                     "alt": "Charcoal custom pet portrait unframed gallery wrap example",
                     "poster": "",
                     "aspect_ratio": "4/3",
@@ -3827,7 +3827,7 @@
                             "Text-22cc806e": {
                               "type": "dm-text",
                               "settings": {
-                                "content": "Fine black linework",
+                                "content": "Classic black-and-white shading",
                                 "type": "content",
                                 "tag": "span",
                                 "color": "inherit",
@@ -5201,7 +5201,7 @@
             "Media-45bd8ee0": {
               "type": "dm-media",
               "settings": {
-                "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-gallery-wrap-front.jpg",
+                "src": "https://cdn.shopify.com/s/files/1/0854/3993/8788/files/charcoal-pet-portrait-unframed-canvas-front.jpg",
                 "alt": "Charcoal custom pet portrait unframed gallery wrap example",
                 "poster": "",
                 "aspect_ratio": "1/1",

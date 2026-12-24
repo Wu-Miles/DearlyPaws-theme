@@ -827,7 +827,7 @@
                     "Text-cb229e74": {
                       "type": "dm-text",
                       "settings": {
-                        "content": "Turn your favorite pet photo into custom canvas wall art. Printed in the USA with free shipping on every order. Questions? Email us at info@dearlypaws.com.",
+                        "content": "Turn your favorite pet photo into custom canvas wall art. Printed in the USA with free shipping on orders over $50. Questions? Email us at info@dearlypaws.com.",
                         "type": "content",
                         "tag": "p",
                         "color": "var(--dm-foreground-a70)",
