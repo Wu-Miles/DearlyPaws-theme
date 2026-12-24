@@ -1,5 +1,5 @@
 {%- doc -%}
-  Renders the optional customer pet photo upload control (up to 3 photos),
+  Renders the required customer pet photo upload control (1 to 3 photos),
   picker modal, per-photo thumbnail preview list (with replace/remove per photo),
   and hidden line item property inputs:
     - `_pet_photo_url` (Photo 1, backward compatible)
@@ -116,6 +116,7 @@
       class="pet-photo-upload__trigger"
       aria-haspopup="dialog"
       aria-controls="{{ dialog_id }}"
+      aria-required="true"
       data-pet-photo-open
     >
       <span class="pet-photo-upload__trigger-icon" aria-hidden="true">
@@ -126,7 +127,7 @@
       </span>
       <span class="pet-photo-upload__trigger-text">
         <span class="pet-photo-upload__trigger-label" data-pet-photo-trigger-label>Add photo</span>
-        <span class="pet-photo-upload__trigger-hint" data-pet-photo-trigger-hint>Optional — upload up to {{ max_count }} photos now or skip</span>
+        <span class="pet-photo-upload__trigger-hint" data-pet-photo-trigger-hint>Required — upload 1 to {{ max_count }} photos of your pet</span>
       </span>
     </button>
   </div>

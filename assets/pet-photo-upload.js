@@ -65,6 +65,8 @@ if (!customElements.get('pet-photo-upload')) {
       this.cameraInput = this.querySelector('[data-pet-photo-camera]');
 
       this.form = this.closest('form');
+      this.horizonProductId =
+        this.closest('product-form-component')?.dataset.productId || '';
 
       this.openBtn?.addEventListener('click', this.#handleOpenAdd);
       this.closeBtn?.addEventListener('click', this.#handleClose);
@@ -73,8 +75,9 @@ if (!customElements.get('pet-photo-upload')) {
       this.fileInput?.addEventListener('change', this.#handleFileChange);
       this.cameraInput?.addEventListener('change', this.#handleFileChange);
       this.form?.addEventListener('submit', this.#handleFormSubmit, true);
-      if (this.productId) {
-        document.addEventListener('click', this.#handleDmAtcClick, true);
+      this.form?.addEventListener('click', this.#handleFormAtcClick, true);
+      if (this.productId || this.horizonProductId) {
+        document.addEventListener('click', this.#handleDocumentAtcClick, true);
       }
 
       this.#syncHiddenInputs();
@@ -89,8 +92,9 @@ if (!customElements.get('pet-photo-upload')) {
       this.#items = [];
       this.#restoreAddToCart();
       this.form?.removeEventListener('submit', this.#handleFormSubmit, true);
-      if (this.productId) {
-        document.removeEventListener('click', this.#handleDmAtcClick, true);
+      this.form?.removeEventListener('click', this.#handleFormAtcClick, true);
+      if (this.productId || this.horizonProductId) {
+        document.removeEventListener('click', this.#handleDocumentAtcClick, true);
       }
     }
 
@@ -366,25 +370,74 @@ if (!customElements.get('pet-photo-upload')) {
 
     /** @param {SubmitEvent} event */
     #handleFormSubmit = (event) => {
-      if (!this.#isUploading) return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.#showError('Please wait for your photos to finish uploading before adding to cart.');
+      this.#guardCartAction(event);
     };
 
     /** @param {MouseEvent} event */
-    #handleDmAtcClick = (event) => {
-      if (!this.#isUploading || !this.productId) return;
+    #handleFormAtcClick = (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const btn = target.closest(
-        `[data-button-action="add-to-cart"][data-dm-product-id="${this.productId}"]`
-      );
+      const btn = target.closest('[ref="addToCartButton"], button[type="submit"][name="add"]');
       if (!btn) return;
-      event.preventDefault();
-      event.stopPropagation();
-      this.#showError('Please wait for your photos to finish uploading before adding to cart.');
+      this.#guardCartAction(event);
     };
+
+    /** @param {MouseEvent} event */
+    #handleDocumentAtcClick = (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const dmBtn = this.productId
+        ? target.closest(
+            `[data-button-action="add-to-cart"][data-dm-product-id="${this.productId}"]`
+          )
+        : null;
+      const stickyBtn = this.horizonProductId
+        ? target.closest(
+            `sticky-add-to-cart[data-product-id="${this.horizonProductId}"] [ref="addToCartButton"]`
+          )
+        : null;
+
+      if (!dmBtn && !stickyBtn) return;
+      this.#guardCartAction(event);
+    };
+
+    /** @param {Event} event */
+    #guardCartAction(event) {
+      if (this.#isUploading) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        this.#setValidationError(true, 'Please wait for your photo to finish uploading...');
+        this.#scrollToUploadBox();
+        return false;
+      }
+
+      if (this.#getUploadedUrls().length === 0) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        this.#setValidationError(
+          true,
+          'Please upload at least 1 pet photo before adding to cart.'
+        );
+        this.#scrollToUploadBox();
+        return false;
+      }
+
+      return true;
+    }
+
+    #scrollToUploadBox() {
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      this.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+      if (this.openBtn && !this.triggerWrap?.hidden) {
+        this.openBtn.focus({ preventScroll: true });
+      }
+    }
 
     /** @param {File} file */
     #validateFile(file) {
@@ -514,7 +567,7 @@ if (!customElements.get('pet-photo-upload')) {
         const remaining = Math.max(0, this.maxPhotos - count);
         this.triggerHint.textContent =
           count === 0
-            ? `Optional — upload up to ${this.maxPhotos} photos now or skip`
+            ? `Required — upload 1 to ${this.maxPhotos} photos of your pet`
             : `You can add ${remaining} more photo${remaining === 1 ? '' : 's'}`;
       }
     }
@@ -586,15 +639,31 @@ if (!customElements.get('pet-photo-upload')) {
 
     /** @param {string} message */
     #showError(message) {
-      if (!this.errorEl) return;
-      this.errorEl.textContent = message;
-      this.errorEl.hidden = false;
+      this.#setValidationError(true, message);
     }
 
     #clearError() {
-      if (!this.errorEl) return;
-      this.errorEl.textContent = '';
-      this.errorEl.hidden = true;
+      this.#setValidationError(false, '');
+    }
+
+    /**
+     * @param {boolean} active
+     * @param {string} message
+     */
+    #setValidationError(active, message) {
+      if (active) {
+        this.dataset.validationError = 'true';
+        if (this.errorEl) {
+          this.errorEl.textContent = message;
+          this.errorEl.hidden = false;
+        }
+      } else {
+        delete this.dataset.validationError;
+        if (this.errorEl) {
+          this.errorEl.textContent = '';
+          this.errorEl.hidden = true;
+        }
+      }
     }
   }
 
